@@ -159,6 +159,7 @@ public class RestAssuredExamples {
 		System.out.println("Data is");
 		System.out.println(response.asString());
 
+		Variables.close();
 	}
 
 }
