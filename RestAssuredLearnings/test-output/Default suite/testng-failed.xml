@@ -3,11 +3,11 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="RestAssuredLearnings_LocalHost.RestAssuredExamples">
+      <class name="DataParsing_UsingJSONPath_LocalHost.ResponseParsing_JSONPath">
         <methods>
-          <include name="ExistingJson"/>
+          <include name="ResponseParsing_getList"/>
         </methods>
-      </class> <!-- RestAssuredLearnings_LocalHost.RestAssuredExamples -->
+      </class> <!-- DataParsing_UsingJSONPath_LocalHost.ResponseParsing_JSONPath -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
