@@ -50,10 +50,13 @@ public class PutPatchDeleteTest extends LocalApiTest {
     @Test(priority = 2)
     @SuppressWarnings("unchecked") // json-simple uses raw collection types
     public void patchRequest() {
+        RestAssured.baseURI = baseUrl;
+        // Read the name first, so this test does not depend on what putRequest stored
+        // and can run on its own (-Dtest=PutPatchDeleteTest#patchRequest).
+        String nameBefore = RestAssured.get("/users/2").then().statusCode(200).extract().path("name");
+
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("job", "QA Engineer");
-
-        RestAssured.baseURI = baseUrl;
 
         RestAssured
             .given()
@@ -63,8 +66,8 @@ public class PutPatchDeleteTest extends LocalApiTest {
                 .patch("/users/2")
             .then()
                 .statusCode(200)
-                // PATCH kept the name that PUT stored and changed only the job.
-                .body("name", equalTo("Logesh"))
+                // PATCH changed only the job; the name is untouched.
+                .body("name", equalTo(nameBefore))
                 .body("job", equalTo("QA Engineer"));
     }
 

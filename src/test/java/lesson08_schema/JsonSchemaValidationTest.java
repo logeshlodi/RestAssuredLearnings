@@ -17,8 +17,9 @@ import support.LocalApiTest;
  * catches a renamed field, a number that became a string, or a missing required field, in any
  * item of a list.
  *
- * <p>The schemas are in {@code src/test/resources/schemas/}. Rest Assured's
- * {@code json-schema-validator} module understands JSON Schema drafts 4 to 7 (draft 7 here).
+ * <p>The schemas are in {@code src/test/resources/schemas/}. Rest Assured 7's
+ * {@code json-schema-validator} module uses the networknt validator, which reads the
+ * {@code $schema} line and supports drafts 4, 6, 7, 2019-09 and 2020-12 (draft 7 here).
  * Contract testing across teams (Pact, OpenAPI) goes further: see RestAssuredFramework_Project.
  */
 public class JsonSchemaValidationTest extends LocalApiTest {
