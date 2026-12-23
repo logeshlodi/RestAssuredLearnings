@@ -1,14 +1,13 @@
 package DataParsing_UsingJSONPath_LocalHost;
 
-import static io.restassured.RestAssured.given;
-
 import java.util.List;
 
-import org.json.JSONObject;
 import org.testng.annotations.Test;
 
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
+import static io.restassured.RestAssured.given;
+import org.json.JSONObject;
 
 public class ResponseParsing_JSONPath {
 
