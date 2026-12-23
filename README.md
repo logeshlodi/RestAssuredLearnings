@@ -55,7 +55,7 @@ Expect `Tests run: 58, Failures: 0`. Reports are in `target/surefire-reports/`.
 | Lesson | Classes | What it teaches |
 | --- | --- | --- |
 | 1. Plain Java HTTP | `HttpUrlConnectionTest`, `JavaHttpClientTest` | GET, POST, PUT, DELETE with only the JDK: the old `HttpURLConnection`, then the modern `HttpClient` (sync and async) |
-| 2. Unirest | `UnirestTest` | The same calls with a small HTTP library |
+| 2. Unirest | `UnirestTest`, `classic.UnirestHttpRequestExample` | The same calls with a small HTTP library; the classic one is the original `main` program |
 | 3. Rest Assured | `GetRequestTest`, `PostRequestTest`, `PutPatchDeleteTest`, `RequestSpecificationStyleTest`, `ResponseValidationTest` | BDD `given/when/then`, every verb, the non-BDD style, headers, Hamcrest matchers, response time, `extract()`, soft assertions |
 | 4. Request bodies | `OrgJsonBodiesTest`, `MapAndTextBlockBodiesTest` | org.json objects and arrays, files, templates, a `Map`, a text block, and when to use which |
 | 5. POJOs | `PojoSerializationTest`, `PojoDeserializationTest` | Java objects to JSON and back, records, `TypeRef` for lists, `@JsonProperty` |
@@ -121,6 +121,7 @@ flowchart LR
 src/test/java/
   lesson01_plainjava/ ... lesson10_live/   one package per lesson
   lesson05_pojo/model/                     the POJOs and the test-data factory (Students)
+  lesson02_unirest/classic/                the original Unirest main program (run by hand)
   support/                                 the local json-server copy and the base test class
 src/test/resources/
   db.json                                  the data every test starts with
@@ -167,6 +168,7 @@ The shared versions match RestAssuredFramework_Project.
 | [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md) | Install, IDEs, Docker, CI and fixes for common errors |
 | [docs/MIGRATION.md](docs/MIGRATION.md) | What changed in 2026: old to new class names, files and dependencies |
 | [docs/VALIDATION-REPORT.md](docs/VALIDATION-REPORT.md) | Scores, test results, file-by-file review, risks, future work |
+| [docs/LAPTOP-EXAMPLES.md](docs/LAPTOP-EXAMPLES.md) | More ways: the laptop versions of the examples and where they live now |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 ## Best practices this repo follows

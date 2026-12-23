@@ -25,6 +25,8 @@ Run one class while you study it:
 - **Learn:** what a client library saves you; checked versus unchecked exceptions; the risk of
   a static, shared client.
 - **Exercise:** rewrite `getReturnsAllUsers` with `Unirest.spawnInstance()` so it uses its own client.
+- **More ways:** run `classic.UnirestHttpRequestExample`, the original `main` program, and compare
+  it with the test: what does a test give you that printing does not? ([LAPTOP-EXAMPLES.md](LAPTOP-EXAMPLES.md))
 
 ## Stage 2: Rest Assured
 

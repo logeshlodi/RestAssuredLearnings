@@ -36,7 +36,7 @@ Removed because nothing used them: `rest-assured-all`, `spring-mock-mvc`,
 | Old (2021 to 2024) | New |
 | --- | --- |
 | `UsingJavaNet.HttpUrlConnectionExample` | `lesson01_plainjava.HttpUrlConnectionTest` |
-| `UsingUnirestHTTPClient.UnirestHttpRequestExample` | `lesson02_unirest.UnirestTest` |
+| `UsingUnirestHTTPClient.UnirestHttpRequestExample` | `lesson02_unirest.UnirestTest`; the `main` program is kept as `lesson02_unirest.classic.UnirestHttpRequestExample` |
 | `RestAssuredLearnings.GetRequestExample` | `lesson03_restassured.GetRequestTest` |
 | `RestAssuredLearnings.PostRequestExample` | `lesson03_restassured.PostRequestTest` |
 | `RestAssuredLearnings.PutRequestExample` | `lesson03_restassured.PutPatchDeleteTest` |

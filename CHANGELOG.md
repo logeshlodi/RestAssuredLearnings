@@ -4,6 +4,13 @@ All notable changes to this learning project. Dates are YYYY-MM-DD.
 Details and the reasons behind each change are in [docs/VALIDATION-REPORT.md](docs/VALIDATION-REPORT.md)
 and [docs/MIGRATION.md](docs/MIGRATION.md).
 
+## [Unreleased]
+
+### Added
+- `lesson02_unirest.classic.UnirestHttpRequestExample`: the laptop version of the original Unirest
+  `main` program, on Unirest 4 and the built-in json-server copy (compiled, not run by Maven).
+- `docs/LAPTOP-EXAMPLES.md`: where each laptop-files change went.
+
 ## [2.0.0] - 2026-12-23
 
 ### Added
