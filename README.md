@@ -6,20 +6,41 @@
 ![Rest Assured 7](https://img.shields.io/badge/Rest%20Assured-7.0.1-green)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-The first steps of API testing in Java, in the order they were learned: plain Java HTTP, then
-Unirest, then Rest Assured, with three JSON libraries along the way.
+API testing in Java from the first HTTP call to reusable Rest Assured specs, in ten small
+lessons. It started in 2021 as a course project and was modernized in 2026 without losing the
+original learning order.
 
 Every example is a TestNG test that runs offline against a small copy of
 [json-server](https://github.com/typicode/json-server) started inside the test, so
-`./mvnw verify` is green on any machine and in CI.
+`./mvnw verify` is green on any machine and in CI. One opt-in lesson calls a real public API.
 
-When you are done here, the next step is
-[RestAssuredFramework_Project](https://github.com/logeshlodi/RestAssuredFramework_Project):
-a full framework with authentication, mocking, BDD, contracts, reporting and a real service.
+## Where this fits
+
+| Repository | Level | Covers |
+| --- | --- | --- |
+| **RestAssuredLearnings** (this one) | Foundations | HTTP in plain Java, Unirest, Rest Assured requests and checks, request bodies, POJOs, JSONPath, JSON libraries, JSON Schema, specs and filters |
+| [RestAssuredFramework_Project](https://github.com/logeshlodi/RestAssuredFramework_Project) | Framework and enterprise | Authentication, WireMock, Cucumber, design patterns at scale, a real Spring Boot service with Kafka and Pact, Allure, parallel runs, quality gates |
+
+Topics already taught in RestAssuredFramework_Project are linked from here rather than repeated.
+
+## Learning objectives
+
+After the ten lessons you will be able to:
+
+- Explain an HTTP request and response, and send one with nothing but the JDK.
+- Use Rest Assured for every HTTP method and check status, headers, fields, collections and
+  response time.
+- Build a request body six ways and choose the right one.
+- Turn Java objects into JSON and back, including records and generic lists.
+- Read values with Rest Assured's GPath and with standard JSONPath, and know the difference.
+- Compare json-simple, org.json, Jackson and Gson.
+- Protect an API contract with JSON Schema.
+- Remove repetition with request and response specifications, filters and data providers.
+- Answer beginner to advanced interview questions on each of these.
 
 ## Quick start
 
-You need a JDK 25. Maven is not needed: the wrapper (`mvnw`) downloads it.
+Prerequisites: a JDK 25 and Git. Maven is not needed: the wrapper downloads it.
 
 ```bash
 git clone https://github.com/logeshlodi/RestAssuredLearnings.git
@@ -27,7 +48,7 @@ cd RestAssuredLearnings
 ./mvnw verify            # Windows: mvnw.cmd verify
 ```
 
-Reports land in `target/surefire-reports/`.
+Expect `Tests run: 58, Failures: 0`. Reports are in `target/surefire-reports/`.
 
 ## The lessons, in learning order
 
@@ -44,20 +65,22 @@ Reports land in `target/surefire-reports/`.
 | 9. Reuse | `SpecsFiltersAndDataDrivenTest` | Request and response specifications, filters, path parameters, `@DataProvider` |
 | 10. Live API | `PublicApiLiveTest` | The same skills against JSONPlaceholder; skipped by default |
 
-Each lesson is a package, `lesson01_plainjava` to `lesson10_live`, under `src/test/java`.
-`testng.xml` lists lessons 1 to 9 in order: right-click it in IntelliJ or Eclipse to run them.
+Each lesson is a package, `lesson01_plainjava` to `lesson10_live`, under `src/test/java`, and
+every class starts with a Javadoc that explains what it teaches and why. Follow
+[docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) for an exercise per lesson.
 
-Run one class, or the live lesson:
+## Running tests
 
-```bash
-./mvnw test -Dtest=PutPatchDeleteTest
-./mvnw verify -Plive          # lesson 10, needs internet
-```
+| Goal | Command |
+| --- | --- |
+| Everything offline | `./mvnw verify` |
+| One class | `./mvnw test -Dtest=PutPatchDeleteTest` |
+| One method | `./mvnw test -Dtest=PutPatchDeleteTest#patchRequest` |
+| One lesson | `./mvnw test -Dtest='lesson05_pojo/**'` |
+| Lesson 10 (needs internet) | `./mvnw verify -Plive` |
+| Lessons 1 to 9 in order from an IDE | Right-click `testng.xml` > Run |
 
-Classes were renamed in 2026 to follow Java naming. The old names are in each class's Javadoc,
-for example `PutPatchDeleteTest` was `RestAssuredLearnings.PutRequestExample`.
-
-## Run against a real json-server
+### Run against a real json-server
 
 The original course started json-server by hand. That still works, and CI checks it on every
 change. You need Node.js.
@@ -72,6 +95,26 @@ The tests change the data, so start json-server on a fresh copy before each run.
 `127.0.0.1`, not `localhost`: on current Node.js versions json-server can listen on the IPv6
 address only, and Java then gets "Connection refused".
 
+## Reports
+
+Surefire writes one `.txt` summary and one `.xml` file per class to `target/surefire-reports/`;
+CI publishes them as build artifacts. The XML is the JUnit format that Jenkins, Azure Pipelines
+and GitHub all read. For HTML reports with every request and response attached, see the Allure
+set-up in RestAssuredFramework_Project.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    T["Lesson tests<br/>(TestNG)"] -->|extends| B["LocalApiTest<br/>base class"]
+    B -->|starts per class| F["LocalJsonServer<br/>json-server copy, free port"]
+    F -->|seeded from| D[("db.json")]
+    T -.->|-Dapi.base.url| J["Real json-server 0.17.4"]
+    L["PublicApiLiveTest<br/>(-Plive)"] -.-> P["JSONPlaceholder"]
+    S["Maven Surefire 3.7<br/>on the JUnit Platform"] --> T
+    S --> L
+```
+
 ## Folder structure
 
 ```text
@@ -85,22 +128,68 @@ src/test/resources/
   data/                                    files for the JSON file lessons
   schemas/                                 JSON Schemas for lesson 8
 Reference/                                 the original course's json-server start file
+docs/                                      roadmap, interview prep, setup, reports
 testng.xml                                 lessons 1 to 9 in order, for IDEs
 ```
 
-## Versions
+## Configuration
+
+| Setting | Default | How to change |
+| --- | --- | --- |
+| API under test | A json-server copy on a free local port, fresh per class | `-Dapi.base.url=http://127.0.0.1:3000` |
+| Test groups skipped | `live` | `-Plive` runs only `live` |
+| Java release | 25 | `maven.compiler.release` in `pom.xml` |
+
+No secrets are needed. Nothing in this repo reads credentials.
+
+## Technology stack
 
 | Tool | Version |
 | --- | --- |
 | Java (Temurin) | 25 LTS |
 | Maven (through the wrapper) | 3.10.3 |
-| Rest Assured | 7.0.1 |
-| TestNG / Surefire | 7.12.0 / 3.7.0 |
+| Rest Assured, json-schema-validator | 7.0.1 |
+| TestNG / Surefire / testng-engine | 7.12.0 / 3.7.0 / 1.1.0 |
 | Unirest (Kong) | 4.13.3 |
-| org.json / json-simple / Jackson / Gson | 20261213 / 1.1.1 / 2.23.1 / 2.15.0 |
+| Jackson / Gson / org.json / json-simple | 2.23.1 / 2.15.0 / 20261213 / 1.1.1 |
 | Jayway JsonPath | 3.0.0 |
+| CI | GitHub Actions (Linux, Windows, real json-server, weekly live), Dependabot |
 
-These match RestAssuredFramework_Project.
+The shared versions match RestAssuredFramework_Project.
+
+## Documentation
+
+| Read this | For |
+| --- | --- |
+| [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) | The lessons in order, with an exercise each, and what to learn next |
+| [docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) | Beginner to advanced questions per lesson, enterprise scenarios, common mistakes |
+| [docs/ENTERPRISE-NOTES.md](docs/ENTERPRISE-NOTES.md) | Why teams use each technique, when not to, and what it costs |
+| [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md) | Install, IDEs, Docker, CI and fixes for common errors |
+| [docs/MIGRATION.md](docs/MIGRATION.md) | What changed in 2026: old to new class names, files and dependencies |
+| [docs/VALIDATION-REPORT.md](docs/VALIDATION-REPORT.md) | Scores, test results, file-by-file review, risks, future work |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
+
+## Best practices this repo follows
+
+- Every test asserts; printing is only a learning aid.
+- Tests run offline with fresh data per class, so they never depend on each other or on a
+  public site.
+- JSON requests always send `Content-Type: application/json`.
+- No global state in reusable code: lesson 9 replaces `RestAssured.baseURI` with specs.
+- Test data is made up, and lives in one place (`db.json`, `Students`).
+- Live checks run separately and never block a merge.
+
+## Future enhancements
+
+- An XML lesson with `xmlPath()`.
+- Checkstyle and SpotBugs gates.
+- A parallel-run example.
+
+See the [validation report](docs/VALIDATION-REPORT.md#future-improvements) for the reasoning.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## Licence
 

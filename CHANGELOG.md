@@ -1,0 +1,53 @@
+# Changelog
+
+All notable changes to this learning project. Dates are YYYY-MM-DD.
+Details and the reasons behind each change are in [docs/VALIDATION-REPORT.md](docs/VALIDATION-REPORT.md)
+and [docs/MIGRATION.md](docs/MIGRATION.md).
+
+## [2.0.0] - 2026-12-23
+
+### Added
+- Docs: rewritten README, learning roadmap with exercises, interview prep per lesson,
+  enterprise notes, setup and troubleshooting, migration notes, validation report.
+- GitHub: issue and pull request templates, CODEOWNERS, security policy, contributing guide,
+  dependency-review workflow, VS Code recommendations.
+
+## [1.1.0] - 2026-12-23 (PR #6)
+
+### Added
+- Lessons 1 to 10 as numbered packages.
+- `JavaHttpClientTest`, `ResponseValidationTest`, `MapAndTextBlockBodiesTest`,
+  `PojoDeserializationTest`, `JaywayJsonPathTest`, `JacksonAndGsonTest`,
+  `JsonSchemaValidationTest`, `SpecsFiltersAndDataDrivenTest`, `PublicApiLiveTest`.
+- `live` profile and a weekly live workflow that also reports which demo sites still answer.
+- Gson 2.15.0, Jayway JsonPath 3.0.0, Rest Assured json-schema-validator 7.0.1.
+
+### Changed
+- Classes, methods and variables follow Java naming; see the rename table in the migration notes.
+- POJOs: private fields, inheritance instead of copied fields, one `Address` with
+  `@JsonProperty("h_No")`, a `Students` test-data factory.
+
+## [1.0.0] - 2026-12-23 (PR #4)
+
+### Changed
+- Project moved to the repository root; Java 25 with the Maven wrapper.
+- Rest Assured 7.0.1, TestNG 7.12.0 on Surefire 3.7.0, Kong Unirest 4.13.3.
+- Every example became a test that asserts, running offline against a built-in json-server copy.
+
+### Fixed
+- The test that waited for keyboard input; a placeholder that was never filled; missing
+  `Content-Type` on JSON bodies; empty header and parameter names; deprecated `new URL(String)`;
+  unclosed streams; `List<String>` that held objects; file paths that only worked on one machine.
+
+### Removed
+- Nine unused dependencies, generated TestNG reports, Eclipse files, duplicate and invalid data
+  files, a third-party book PDF.
+- dummy.restapiexample.com (offline) from every example.
+
+### Added
+- MIT licence, CI on Linux and Windows plus a real json-server job, Dependabot.
+
+## [0.x] - 2021-11-28 to 2026-12-11
+
+- 2021-11-28: initial course project. 2022-03-18 to 2024-04-18: examples and dependency updates.
+- 2026-12-11: Apache POI 5.4.0 security fix; json-simple restored so the project compiled.
