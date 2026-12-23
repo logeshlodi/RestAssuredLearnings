@@ -1,0 +1,54 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Every example, in the order a beginner should read them.
+  Run it all with ./mvnw verify, or right-click this file in an IDE and run it with TestNG.
+  Each class starts its own local API, so the classes can also be run one by one.
+-->
+<suite name="RestAssuredLearnings" verbose="1">
+
+    <test name="1. Plain Java HTTP (HttpURLConnection)">
+        <classes>
+            <class name="UsingJavaNet.HttpUrlConnectionExample"/>
+        </classes>
+    </test>
+
+    <test name="2. Unirest HTTP client">
+        <classes>
+            <class name="UsingUnirestHTTPClient.UnirestHttpRequestExample"/>
+        </classes>
+    </test>
+
+    <test name="3. Rest Assured: GET, POST, PUT, PATCH, DELETE">
+        <classes>
+            <class name="RestAssuredLearnings.GetRequestExample"/>
+            <class name="RestAssuredLearnings.PostRequestExample"/>
+            <class name="RestAssuredLearnings.PutRequestExample"/>
+            <class name="RestAssuredLearnings.updateRequest"/>
+        </classes>
+    </test>
+
+    <test name="4. Building JSON bodies with org.json">
+        <classes>
+            <class name="RestAssuredLearnings_LocalHost.RestAssuredExamples"/>
+        </classes>
+    </test>
+
+    <test name="5. POJOs: sending Java objects as JSON">
+        <classes>
+            <class name="RestAssuredLearnings_LocalHost.PojoExamples"/>
+        </classes>
+    </test>
+
+    <test name="6. Parsing responses with JSONPath and org.json">
+        <classes>
+            <class name="DataParsing_UsingJSONPath_LocalHost.ResponseParsing_JSONPath"/>
+        </classes>
+    </test>
+
+    <test name="7. Reading and writing JSON files with json-simple">
+        <classes>
+            <class name="jsonOperations.JsonWriteExamples"/>
+            <class name="jsonOperations.JsonReadExamples"/>
+        </classes>
+    </test>
+</suite>
