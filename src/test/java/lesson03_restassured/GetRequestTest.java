@@ -1,4 +1,4 @@
-package RestAssuredLearnings;
+package lesson03_restassured;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
@@ -14,35 +14,36 @@ import io.restassured.response.ResponseBody;
 import support.LocalApiTest;
 
 /**
- * Step 3: GET requests with Rest Assured, from the shortest form to the BDD form.
+ * Lesson 3: GET requests with Rest Assured, from the shortest form to the BDD form.
  *
- * <p>What changed in the 2026 update, and why:
+ * <p>What changed in the 2026 update, and why (it was {@code RestAssuredLearnings.GetRequestExample}):
  * <ul>
- *   <li>The calls go to the local json-server copy. reqres.in has asked callers for an API key since 2025, and
- *       google.co.in is not an API, so neither is a stable target for a learning test.</li>
+ *   <li>The calls go to the local json-server copy. reqres.in still answers, but a public
+ *       site you do not control can change its data or rate-limit CI, and google.co.in is not
+ *       an API, so neither makes a stable learning test.</li>
  *   <li>The tests were disabled or only printed. They now assert, so a broken example fails.</li>
  *   <li>{@code .param("", "")} and {@code .header("", "")} sent an empty parameter and header.
  *       They are replaced by a real query parameter and a real {@code Accept} header.</li>
  * </ul>
  */
-public class GetRequestExample extends LocalApiTest {
+public class GetRequestTest extends LocalApiTest {
 
     @Test(priority = 1)
-    public void SampleGetRequest() {
+    public void sampleGetRequest() {
         Response response = RestAssured.get(baseUrl + "/friends");
 
-        int StatusCode = response.statusCode();
-        String StatusLine = response.statusLine();
+        int statusCode = response.statusCode();
+        String statusLine = response.statusLine();
 
-        System.out.println("Status Code is : " + StatusCode);
-        System.out.println("Status Line is : " + StatusLine);
+        System.out.println("Status Code is : " + statusCode);
+        System.out.println("Status Line is : " + statusLine);
 
-        assertEquals(StatusCode, 200);
-        assertTrue(StatusLine.contains("200"), StatusLine);
+        assertEquals(statusCode, 200);
+        assertTrue(statusLine.contains("200"), statusLine);
     }
 
     @Test(priority = 2)
-    public void GetRequest() {
+    public void getRequest() {
         Response response = RestAssured.get(baseUrl + "/users/3");
 
         ResponseBody<?> responseBody = response.body();
@@ -52,7 +53,7 @@ public class GetRequestExample extends LocalApiTest {
     }
 
     @Test(priority = 3)
-    public void BDDGetRequest() {
+    public void bddGetRequest() {
         // URI stands for Uniform Resource Identifier.
         // RestAssured.baseURI is global: every later request uses it. That is handy in a small
         // example but unsafe when tests run in parallel; LocalApiTest resets it after the class.

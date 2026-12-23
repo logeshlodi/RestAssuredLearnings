@@ -1,4 +1,4 @@
-package DataParsing_UsingJSONPath_LocalHost;
+package lesson06_parsing;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -16,7 +16,7 @@ import io.restassured.response.Response;
 import support.LocalApiTest;
 
 /**
- * Step 6: reading values out of a JSON response (deserialisation and parsing).
+ * Lesson 6: reading values out of a JSON response (deserialisation and parsing).
  *
  * <p>The same value is read three ways, so you can compare them:
  * <ol>
@@ -25,7 +25,9 @@ import support.LocalApiTest;
  *   <li>A loop over every item.</li>
  * </ol>
  *
- * <p>What changed in the 2026 update, and why:
+ * <p>Jayway JsonPath, the other common JSONPath library, is in {@link JaywayJsonPathTest}.
+ *
+ * <p>What changed in the 2026 update, and why (it was {@code DataParsing_UsingJSONPath_LocalHost.ResponseParsing_JSONPath}):
  * <ul>
  *   <li>The employee list came from dummy.restapiexample.com, which is offline. The local
  *       json-server copy serves the same shape at {@code /employees}, so the parsing code is
@@ -36,10 +38,10 @@ import support.LocalApiTest;
  *   <li>Each test asserts the value instead of only printing it.</li>
  * </ul>
  */
-public class ResponseParsing_JSONPath extends LocalApiTest {
+public class JsonPathParsingTest extends LocalApiTest {
 
     @Test(priority = 1)
-    public void ResponseParsing_getFirstName() {
+    public void readOneValue() {
         Response response = given().contentType(ContentType.JSON).when().get(baseUrl + "/friends");
 
         String firstname = response.jsonPath().get("[0].firstname");
@@ -49,7 +51,7 @@ public class ResponseParsing_JSONPath extends LocalApiTest {
     }
 
     @Test(priority = 2)
-    public void ResponseParsing_getList() {
+    public void readAList() {
         Response response = given().contentType(ContentType.JSON).when().get(baseUrl + "/lotto");
 
         List<Map<String, Object>> winners = response.jsonPath().getList("winners");
@@ -62,15 +64,15 @@ public class ResponseParsing_JSONPath extends LocalApiTest {
     }
 
     @Test(priority = 3)
-    public void Json_Array_Parsing() {
-        Response Res = given().contentType(ContentType.JSON).when().get(baseUrl + "/employees");
+    public void readAnArrayThreeWays() {
+        Response response = given().contentType(ContentType.JSON).when().get(baseUrl + "/employees");
 
         // Method 1 - JSONPath
-        String EmployeeName = Res.jsonPath().getString("data[5].employee_name");
-        System.out.println(EmployeeName);
+        String employeeNameByPath = response.jsonPath().getString("data[5].employee_name");
+        System.out.println(employeeNameByPath);
 
         // Method 2 - org.json
-        JSONObject jo = new JSONObject(Res.asString());
+        JSONObject jo = new JSONObject(response.asString());
         String employeeName = jo.getJSONArray("data").getJSONObject(5).getString("employee_name");
         System.out.println("Employee Name of the 6th employee is: " + employeeName);
 
@@ -78,14 +80,14 @@ public class ResponseParsing_JSONPath extends LocalApiTest {
         JSONArray employees = jo.getJSONArray("data");
         List<String> allNames = new ArrayList<>();
         for (int i = 0; i < employees.length(); i++) {
-            String Record = employees.getJSONObject(i).getString("employee_name");
-            System.out.println(i + " " + Record);
-            allNames.add(Record);
+            String record = employees.getJSONObject(i).getString("employee_name");
+            System.out.println(i + " " + record);
+            allNames.add(record);
         }
 
-        assertEquals(EmployeeName, "Brielle Williamson");
-        assertEquals(employeeName, EmployeeName);
+        assertEquals(employeeNameByPath, "Brielle Williamson");
+        assertEquals(employeeName, employeeNameByPath);
         assertEquals(allNames.size(), 6);
-        assertEquals(allNames, Res.jsonPath().getList("data.employee_name", String.class));
+        assertEquals(allNames, response.jsonPath().getList("data.employee_name", String.class));
     }
 }

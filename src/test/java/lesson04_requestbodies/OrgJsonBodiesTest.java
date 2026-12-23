@@ -1,4 +1,4 @@
-package RestAssuredLearnings_LocalHost;
+package lesson04_requestbodies;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -22,7 +22,7 @@ import io.restassured.response.Response;
 import support.LocalApiTest;
 
 /**
- * Step 4: five ways to build a JSON request body with org.json, against json-server.
+ * Lesson 4: five ways to build a JSON request body with org.json, against json-server.
  *
  * <ol>
  *   <li>A simple object ({@link JSONObject}).</li>
@@ -32,7 +32,9 @@ import support.LocalApiTest;
  *   <li>A template file with {@code {{placeholders}}} filled in at run time.</li>
  * </ol>
  *
- * <p>What changed in the 2026 update, and why:
+ * <p>More ways ({@code Map}, text block) are in {@link MapAndTextBlockBodiesTest}.
+ *
+ * <p>What changed in the 2026 update, and why (it was {@code RestAssuredLearnings_LocalHost.RestAssuredExamples}):
  * <ul>
  *   <li>Four of the six tests were switched off with {@code enabled = false}. All run now, and
  *       each checks the response instead of only printing it.</li>
@@ -49,10 +51,10 @@ import support.LocalApiTest;
  *   <li>The people and addresses in the sample data are made up.</li>
  * </ul>
  */
-public class RestAssuredExamples extends LocalApiTest {
+public class OrgJsonBodiesTest extends LocalApiTest {
 
     @Test(priority = 1)
-    public void SImpleGetRequest() {
+    public void simpleGetRequest() {
         Response response = given().contentType(ContentType.JSON).when().get(baseUrl + "/friends");
 
         System.out.println("Status Code is : " + response.getStatusCode());
@@ -63,15 +65,15 @@ public class RestAssuredExamples extends LocalApiTest {
     }
 
     @Test(priority = 2)
-    public void SimpleJson() {
-        JSONObject BasicInfo = new JSONObject();
-        BasicInfo.put("First Name", "Ada");
-        BasicInfo.put("Last Name", "Lovelace");
-        BasicInfo.put("Age", "36");
+    public void simpleJson() {
+        JSONObject basicInfo = new JSONObject();
+        basicInfo.put("First Name", "Ada");
+        basicInfo.put("Last Name", "Lovelace");
+        basicInfo.put("Age", "36");
 
         given()
             .contentType(ContentType.JSON)
-            .body(BasicInfo.toString())
+            .body(basicInfo.toString())
         .when()
             .post(baseUrl + "/friends")
         .then()
@@ -81,20 +83,20 @@ public class RestAssuredExamples extends LocalApiTest {
     }
 
     @Test(priority = 3)
-    public void ComplexJson() {
-        JSONObject AddressInfo = new JSONObject();
-        AddressInfo.put("H.No", "221B");
-        AddressInfo.put("Street Name", "Baker Street");
+    public void nestedJson() {
+        JSONObject addressInfo = new JSONObject();
+        addressInfo.put("H.No", "221B");
+        addressInfo.put("Street Name", "Baker Street");
 
-        JSONObject BasicInfo = new JSONObject();
-        BasicInfo.put("First Name", "Grace");
-        BasicInfo.put("Last Name", "Hopper");
-        BasicInfo.put("Age", "85");
-        BasicInfo.put("Address", AddressInfo);
+        JSONObject basicInfo = new JSONObject();
+        basicInfo.put("First Name", "Grace");
+        basicInfo.put("Last Name", "Hopper");
+        basicInfo.put("Age", "85");
+        basicInfo.put("Address", addressInfo);
 
         given()
             .contentType(ContentType.JSON)
-            .body(BasicInfo.toString())
+            .body(basicInfo.toString())
         .when()
             .post(baseUrl + "/friends")
         .then()
@@ -103,28 +105,28 @@ public class RestAssuredExamples extends LocalApiTest {
     }
 
     @Test(priority = 4)
-    public void ComplexJson_Array() {
-        JSONObject Primary_AddressInfo = new JSONObject();
-        Primary_AddressInfo.put("H.No", "221B");
-        Primary_AddressInfo.put("Street Name", "Baker Street");
+    public void nestedJsonArray() {
+        JSONObject primaryAddress = new JSONObject();
+        primaryAddress.put("H.No", "221B");
+        primaryAddress.put("Street Name", "Baker Street");
 
-        JSONObject Secondary_AddressInfo = new JSONObject();
-        Secondary_AddressInfo.put("H.No", "742");
-        Secondary_AddressInfo.put("Street Name", "Evergreen Terrace");
+        JSONObject secondaryAddress = new JSONObject();
+        secondaryAddress.put("H.No", "742");
+        secondaryAddress.put("Street Name", "Evergreen Terrace");
 
-        JSONArray Address = new JSONArray();
-        Address.put(0, Primary_AddressInfo);
-        Address.put(1, Secondary_AddressInfo);
+        JSONArray addresses = new JSONArray();
+        addresses.put(0, primaryAddress);
+        addresses.put(1, secondaryAddress);
 
-        JSONObject BasicInfo = new JSONObject();
-        BasicInfo.put("First Name", "Katherine");
-        BasicInfo.put("Last Name", "Johnson");
-        BasicInfo.put("Age", "101");
-        BasicInfo.put("Address", Address);
+        JSONObject basicInfo = new JSONObject();
+        basicInfo.put("First Name", "Katherine");
+        basicInfo.put("Last Name", "Johnson");
+        basicInfo.put("Age", "101");
+        basicInfo.put("Address", addresses);
 
         given()
             .contentType(ContentType.JSON)
-            .body(BasicInfo.toString())
+            .body(basicInfo.toString())
         .when()
             .post(baseUrl + "/friends")
         .then()
@@ -134,7 +136,7 @@ public class RestAssuredExamples extends LocalApiTest {
     }
 
     @Test(priority = 5)
-    public void ExistingJson() throws IOException {
+    public void bodyFromFile() throws IOException {
         JSONObject jsonObject = readJsonResource("/payloads/body.json");
 
         given()
@@ -148,8 +150,8 @@ public class RestAssuredExamples extends LocalApiTest {
     }
 
     @Test(priority = 6)
-    public void ExistingJson_Varaiable() throws IOException {
-        String template = readJsonResource("/payloads/JsonVaraiableFile.json").toString();
+    public void bodyFromTemplate() throws IOException {
+        String template = readJsonResource("/payloads/friend-template.json").toString();
 
         // In a real suite these values come from a data file, a DataProvider or a test-data builder.
         String uniqueId = "LRN-" + UUID.randomUUID().toString().substring(0, 8);
@@ -181,7 +183,7 @@ public class RestAssuredExamples extends LocalApiTest {
     }
 
     private static JSONObject readJsonResource(String path) throws IOException {
-        try (InputStream file = RestAssuredExamples.class.getResourceAsStream(path)) {
+        try (InputStream file = OrgJsonBodiesTest.class.getResourceAsStream(path)) {
             if (file == null) {
                 throw new IllegalStateException(path + " is missing from src/test/resources");
             }

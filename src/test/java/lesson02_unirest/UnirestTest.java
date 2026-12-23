@@ -1,4 +1,4 @@
-package UsingUnirestHTTPClient;
+package lesson02_unirest;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
@@ -12,12 +12,12 @@ import kong.unirest.core.Unirest;
 import support.LocalApiTest;
 
 /**
- * Step 2: the same four calls with Unirest, a small HTTP client library.
+ * Lesson 2: the same four calls with Unirest, a small HTTP client library.
  *
- * <p>Compare this class with {@code HttpUrlConnectionExample}: one fluent line replaces the
- * open/write/read boilerplate. Rest Assured (step 3) goes further and adds assertions.
+ * <p>Compare this class with {@code lesson01_plainjava.HttpUrlConnectionTest}: one fluent line replaces the
+ * open/write/read boilerplate. Rest Assured (lesson 3) goes further and adds assertions.
  *
- * <p>What changed in the 2026 update, and why:
+ * <p>What changed in the 2026 update, and why (it was {@code UsingUnirestHTTPClient.UnirestHttpRequestExample}):
  * <ul>
  *   <li>{@code com.mashape.unirest} 1.4.9 had its last release in 2016 and pulls in old
  *       Apache HttpClient code. Its successor is Kong's Unirest 4 ({@code kong.unirest.core}),
@@ -29,7 +29,7 @@ import support.LocalApiTest;
  *   <li>The calls go to the local json-server copy, because dummy.restapiexample.com is offline.</li>
  * </ul>
  */
-public class UnirestHttpRequestExample extends LocalApiTest {
+public class UnirestTest extends LocalApiTest {
 
     public HttpResponse<JsonNode> getRequestMethod() {
         HttpResponse<JsonNode> jsonResponse = Unirest.get(baseUrl + "/users").asJson();

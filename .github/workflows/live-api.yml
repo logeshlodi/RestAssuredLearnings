@@ -1,0 +1,56 @@
+name: Live public API
+
+# Lesson 10 calls JSONPlaceholder over the internet. It is kept out of the main CI so an
+# outage on a free public site never blocks a pull request. The weekly run also reports which
+# demo sites from the course still answer, so a dead site is noticed early.
+on:
+  schedule:
+    - cron: "30 3 * * 1" # Mondays 03:30 UTC (09:00 IST)
+  workflow_dispatch:
+  pull_request:
+    branches: [master, main]
+    paths:
+      - "src/test/java/lesson10_live/**"
+      - ".github/workflows/live-api.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    name: Live public API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Which demo sites still answer
+        # Information only: prints the HTTP status of each site the course has used.
+        continue-on-error: true
+        run: |
+          for url in \
+            https://jsonplaceholder.typicode.com/users/1 \
+            https://reqres.in/api/users/3 \
+            https://dummy.restapiexample.com/api/v1/employees \
+            https://restful-booker.herokuapp.com/ping; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url" || true)
+            echo "$code  $url" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Run lesson 10
+        run: ./mvnw --batch-mode --no-transfer-progress -Plive verify
+
+      - name: Publish test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: live-api-reports
+          path: target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 14

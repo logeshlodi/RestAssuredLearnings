@@ -1,4 +1,4 @@
-package UsingJavaNet;
+package lesson01_plainjava;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
@@ -17,12 +17,14 @@ import org.testng.annotations.Test;
 import support.LocalApiTest;
 
 /**
- * Step 1: calling an API with nothing but the JDK ({@code java.net.HttpURLConnection}).
+ * Lesson 1: calling an API with nothing but the JDK ({@code java.net.HttpURLConnection}).
  *
  * <p>This is how Java did HTTP before any library. It is verbose on purpose: seeing every step
  * (open, set method, write body, read status, read body) explains what Rest Assured does for you.
  *
- * <p>What changed in the 2026 update, and why:
+ * <p>Lesson 1 continues in {@link JavaHttpClientTest} with the JDK's modern client.
+ *
+ * <p>What changed in the 2026 update, and why (it was {@code UsingJavaNet.HttpUrlConnectionExample}):
  * <ul>
  *   <li>The examples call the local json-server copy instead of dummy.restapiexample.com,
  *       which is offline. json-server uses REST-style URLs ({@code PUT /users/2}) instead of
@@ -35,7 +37,7 @@ import support.LocalApiTest;
  *       only printing, so a broken example fails the build.</li>
  * </ul>
  */
-public class HttpUrlConnectionExample extends LocalApiTest {
+public class HttpUrlConnectionTest extends LocalApiTest {
 
     /** Status code and body of one call. A record is a short immutable data class (Java 16+). */
     record Result(int statusCode, String message, String body) {

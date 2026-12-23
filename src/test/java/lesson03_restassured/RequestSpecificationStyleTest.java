@@ -1,4 +1,4 @@
-package RestAssuredLearnings;
+package lesson03_restassured;
 
 import org.json.simple.JSONObject;
 import org.testng.Assert;
@@ -11,23 +11,22 @@ import io.restassured.specification.RequestSpecification;
 import support.LocalApiTest;
 
 /**
- * Step 3: the non-BDD style, with a {@link RequestSpecification} built step by step.
+ * Lesson 3: the non-BDD style, with a {@link RequestSpecification} built step by step.
  *
  * <p>Both styles send the same request. The BDD style ({@code given().when().then()}) reads
  * like a sentence; this style is handy when a request is built up in several places.
  *
- * <p>What changed in the 2026 update, and why: dummy.restapiexample.com is offline, so the
- * update goes to the local json-server copy ({@code PUT /users/4}); the request sends
- * {@code Content-Type: application/json}; and the body that comes back is checked too. The
- * class name keeps its original lower-case spelling for now; the rename to Java's
- * {@code UpperCamelCase} convention comes with the learning-modules change.
+ * <p>What changed in the 2026 update, and why (it was {@code RestAssuredLearnings.updateRequest}):
+ * dummy.restapiexample.com is offline, so the update goes to the local json-server copy
+ * ({@code PUT /users/4}); the request sends {@code Content-Type: application/json}; the body that
+ * comes back is checked too; and the class is named in Java's {@code UpperCamelCase}.
  */
-public class updateRequest extends LocalApiTest {
+public class RequestSpecificationStyleTest extends LocalApiTest {
 
     @Test
     @SuppressWarnings("unchecked") // json-simple uses raw collection types
     public void updateRestAssured() {
-        int empid = 4;
+        int employeeId = 4;
 
         RestAssured.baseURI = baseUrl;
         RequestSpecification request = RestAssured.given().contentType(ContentType.JSON);
@@ -38,7 +37,7 @@ public class updateRequest extends LocalApiTest {
         requestParams.put("salary", 12000);
 
         request.body(requestParams.toJSONString());
-        Response response = request.put("/users/" + empid);
+        Response response = request.put("/users/" + employeeId);
 
         int statusCode = response.getStatusCode();
         System.out.println(response.asString());

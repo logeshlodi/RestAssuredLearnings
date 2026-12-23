@@ -1,4 +1,4 @@
-package RestAssuredLearnings;
+package lesson03_restassured;
 
 import static org.hamcrest.Matchers.equalTo;
 
@@ -10,7 +10,7 @@ import io.restassured.http.ContentType;
 import support.LocalApiTest;
 
 /**
- * Step 3: PUT, PATCH and DELETE.
+ * Lesson 3: PUT, PATCH and DELETE.
  *
  * <ul>
  *   <li><b>PUT</b> replaces the whole resource: fields you leave out are gone.</li>
@@ -19,16 +19,16 @@ import support.LocalApiTest;
  *       answer 204 No Content. Both are correct HTTP.</li>
  * </ul>
  *
- * <p>What changed in the 2026 update: the requests send {@code Content-Type: application/json},
+ * <p>What changed in the 2026 update (it was {@code RestAssuredLearnings.PutRequestExample}): the requests send {@code Content-Type: application/json},
  * the empty {@code .header("", "")} is gone, {@code .body()} now comes before {@code .when()}
  * where it belongs, the tests check the returned body, and they call the local json-server copy
  * instead of reqres.in.
  */
-public class PutRequestExample extends LocalApiTest {
+public class PutPatchDeleteTest extends LocalApiTest {
 
     @Test(priority = 1)
     @SuppressWarnings("unchecked") // json-simple uses raw collection types
-    public void PutRequest() {
+    public void putRequest() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("name", "Logesh");
         jsonObject.put("job", "Test Engineer");
@@ -49,7 +49,7 @@ public class PutRequestExample extends LocalApiTest {
 
     @Test(priority = 2)
     @SuppressWarnings("unchecked") // json-simple uses raw collection types
-    public void PatchRequest() {
+    public void patchRequest() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("job", "QA Engineer");
 
@@ -69,7 +69,7 @@ public class PutRequestExample extends LocalApiTest {
     }
 
     @Test(priority = 3)
-    public void DeleteRequest() {
+    public void deleteRequest() {
         RestAssured.baseURI = baseUrl;
 
         RestAssured
