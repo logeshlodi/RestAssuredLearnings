@@ -12,7 +12,7 @@ import io.restassured.RestAssured;
  * see each other's changes. To run the same tests against a real json-server instead, start
  * one (see the README) and pass its address:
  *
- * <pre>./mvnw verify -Dapi.base.url=http://localhost:3000</pre>
+ * <pre>./mvnw verify -Dapi.base.url=http://127.0.0.1:3000</pre>
  *
  * <p>Design note: this is the Template Method idea in its simplest form. The base class owns
  * the set-up and tear-down steps, and each example class only adds its tests.

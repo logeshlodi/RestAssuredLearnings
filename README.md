@@ -58,11 +58,13 @@ change. You need Node.js.
 
 ```bash
 cp src/test/resources/db.json target/db.json      # a copy, so the tracked file never changes
-npx json-server@0.17.4 --port 3000 target/db.json
-./mvnw verify -Dapi.base.url=http://localhost:3000
+npx json-server@0.17.4 --host 127.0.0.1 --port 3000 target/db.json
+./mvnw verify -Dapi.base.url=http://127.0.0.1:3000
 ```
 
-The tests change the data, so start json-server on a fresh copy before each run.
+The tests change the data, so start json-server on a fresh copy before each run. Use
+`127.0.0.1`, not `localhost`: on current Node.js versions json-server can listen on the IPv6
+address only, and Java then gets "Connection refused".
 
 ## Folder structure
 
