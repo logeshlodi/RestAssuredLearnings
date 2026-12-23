@@ -8,7 +8,8 @@ and [docs/MIGRATION.md](docs/MIGRATION.md).
 
 ### Added
 - `lesson02_unirest.classic.UnirestHttpRequestExample`: the laptop version of the original Unirest
-  `main` program, on Unirest 4 and the built-in json-server copy (compiled, not run by Maven).
+  `main` program, on Unirest 4 and the built-in json-server copy. Each call checks its status
+  code; `classic.UnirestHttpRequestExampleTest` runs its `main` in every build.
 - `docs/LAPTOP-EXAMPLES.md`: where each laptop-files change went.
 
 ## [2.0.0] - 2026-12-23

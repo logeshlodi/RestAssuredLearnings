@@ -48,7 +48,7 @@ cd RestAssuredLearnings
 ./mvnw verify            # Windows: mvnw.cmd verify
 ```
 
-Expect `Tests run: 58, Failures: 0`. Reports are in `target/surefire-reports/`.
+Expect `Tests run: 60, Failures: 0`. Reports are in `target/surefire-reports/`.
 
 ## The lessons, in learning order
 
