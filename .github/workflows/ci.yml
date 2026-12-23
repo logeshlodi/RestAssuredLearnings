@@ -21,34 +21,34 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
- Started in the same step as the tests: the runner stops background processes when a step ends.fail-fast: false
- Started in the same step as the tests: the runner stops background processes when a step ends.matrix:
- Started in the same step as the tests: the runner stops background processes when a step ends.  # Linux is the CI default; Windows matches the main development machine.
- Started in the same step as the tests: the runner stops background processes when a step ends.  os: [ubuntu-latest, windows-latest]
+      fail-fast: false
+      matrix:
+        # Linux is the CI default; Windows matches the main development machine.
+        os: [ubuntu-latest, windows-latest]
 
     steps:
- Started in the same step as the tests: the runner stops background processes when a step ends.- name: Check out source
- Started in the same step as the tests: the runner stops background processes when a step ends.  uses: actions/checkout@v7
+      - name: Check out source
+        uses: actions/checkout@v7
 
- Started in the same step as the tests: the runner stops background processes when a step ends.- name: Set up Temurin Java 25
- Started in the same step as the tests: the runner stops background processes when a step ends.  uses: actions/setup-java@v6
- Started in the same step as the tests: the runner stops background processes when a step ends.  with:
- Started in the same step as the tests: the runner stops background processes when a step ends.    distribution: temurin
- Started in the same step as the tests: the runner stops background processes when a step ends.    java-version: "25"
- Started in the same step as the tests: the runner stops background processes when a step ends.    cache: maven
+      - name: Set up Temurin Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
 
- Started in the same step as the tests: the runner stops background processes when a step ends.- name: Build and run every example (offline, against the in-process json-server copy)
- Started in the same step as the tests: the runner stops background processes when a step ends.  shell: bash
- Started in the same step as the tests: the runner stops background processes when a step ends.  run: ./mvnw --batch-mode --no-transfer-progress verify
+      - name: Build and run every example (offline, against the in-process json-server copy)
+        shell: bash
+        run: ./mvnw --batch-mode --no-transfer-progress verify
 
- Started in the same step as the tests: the runner stops background processes when a step ends.- name: Publish test reports
- Started in the same step as the tests: the runner stops background processes when a step ends.  if: always()
- Started in the same step as the tests: the runner stops background processes when a step ends.  uses: actions/upload-artifact@v7
- Started in the same step as the tests: the runner stops background processes when a step ends.  with:
- Started in the same step as the tests: the runner stops background processes when a step ends.    name: test-reports-${{ matrix.os }}
- Started in the same step as the tests: the runner stops background processes when a step ends.    path: target/surefire-reports/
- Started in the same step as the tests: the runner stops background processes when a step ends.    if-no-files-found: warn
- Started in the same step as the tests: the runner stops background processes when a step ends.    retention-days: 14
+      - name: Publish test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports-${{ matrix.os }}
+          path: target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 14
 
   real-json-server:
     # Proves the examples also pass against the real json-server the course used,
@@ -58,24 +58,26 @@ jobs:
     timeout-minutes: 15
 
     steps:
- Started in the same step as the tests: the runner stops background processes when a step ends.- uses: actions/checkout@v7
+      - uses: actions/checkout@v7
 
- Started in the same step as the tests: the runner stops background processes when a step ends.- uses: actions/setup-java@v6
- Started in the same step as the tests: the runner stops background processes when a step ends.  with:
- Started in the same step as the tests: the runner stops background processes when a step ends.    distribution: temurin
- Started in the same step as the tests: the runner stops background processes when a step ends.    java-version: "25"
- Started in the same step as the tests: the runner stops background processes when a step ends.    cache: maven
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
 
- Started in the same step as the tests: the runner stops background processes when a step ends.# GitHub's Ubuntu runners come with Node.js, so npx is already there.
- Started in the same step as the tests: the runner stops background processes when a step ends.# Started in the same step as the tests: the runner stops background processes when a step ends.
- Started in the same step as the tests: the runner stops background processes when a step ends.- name: Start json-server on a fresh copy of the course data and run every example against it
- Started in the same step as the tests: the runner stops background processes when a step ends.  run: |
- Started in the same step as the tests: the runner stops background processes when a step ends.    cp src/test/resources/db.json "$RUNNER_TEMP/db.json"
- Started in the same step as the tests: the runner stops background processes when a step ends.    npx --yes json-server@0.17.4 --host 127.0.0.1 --port 3000 "$RUNNER_TEMP/db.json" > "$RUNNER_TEMP/json-server.log" 2>&1 &
- Started in the same step as the tests: the runner stops background processes when a step ends.    for i in $(seq 1 60); do curl -sf http://127.0.0.1:3000/users > /dev/null && break; sleep 1; done
- Started in the same step as the tests: the runner stops background processes when a step ends.    curl -sf http://127.0.0.1:3000/users > /dev/null || { cat "$RUNNER_TEMP/json-server.log"; exit 1; }
- Started in the same step as the tests: the runner stops background processes when a step ends.    ./mvnw --batch-mode --no-transfer-progress verify -Dapi.base.url=http://127.0.0.1:3000
+      # GitHub's Ubuntu runners come with Node.js, so npx is already there.
+      # Started in the same step as the tests: the runner stops background processes when a step ends.
+      # --host 127.0.0.1: on current Node.js "localhost" can mean the IPv6 address (::1) only,
+      # which Java does not try first.
+      - name: Start json-server on a fresh copy of the course data and run every example against it
+        run: |
+          cp src/test/resources/db.json "$RUNNER_TEMP/db.json"
+          npx --yes json-server@0.17.4 --host 127.0.0.1 --port 3000 "$RUNNER_TEMP/db.json" > "$RUNNER_TEMP/json-server.log" 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3000/users > /dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:3000/users > /dev/null || { cat "$RUNNER_TEMP/json-server.log"; exit 1; }
+          ./mvnw --batch-mode --no-transfer-progress verify -Dapi.base.url=http://127.0.0.1:3000
 
- Started in the same step as the tests: the runner stops background processes when a step ends.- name: Show the json-server request log
- Started in the same step as the tests: the runner stops background processes when a step ends.  if: always()
- Started in the same step as the tests: the runner stops background processes when a step ends.  run: cat "$RUNNER_TEMP/json-server.log"
+      - name: Show the json-server request log
+        if: always()
+        run: cat "$RUNNER_TEMP/json-server.log"
