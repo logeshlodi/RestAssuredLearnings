@@ -1,0 +1,85 @@
+package RestAssuredLearnings;
+
+import static org.hamcrest.Matchers.equalTo;
+
+import org.json.simple.JSONObject;
+import org.testng.annotations.Test;
+
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import support.LocalApiTest;
+
+/**
+ * Step 3: PUT, PATCH and DELETE.
+ *
+ * <ul>
+ *   <li><b>PUT</b> replaces the whole resource: fields you leave out are gone.</li>
+ *   <li><b>PATCH</b> changes only the fields you send.</li>
+ *   <li><b>DELETE</b> removes it. json-server answers 200; many APIs (reqres.in included)
+ *       answer 204 No Content. Both are correct HTTP.</li>
+ * </ul>
+ *
+ * <p>What changed in the 2026 update: the requests send {@code Content-Type: application/json},
+ * the empty {@code .header("", "")} is gone, {@code .body()} now comes before {@code .when()}
+ * where it belongs, the tests check the returned body, and they call the local json-server copy
+ * instead of reqres.in.
+ */
+public class PutRequestExample extends LocalApiTest {
+
+    @Test(priority = 1)
+    @SuppressWarnings("unchecked") // json-simple uses raw collection types
+    public void PutRequest() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("name", "Logesh");
+        jsonObject.put("job", "Test Engineer");
+
+        RestAssured.baseURI = baseUrl;
+
+        RestAssured
+            .given()
+                .contentType(ContentType.JSON)
+                .body(jsonObject.toJSONString())
+            .when()
+                .put("/users/2")
+            .then()
+                .statusCode(200)
+                .body("name", equalTo("Logesh"))
+                .body("job", equalTo("Test Engineer"));
+    }
+
+    @Test(priority = 2)
+    @SuppressWarnings("unchecked") // json-simple uses raw collection types
+    public void PatchRequest() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("job", "QA Engineer");
+
+        RestAssured.baseURI = baseUrl;
+
+        RestAssured
+            .given()
+                .contentType(ContentType.JSON)
+                .body(jsonObject.toJSONString())
+            .when()
+                .patch("/users/2")
+            .then()
+                .statusCode(200)
+                // PATCH kept the name that PUT stored and changed only the job.
+                .body("name", equalTo("Logesh"))
+                .body("job", equalTo("QA Engineer"));
+    }
+
+    @Test(priority = 3)
+    public void DeleteRequest() {
+        RestAssured.baseURI = baseUrl;
+
+        RestAssured
+            .given()
+            .when()
+                .delete("/users/2")
+            .then()
+                .statusCode(200);
+
+        // Proof that it is really gone.
+        RestAssured.get("/users/2").then().statusCode(404);
+    }
+}

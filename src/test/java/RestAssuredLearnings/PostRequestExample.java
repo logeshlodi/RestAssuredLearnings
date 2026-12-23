@@ -1,0 +1,51 @@
+package RestAssuredLearnings;
+
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.notNullValue;
+
+import org.json.simple.JSONObject;
+import org.testng.annotations.Test;
+
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import support.LocalApiTest;
+
+/**
+ * Step 3: a POST request with a body built by json-simple.
+ *
+ * <p>What changed in the 2026 update, and why:
+ * <ul>
+ *   <li>The request now sends {@code Content-Type: application/json}. Before, the body went
+ *       out as plain text: reqres.in accepted it anyway, but json-server and most real APIs
+ *       ignore or reject such a body. This is one of the most common API-testing bugs.</li>
+ *   <li>The empty {@code .header("", "")} is gone, and the test checks the body that comes back,
+ *       not only the status code.</li>
+ *   <li>It posts to the local json-server copy instead of reqres.in.</li>
+ * </ul>
+ */
+public class PostRequestExample extends LocalApiTest {
+
+    @Test
+    @SuppressWarnings("unchecked") // json-simple uses raw collection types
+    public void PostRequest() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("name", "Logesh");
+        jsonObject.put("job", "QA Engineer");
+
+        System.out.println(jsonObject.toJSONString());
+
+        RestAssured.baseURI = baseUrl;
+
+        RestAssured
+            .given()
+                .contentType(ContentType.JSON)
+                .body(jsonObject.toJSONString())
+            .when()
+                .post("/users")
+            .then()
+                .statusCode(201)
+                .body("id", notNullValue())
+                .body("name", equalTo("Logesh"))
+                .body("job", equalTo("QA Engineer"));
+    }
+}

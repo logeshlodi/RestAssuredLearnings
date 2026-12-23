@@ -1,0 +1,73 @@
+package RestAssuredLearnings;
+
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.hasSize;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
+
+import org.testng.annotations.Test;
+
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import io.restassured.response.Response;
+import io.restassured.response.ResponseBody;
+import support.LocalApiTest;
+
+/**
+ * Step 3: GET requests with Rest Assured, from the shortest form to the BDD form.
+ *
+ * <p>What changed in the 2026 update, and why:
+ * <ul>
+ *   <li>The calls go to the local json-server copy. reqres.in has asked callers for an API key since 2025, and
+ *       google.co.in is not an API, so neither is a stable target for a learning test.</li>
+ *   <li>The tests were disabled or only printed. They now assert, so a broken example fails.</li>
+ *   <li>{@code .param("", "")} and {@code .header("", "")} sent an empty parameter and header.
+ *       They are replaced by a real query parameter and a real {@code Accept} header.</li>
+ * </ul>
+ */
+public class GetRequestExample extends LocalApiTest {
+
+    @Test(priority = 1)
+    public void SampleGetRequest() {
+        Response response = RestAssured.get(baseUrl + "/friends");
+
+        int StatusCode = response.statusCode();
+        String StatusLine = response.statusLine();
+
+        System.out.println("Status Code is : " + StatusCode);
+        System.out.println("Status Line is : " + StatusLine);
+
+        assertEquals(StatusCode, 200);
+        assertTrue(StatusLine.contains("200"), StatusLine);
+    }
+
+    @Test(priority = 2)
+    public void GetRequest() {
+        Response response = RestAssured.get(baseUrl + "/users/3");
+
+        ResponseBody<?> responseBody = response.body();
+        System.out.println(responseBody.asPrettyString());
+
+        assertEquals(response.jsonPath().getString("name"), "Alan Turing");
+    }
+
+    @Test(priority = 3)
+    public void BDDGetRequest() {
+        // URI stands for Uniform Resource Identifier.
+        // RestAssured.baseURI is global: every later request uses it. That is handy in a small
+        // example but unsafe when tests run in parallel; LocalApiTest resets it after the class.
+        RestAssured.baseURI = baseUrl;
+
+        RestAssured
+            .given()
+                .queryParam("lastname", "Singh")   // becomes ?lastname=Singh
+                .accept(ContentType.JSON)          // the Accept header
+            .when()
+                .get("/friends")
+            .then()
+                .log().ifValidationFails()
+                .statusCode(200)
+                .body("$", hasSize(1))
+                .body("[0].firstname", equalTo("Raghubir"));
+    }
+}
