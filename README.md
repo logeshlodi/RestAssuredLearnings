@@ -3,6 +3,7 @@
 [![Build and test](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Rest Assured 7](https://img.shields.io/badge/Rest%20Assured-7.0.1-green)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 The first steps of API testing in Java, in the order they were learned: plain Java HTTP, then
 Unirest, then Rest Assured, with three JSON libraries along the way.
@@ -94,3 +95,7 @@ testng.xml                             the suite in learning order, for IDEs
 | org.json / json-simple / Jackson | 20261213 / 1.1.1 / 2.23.1 |
 
 These match RestAssuredFramework_Project.
+
+## Licence
+
+[MIT](LICENSE). You can copy, change and reuse the examples, keeping the copyright notice.
