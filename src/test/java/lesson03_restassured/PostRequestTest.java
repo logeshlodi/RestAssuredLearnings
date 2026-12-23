@@ -1,4 +1,4 @@
-package RestAssuredLearnings;
+package lesson03_restassured;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
@@ -11,9 +11,9 @@ import io.restassured.http.ContentType;
 import support.LocalApiTest;
 
 /**
- * Step 3: a POST request with a body built by json-simple.
+ * Lesson 3: a POST request with a body built by json-simple.
  *
- * <p>What changed in the 2026 update, and why:
+ * <p>What changed in the 2026 update, and why (it was {@code RestAssuredLearnings.PostRequestExample}):
  * <ul>
  *   <li>The request now sends {@code Content-Type: application/json}. Before, the body went
  *       out as plain text: reqres.in accepted it anyway, but json-server and most real APIs
@@ -23,11 +23,11 @@ import support.LocalApiTest;
  *   <li>It posts to the local json-server copy instead of reqres.in.</li>
  * </ul>
  */
-public class PostRequestExample extends LocalApiTest {
+public class PostRequestTest extends LocalApiTest {
 
     @Test
     @SuppressWarnings("unchecked") // json-simple uses raw collection types
-    public void PostRequest() {
+    public void postRequest() {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("name", "Logesh");
         jsonObject.put("job", "QA Engineer");

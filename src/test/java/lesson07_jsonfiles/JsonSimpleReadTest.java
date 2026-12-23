@@ -1,4 +1,4 @@
-package jsonOperations;
+package lesson07_jsonfiles;
 
 import static org.testng.Assert.assertEquals;
 
@@ -17,9 +17,9 @@ import org.json.simple.parser.ParseException;
 import org.testng.annotations.Test;
 
 /**
- * Reading a JSON file with json-simple.
+ * Lesson 7: reading a JSON file with json-simple.
  *
- * <p>What changed in the 2026 update, and why:
+ * <p>What changed in the 2026 update, and why (it was {@code jsonOperations.JsonReadExamples}):
  * <ul>
  *   <li>The file is read from the classpath ({@code src/test/resources/data/logesh.json}), so
  *       the example works from any folder, IDE or CI runner. A bare {@code "logesh.json"}
@@ -28,13 +28,13 @@ import org.testng.annotations.Test;
  *   <li>A for-each loop replaces the raw {@code Iterator}, which gave an unchecked warning.</li>
  * </ul>
  */
-public class JsonReadExamples {
+public class JsonSimpleReadTest {
 
     @Test
     public void readPersonFromFile() throws IOException, ParseException {
         JSONParser jsonParse = new JSONParser();
         JSONObject jsonObject;
-        try (InputStream file = JsonReadExamples.class.getResourceAsStream("/data/logesh.json");
+        try (InputStream file = JsonSimpleReadTest.class.getResourceAsStream("/data/logesh.json");
              Reader fileReader = new InputStreamReader(file, StandardCharsets.UTF_8)) {
             jsonObject = (JSONObject) jsonParse.parse(fileReader);
         }

@@ -35,6 +35,8 @@
         <json.version>20261213</json.version>
         <json-simple.version>1.1.1</json-simple.version>
         <jackson.version>2.23.1</jackson.version>
+        <gson.version>2.15.0</gson.version>
+        <jayway-jsonpath.version>3.0.0</jayway-jsonpath.version>
 
         <!-- Build plugins -->
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
@@ -44,6 +46,9 @@
         <maven.resources.plugin.version>3.3.1</maven.resources.plugin.version>
         <maven.clean.plugin.version>3.5.0</maven.clean.plugin.version>
         <maven.install.plugin.version>3.1.4</maven.install.plugin.version>
+
+        <!-- TestNG groups left out of the default run. `-Plive` runs only them. -->
+        <excluded.groups>live</excluded.groups>
     </properties>
 
     <dependencyManagement>
@@ -84,6 +89,14 @@
             <scope>test</scope>
         </dependency>
 
+        <dependency>
+            <!-- Lesson 8: JSON Schema checks (matchesJsonSchemaInClasspath). -->
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-schema-validator</artifactId>
+            <version>${rest-assured.version}</version>
+            <scope>test</scope>
+        </dependency>
+
         <!-- Unirest. The old com.mashape 1.4.9 was abandoned in 2016; Kong's 4.x is its successor. -->
         <dependency>
             <groupId>com.konghq</groupId>
@@ -99,7 +112,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Two JSON libraries side by side: org.json and json-simple. -->
+        <!-- JSON libraries compared in lessons 4, 6 and 7: org.json, json-simple, Gson, Jayway JsonPath. -->
         <dependency>
             <groupId>org.json</groupId>
             <artifactId>json</artifactId>
@@ -119,6 +132,21 @@
                     <artifactId>junit</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+
+        <dependency>
+            <!-- Lesson 7: Gson, compared with Jackson. -->
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>${gson.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <!-- Lesson 6: Jayway JsonPath, the standard JSONPath syntax ($.data[?(@.age > 60)]). -->
+            <groupId>com.jayway.jsonpath</groupId>
+            <artifactId>json-path</artifactId>
+            <version>${jayway-jsonpath.version}</version>
+            <scope>test</scope>
         </dependency>
 
         <dependency>
@@ -186,17 +214,9 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven.surefire.plugin.version}</version>
                 <configuration>
-                    <!-- The examples keep their original class names, which do not end in "Test",
-                         so every class under src/test/java is picked up except the helpers.
-                         Surefire 3.6+ cannot read testng.xml; that file is for running the suite
-                         from an IDE in learning order. -->
-                    <includes>
-                        <include>**/*.java</include>
-                    </includes>
-                    <excludes>
-                        <exclude>support/**</exclude>
-                        <exclude>**/POJO_*.java</exclude>
-                    </excludes>
+                    <!-- Every class ending in Test runs (Surefire's default). Surefire 3.6+ cannot
+                         read testng.xml; that file runs the lessons in order from an IDE. -->
+                    <excludedGroups>${excluded.groups}</excludedGroups>
                 </configuration>
             </plugin>
         </plugins>
@@ -222,4 +242,25 @@
             </plugins>
         </pluginManagement>
     </build>
+
+    <profiles>
+        <!-- ./mvnw verify -Plive : only the lesson 10 tests that call a real public API. -->
+        <profile>
+            <id>live</id>
+            <properties>
+                <excluded.groups>none</excluded.groups>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <groups>live</groups>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

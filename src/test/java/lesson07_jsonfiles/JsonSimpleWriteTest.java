@@ -1,4 +1,4 @@
-package jsonOperations;
+package lesson07_jsonfiles;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
@@ -14,9 +14,9 @@ import org.json.simple.JSONObject;
 import org.testng.annotations.Test;
 
 /**
- * Writing a JSON file with json-simple.
+ * Lesson 7: writing a JSON file with json-simple.
  *
- * <p>What changed in the 2026 update, and why:
+ * <p>What changed in the 2026 update, and why (it was {@code jsonOperations.JsonWriteExamples}):
  * <ul>
  *   <li>json-simple comes from Maven now. It used to be a jar added by hand from a local
  *       {@code D:\} folder, which broke the build on every other machine.</li>
@@ -28,9 +28,9 @@ import org.testng.annotations.Test;
  *
  * <p>json-simple's classes are raw {@code HashMap} and {@code ArrayList} subclasses, which is
  * why the compiler warns about unchecked calls. Newer libraries (org.json, Jackson, Gson) do not
- * have this problem; see {@code RestAssuredExamples} and the POJO examples.
+ * have this problem; see {@link JacksonAndGsonTest}.
  */
-public class JsonWriteExamples {
+public class JsonSimpleWriteTest {
 
     static final Path OUTPUT = Path.of("target", "json-examples", "logesh.json");
 
