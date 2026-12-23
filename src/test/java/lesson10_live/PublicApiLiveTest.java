@@ -23,8 +23,8 @@ import io.restassured.http.ContentType;
  *
  * <p>Why JSONPlaceholder: it is free, needs no key, and has been stable for years. It accepts
  * POST, PUT and DELETE and answers as if it saved them, but nothing is stored, so tests can never
- * break each other. The original examples used dummy.restapiexample.com (now offline) and
- * reqres.in (which has asked for an API key since 2025).
+ * break each other. The original examples used dummy.restapiexample.com, which is now offline
+ * (it redirects to a hosting page), and reqres.in, which still answers.
  *
  * <p>Enterprise note: never make a pull request wait on a public site you do not control. Keep
  * live checks separate, as here, and let the offline suite gate merges.

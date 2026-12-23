@@ -18,8 +18,9 @@ import support.LocalApiTest;
  *
  * <p>What changed in the 2026 update, and why (it was {@code RestAssuredLearnings.GetRequestExample}):
  * <ul>
- *   <li>The calls go to the local json-server copy. reqres.in has asked callers for an API key since 2025, and
- *       google.co.in is not an API, so neither is a stable target for a learning test.</li>
+ *   <li>The calls go to the local json-server copy. reqres.in still answers, but a public
+ *       site you do not control can change its data or rate-limit CI, and google.co.in is not
+ *       an API, so neither makes a stable learning test.</li>
  *   <li>The tests were disabled or only printed. They now assert, so a broken example fails.</li>
  *   <li>{@code .param("", "")} and {@code .header("", "")} sent an empty parameter and header.
  *       They are replaced by a real query parameter and a real {@code Accept} header.</li>
