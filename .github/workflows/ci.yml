@@ -67,15 +67,14 @@ jobs:
           cache: maven
 
       # GitHub's Ubuntu runners come with Node.js, so npx is already there.
-      - name: Start json-server on a fresh copy of the course data
+      # Started in the same step as the tests: the runner stops background processes when a step ends.
+      - name: Start json-server on a fresh copy of the course data and run every example against it
         run: |
           cp src/test/resources/db.json "$RUNNER_TEMP/db.json"
           npx --yes json-server@0.17.4 --port 3000 "$RUNNER_TEMP/db.json" > "$RUNNER_TEMP/json-server.log" 2>&1 &
-          for i in $(seq 1 30); do curl -sf http://localhost:3000/users > /dev/null && exit 0; sleep 1; done
-          cat "$RUNNER_TEMP/json-server.log"; exit 1
-
-      - name: Run every example against it
-        run: ./mvnw --batch-mode --no-transfer-progress verify -Dapi.base.url=http://localhost:3000
+          for i in $(seq 1 60); do curl -sf http://localhost:3000/users > /dev/null && break; sleep 1; done
+          curl -sf http://localhost:3000/users > /dev/null || { cat "$RUNNER_TEMP/json-server.log"; exit 1; }
+          ./mvnw --batch-mode --no-transfer-progress verify -Dapi.base.url=http://localhost:3000
 
       - name: Show the json-server request log
         if: always()
