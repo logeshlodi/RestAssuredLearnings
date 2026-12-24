@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    # Libraries released together are bumped in one pull request, so they never drift apart.
+    groups:
+      rest-assured:
+        patterns: ["io.rest-assured:*"]
+      unirest:
+        patterns: ["com.konghq:*"]
+      testng-and-junit:
+        patterns: ["org.testng:*", "org.junit:*", "org.junit.support:*"]
+      maven-plugins:
+        patterns: ["org.apache.maven.plugins:*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    labels: [dependencies, ci]

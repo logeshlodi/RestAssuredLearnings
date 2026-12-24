@@ -1,0 +1,104 @@
+# Learning roadmap
+
+Ten lessons, about two weeks at an hour a day. Each lesson: read the class Javadoc, run the
+class, change one thing and watch a test fail, then do the exercise. Interview questions for
+each lesson are in [INTERVIEW-PREP.md](INTERVIEW-PREP.md).
+
+Run one class while you study it:
+
+```bash
+./mvnw test -Dtest=GetRequestTest
+```
+
+## Stage 1: what an API call really is
+
+### Lesson 1. Plain Java HTTP (`lesson01_plainjava`)
+
+- **Read:** `HttpUrlConnectionTest`, then `JavaHttpClientTest`.
+- **Learn:** method, URL, headers, body, status; why `getErrorStream()` exists; timeouts;
+  sync versus async.
+- **Exercise:** add a test that GETs `/users/999` and asserts 404. Which stream holds the body?
+
+### Lesson 2. Unirest (`lesson02_unirest`)
+
+- **Read:** `UnirestTest`, side by side with `HttpUrlConnectionTest`.
+- **Learn:** what a client library saves you; checked versus unchecked exceptions; the risk of
+  a static, shared client.
+- **Exercise:** rewrite `getReturnsAllUsers` with `Unirest.spawnInstance()` so it uses its own client.
+- **More ways:** run `classic.UnirestHttpRequestExample`, the original `main` program, and compare
+  it with the test: what does a test give you that printing does not? ([LAPTOP-EXAMPLES.md](LAPTOP-EXAMPLES.md))
+
+## Stage 2: Rest Assured
+
+### Lesson 3. Requests and checks (`lesson03_restassured`)
+
+- **Read:** `GetRequestTest`, `PostRequestTest`, `PutPatchDeleteTest`,
+  `RequestSpecificationStyleTest`, then `ResponseValidationTest`.
+- **Learn:** `given/when/then`; every verb; PUT versus PATCH; headers and content type;
+  Hamcrest collection matchers; GPath `findAll`; `extract()`; soft assertions.
+- **Exercise:** remove `.contentType(ContentType.JSON)` from `PostRequestTest` and explain the
+  failure. Then put it back.
+
+### Lesson 4. Request bodies (`lesson04_requestbodies`)
+
+- **Read:** `OrgJsonBodiesTest`, `MapAndTextBlockBodiesTest`.
+- **Learn:** six ways to build a body and when to use each; reading files from the classpath;
+  templates.
+- **Exercise:** add a `{{city}}` placeholder to `payloads/friend-template.json` and fill it in.
+
+### Lesson 5. POJOs (`lesson05_pojo`)
+
+- **Read:** the classes in `model/`, then `PojoSerializationTest` and `PojoDeserializationTest`.
+- **Learn:** serialisation both ways; `@JsonProperty`; `@JsonIgnoreProperties`; records;
+  `TypeRef`; inheritance instead of copied fields; the Object Mother pattern.
+- **Exercise:** add a `Course` record and read `/friends/1` into it with only the `courseName`.
+
+### Lesson 6. Parsing responses (`lesson06_parsing`)
+
+- **Read:** `JsonPathParsingTest`, `JaywayJsonPathTest`.
+- **Learn:** GPath versus standard JSONPath; filters; deep scan; parse once, query many times.
+- **Exercise:** find the highest `employee_salary` in `/employees` with GPath (`max()`) and
+  with Jayway (`$.data[*].employee_salary` plus Java's `stream().max`).
+
+## Stage 3: beyond the request
+
+### Lesson 7. JSON files and libraries (`lesson07_jsonfiles`)
+
+- **Read:** `JsonSimpleWriteTest`, `JsonSimpleReadTest`, `JacksonAndGsonTest`.
+- **Learn:** four JSON libraries and when each fits; tree model versus object mapping.
+- **Exercise:** write the same person with Gson and compare the output with Jackson's.
+
+### Lesson 8. JSON Schema (`lesson08_schema`)
+
+- **Read:** `JsonSchemaValidationTest` and `src/test/resources/schemas/`.
+- **Learn:** contracts versus values; required fields; types; strict versus open schemas.
+- **Exercise:** set `"additionalProperties": false` in `user.json`, run the test, and decide
+  whether strict is right for this API.
+
+### Lesson 9. Specs, filters and data-driven tests (`lesson09_reuse`)
+
+- **Read:** `SpecsFiltersAndDataDrivenTest`.
+- **Learn:** request and response specifications; filters; path parameters; `@DataProvider`.
+- **Exercise:** write a filter that prints how long each request took.
+
+### Lesson 10. A live public API (`lesson10_live`)
+
+- **Read:** `PublicApiLiveTest` and `.github/workflows/live-api.yml`.
+- **Run:** `./mvnw verify -Plive` (needs internet).
+- **Learn:** why live checks are separate from the main suite.
+- **Exercise:** add a test for JSONPlaceholder's `/comments?postId=1`.
+
+## What next
+
+This repo is the foundation. The framework level is in
+[RestAssuredFramework_Project](https://github.com/logeshlodi/RestAssuredFramework_Project),
+following its own [roadmap](https://github.com/logeshlodi/RestAssuredFramework_Project/blob/master/docs/LEARNING-ROADMAP.md):
+
+| Topic | Where |
+| --- | --- |
+| Authentication (Basic, Bearer, OAuth 2.0) | RestAssuredFramework_Project, module 5 |
+| Mocking with WireMock, retries and resilience | module 7 |
+| BDD with Cucumber | module 9 |
+| Framework design patterns at scale | module 10 |
+| A real Spring Boot service, Kafka, Testcontainers, Pact | module 12 |
+| Allure reports, parallel runs, quality gates | module 13 |

@@ -1,0 +1,46 @@
+{
+  "friends": [
+    { "id": "manoj", "firstname": "Raghubir", "lastname": "Singh", "age": 38 },
+    { "id": "deepak", "firstname": "Tejinder", "lastname": "Bhatti", "age": 30 },
+    {
+      "id": "1",
+      "firstName": "Logesh",
+      "lastName": "V",
+      "mentorName": "Ada Lovelace",
+      "designation": "IT Analyst",
+      "courseName": "API Testing"
+    }
+  ],
+  "users": [
+    { "id": 1, "name": "Ada Lovelace", "job": "Mathematician" },
+    { "id": 2, "name": "Grace Hopper", "job": "Rear Admiral" },
+    { "id": 3, "name": "Alan Turing", "job": "Cryptanalyst" },
+    { "id": 4, "name": "Katherine Johnson", "job": "Mathematician" },
+    { "id": 5, "name": "Linus Torvalds", "job": "Kernel Maintainer" },
+    { "id": 6, "name": "Margaret Hamilton", "job": "Software Engineer" },
+    { "id": 7, "name": "Barbara Liskov", "job": "Computer Scientist" }
+  ],
+  "employees": {
+    "status": "success",
+    "data": [
+      { "id": 1, "employee_name": "Tiger Nixon", "employee_salary": 320800, "employee_age": 61 },
+      { "id": 2, "employee_name": "Garrett Winters", "employee_salary": 170750, "employee_age": 63 },
+      { "id": 3, "employee_name": "Ashton Cox", "employee_salary": 86000, "employee_age": 66 },
+      { "id": 4, "employee_name": "Cedric Kelly", "employee_salary": 433060, "employee_age": 22 },
+      { "id": 5, "employee_name": "Airi Satou", "employee_salary": 162700, "employee_age": 33 },
+      { "id": 6, "employee_name": "Brielle Williamson", "employee_salary": 372000, "employee_age": 61 }
+    ],
+    "message": "Successfully! All records has been fetched."
+  },
+  "lotto": {
+    "lottoId": 5,
+    "winning-numbers": [2, 45, 34, 23, 7, 5, 3],
+    "winners": [
+      { "winnerId": 23, "numbers": [2, 45, 34, 23, 3, 5] },
+      { "winnerId": 54, "numbers": [52, 3, 12, 11, 18, 22] }
+    ]
+  },
+  "posts": [{ "id": 1, "title": "json-server", "author": "typicode" }],
+  "comments": [{ "id": 1, "body": "some comment", "postId": 1 }],
+  "profile": { "name": "typicode" }
+}

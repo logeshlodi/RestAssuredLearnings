@@ -1,0 +1,308 @@
+# Interview preparation
+
+One section per lesson, from beginner to advanced. Each answer is short on purpose: say it in
+your own words, then point to the example in this repo that shows it.
+
+Framework-level topics (authentication, mocking with WireMock, Cucumber, CI design, reporting,
+contract testing with Pact, a real Spring Boot service) are covered in
+[RestAssuredFramework_Project's interview prep](https://github.com/logeshlodi/RestAssuredFramework_Project/blob/master/docs/INTERVIEW-PREP.md).
+This page stays with the foundations.
+
+- [Lesson 1: plain Java HTTP](#lesson-1-plain-java-http)
+- [Lesson 2: Unirest](#lesson-2-unirest)
+- [Lesson 3: Rest Assured requests and checks](#lesson-3-rest-assured-requests-and-checks)
+- [Lesson 4: request bodies](#lesson-4-request-bodies)
+- [Lesson 5: POJOs](#lesson-5-pojos)
+- [Lesson 6: parsing responses](#lesson-6-parsing-responses)
+- [Lesson 7: JSON libraries](#lesson-7-json-libraries)
+- [Lesson 8: JSON Schema](#lesson-8-json-schema)
+- [Lesson 9: specs, filters and data-driven tests](#lesson-9-specs-filters-and-data-driven-tests)
+- [Lesson 10: live public APIs](#lesson-10-live-public-apis)
+- [Real enterprise scenarios](#real-enterprise-scenarios)
+- [Common mistakes across all lessons](#common-mistakes-across-all-lessons)
+
+---
+
+## Lesson 1: plain Java HTTP
+
+Code: `lesson01_plainjava/HttpUrlConnectionTest`, `JavaHttpClientTest`
+
+**Beginner**
+
+1. **What are the parts of an HTTP request and response?** A request has a method, a URL,
+   headers and an optional body. A response has a status code, headers and an optional body.
+2. **What do the status code classes mean?** 1xx informational, 2xx success, 3xx redirect,
+   4xx the client's mistake, 5xx the server's failure.
+3. **Why does a POST with `HttpURLConnection` need `setDoOutput(true)`?** It tells the
+   connection you will write a request body; without it `getOutputStream()` throws.
+
+**Intermediate**
+
+4. **Why read `getErrorStream()` for a 4xx or 5xx?** `getInputStream()` throws an
+   `IOException` for those codes; the error body is on the error stream.
+5. **`HttpURLConnection` or `java.net.http.HttpClient`?** `HttpClient` (Java 11+): immutable,
+   thread-safe, `Duration` timeouts, HTTP/2, async with `CompletableFuture`. `HttpURLConnection`
+   is the 1997 API, kept for old code.
+6. **Why build one `HttpClient` and share it?** It owns a connection pool and threads.
+   One per request wastes both and loses keep-alive.
+
+**Advanced**
+
+7. **What is the difference between a connect timeout and a request timeout?** Connect limits
+   opening the TCP/TLS connection (`HttpClient.Builder.connectTimeout`); request limits the
+   whole exchange until the response headers arrive (`HttpRequest.Builder.timeout`).
+8. **Does `HttpClient` follow redirects?** Not by default: the policy is `Redirect.NEVER`.
+   Set `followRedirects(Redirect.NORMAL)` to follow them, except HTTPS to HTTP.
+9. **When does async help in a test suite?** When one test must fire many independent calls,
+   such as a warm-up or a fan-out check. For ordinary tests, sync is simpler and enough.
+
+- **Enterprise scenario:** a deployment pipeline needs a 20-line health check with no extra
+  dependencies. Plain `HttpClient` with a timeout and a status assertion is the right tool.
+- **Common mistakes:** no timeouts (a hung server hangs CI), unclosed streams, the platform
+  default charset instead of UTF-8, `new URL(String)` (deprecated since Java 20).
+- **Trade-off:** plain Java has no assertions, logging or JSON support, so test code grows fast.
+- **References:** [HttpClient](https://docs.oracle.com/en/java/javase/25/docs/api/java.net.http/java/net/http/HttpClient.html),
+  [RFC 9110 HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110).
+
+## Lesson 2: Unirest
+
+Code: `lesson02_unirest/UnirestTest`
+
+1. **What is Unirest?** A small fluent HTTP client: `Unirest.get(url).asJson()`.
+2. **Why did this repo move from `com.mashape.unirest` to `com.konghq`?** The old artifact had
+   its last release in 2016 and pulled in old Apache HttpClient code. Kong's Unirest 4 is the
+   maintained successor, built on the JDK `HttpClient`.
+3. **Why does Unirest 4 need `unirest-modules-jackson`?** Its core has no JSON parser;
+   the module plugs Jackson (or Gson) in.
+4. **What is the risk of the static `Unirest` object?** It is one shared, global client and
+   config. Tests that change its config affect each other; `Unirest.spawnInstance()` gives an
+   isolated client.
+5. **Unirest or Rest Assured for testing?** Rest Assured: it adds assertions, specs, logging and
+   GPath. Unirest suits application code that only needs to call an API.
+
+- **References:** [Unirest-Java docs](https://kong.github.io/unirest-java/).
+
+## Lesson 3: Rest Assured requests and checks
+
+Code: `lesson03_restassured/*`
+
+**Beginner**
+
+1. **What do `given()`, `when()` and `then()` hold?** `given` the request set-up (headers,
+   params, body), `when` the call (`get`, `post`), `then` the checks.
+2. **What is `baseURI`?** The common start of every URL, so tests only write the path.
+3. **How do you check a status code and a field?**
+   `.then().statusCode(200).body("name", equalTo("Ada Lovelace"))`.
+
+**Intermediate**
+
+4. **PUT or PATCH?** PUT replaces the whole resource (fields you leave out are gone), PATCH
+   changes only what you send. `PutPatchDeleteTest` shows both.
+5. **What does idempotent mean?** Sending the same request twice leaves the same state as
+   once. GET, PUT and DELETE are idempotent; POST is not; PATCH may or may not be.
+6. **DELETE returns 200 here and 204 on reqres.in. Which is right?** Both. 200 may carry a
+   body, 204 must not. Assert what the API's contract documents.
+7. **Why log `ifValidationFails()` instead of `all()`?** Logs stay short when tests pass, and
+   tokens or personal data are printed less often.
+8. **How do you pass a value from one call to the next?** `extract().path("id")` or
+   `extract().as(MyClass.class)`, then use it in the next request
+   (`ResponseValidationTest.extractValuesForTheNextStep`).
+9. **Hard or soft assertions?** Hard stops at the first failure, which suits dependent checks.
+   TestNG's `SoftAssert` collects every failure, which suits many independent fields on one
+   response. Always end with `assertAll()`.
+
+**Advanced**
+
+10. **Why is `RestAssured.baseURI = ...` risky?** It is a static, global setting. In parallel
+    runs one test overwrites another's value. Use a `RequestSpecification` per test or class
+    (lesson 9).
+11. **What changed in Rest Assured 7?** It uses the JDK HTTP client by default (Apache HttpClient is optional), needs Java 17 or newer,
+    and `jsonPath()` lives in the `json-path-gpath` artifact.
+12. **The original POST had no `Content-Type`. Why did it pass on reqres.in and fail on
+    json-server?** reqres.in accepted the body anyway; json-server, like most frameworks,
+    only parses JSON when the header says `application/json` and stored an empty object.
+    A test that passes against a lenient server can hide a real client bug.
+13. **Is `.time(lessThan(5L), SECONDS)` a performance test?** No. It catches a hung or very slow
+    call. Load and latency targets belong in a tool such as k6, Gatling or JMeter.
+
+- **Enterprise scenario:** a team's suite is green locally and red in CI. Cause: tests set
+  `RestAssured.baseURI` and CI runs classes in parallel. Fix: request specs, no global state.
+- **References:** [Rest Assured usage guide](https://github.com/rest-assured/rest-assured/wiki/Usage),
+  [Hamcrest](https://hamcrest.org/JavaHamcrest/).
+
+## Lesson 4: request bodies
+
+Code: `lesson04_requestbodies/*`
+
+1. **Name the ways to build a JSON body.** A string or text block, a `Map`, an org.json
+   `JSONObject`, a POJO, a file, a template with placeholders.
+2. **Which one when?** Text block for fixed examples, `Map` for small dynamic bodies, POJO for
+   anything reused, file or template for large bodies that non-developers edit.
+3. **How do you read a key with a space in GPath?** Quote it: `body("'First Name'", ...)`.
+4. **Why did the template use `Pattern.quote`, and what replaced it?** `replaceAll` treats its
+   first argument as a regex, and `{` is special. `String.replace` swaps plain text, so no
+   quoting is needed.
+5. **Why not send a fixed `id`?** json-server, like most APIs, refuses a duplicate id, so the
+   second run fails. Let the server assign ids and read them back.
+6. **Why not read a test file from `../RestAssuredLearnings/body.json`?** It only works from
+   one folder on one machine. Read from the classpath (`getResourceAsStream("/payloads/...")`).
+
+- **Trade-off:** files and templates keep data out of code but hide what a test sends; a POJO
+  is type-safe but needs a class per shape.
+
+## Lesson 5: POJOs
+
+Code: `lesson05_pojo/*`, `lesson05_pojo/model/*`
+
+**Beginner**
+
+1. **What are serialisation and deserialisation?** Java object to JSON, and JSON back to a
+   Java object.
+2. **How does Jackson name the JSON keys?** After the getters: `getFirstName()` becomes
+   `firstName`, unless `@JsonProperty` says otherwise.
+
+**Intermediate**
+
+3. **Why does Jackson need a no-argument constructor?** It creates the object first and then
+   calls the setters. Records are the exception: Jackson calls their canonical constructor.
+4. **What does `@JsonIgnoreProperties(ignoreUnknown = true)` do, and when should you avoid it?**
+   It skips fields the class doesn't know, so a backwards-compatible API change doesn't break
+   tests. Leave it off when a test should notice new fields, for example a data-leak check.
+5. **How do you map an awkward API name such as `h_No`?** `@JsonProperty("h_No")` on a field
+   with a good Java name (`houseNumber`), as in `Address`.
+6. **How do you read a JSON array into `List<User>`?** `extract().as(new TypeRef<List<User>>() {})`.
+   Java erases generics at run time, so `List<User>.class` can't exist; `TypeRef` keeps the type.
+
+**Advanced**
+
+7. **Why are records a good fit for response models?** Immutable, `equals` for free (one
+   `assertEquals` compares a whole object), no boilerplate.
+8. **Object Mother or Builder for test data?** Object Mother (`Students`) gives named,
+   ready-made objects ("a student with an address"). A Builder suits many optional fields and
+   one-off variations. Large suites often combine them: the mother returns a pre-filled builder.
+9. **Why did `StudentWithAddress` change to extend `SimpleStudent`?** The six shared fields were
+   copied three times. Inheritance removes the copies (DRY); the JSON is unchanged.
+10. **Lombok?** It removes getters and setters with annotations. Teams like the brevity; the
+    cost is an annotation processor and IDE plugin. Records cover many cases without it.
+
+- **References:** [Jackson annotations](https://github.com/FasterXML/jackson-annotations/wiki/Jackson-Annotations),
+  [Rest Assured object mapping](https://github.com/rest-assured/rest-assured/wiki/Usage#object-mapping).
+
+## Lesson 6: parsing responses
+
+Code: `lesson06_parsing/*`
+
+1. **Why are there two "JsonPath" libraries?** Rest Assured's `JsonPath` uses Groovy GPath
+   (`data[5].employee_name`, `findAll { it.age > 60 }`). Jayway JsonPath uses the standard
+   JSONPath syntax (`$.data[5].employee_name`, `$..winnerId`, `[?(@.age > 60)]`), close to
+   RFC 9535 and used by Postman, Karate and many online evaluators.
+2. **What does `..` do in JSONPath?** A deep scan: it finds a key at any depth.
+3. **How do you count items that match a condition in GPath?**
+   `data.findAll { it.employee_age > 60 }.size()`.
+4. **`getList("winners")` returned maps, not strings. Why?** Each item is a JSON object, which
+   Rest Assured returns as a `Map`. Declare the type you really get, or read one field
+   (`winners.winnerId`).
+5. **Performance tip?** Parse once and run many queries: `JsonPath.parse(json)` or keep the
+   `JsonPath` object, instead of re-parsing the body for every value.
+
+- **References:** [RFC 9535 JSONPath](https://www.rfc-editor.org/rfc/rfc9535),
+  [Jayway JsonPath](https://github.com/json-path/JsonPath),
+  [Groovy GPath](https://groovy-lang.org/processing-xml.html#_gpath).
+
+## Lesson 7: JSON libraries
+
+Code: `lesson07_jsonfiles/*`
+
+1. **json-simple, org.json, Jackson or Gson?** Jackson for anything serious (fast, complete,
+   Spring's and Rest Assured's default). Gson is small and simple but in maintenance mode.
+   org.json is fine for quick tree work. json-simple is only worth knowing for old code.
+2. **Why does json-simple return `Long` for `27`?** It reads every whole number as `Long`.
+   Casting to `Integer` throws `ClassCastException`.
+3. **Why does json-simple give "unchecked" warnings?** Its `JSONObject` and `JSONArray` extend
+   raw `HashMap` and `ArrayList`.
+4. **What is Jackson's tree model?** `ObjectMapper.readTree()` returns a `JsonNode` you walk
+   without a class, like org.json's `JSONObject`.
+5. **Is `ObjectMapper` thread-safe?** Yes once configured; create one and reuse it.
+
+- **References:** [Jackson databind](https://github.com/FasterXML/jackson-databind), [Gson](https://github.com/google/gson).
+
+## Lesson 8: JSON Schema
+
+Code: `lesson08_schema/JsonSchemaValidationTest`, `src/test/resources/schemas/`
+
+1. **What does a schema check that a field check doesn't?** The contract: which fields must be
+   there, their types and limits, for every item of a list, in one assertion.
+2. **What does `additionalProperties: false` change?** Unknown fields fail validation. Strict
+   catches leaks of extra data; open (`true`) tolerates backwards-compatible additions. Pick on
+   purpose.
+3. **Which drafts does Rest Assured 7 support?** Its module uses the networknt validator, which
+   supports drafts 4, 6, 7, 2019-09 and 2020-12 and picks one from `$schema`.
+4. **Schema test or contract test?** A schema test checks one provider's response shape.
+   Consumer-driven contracts (Pact) check that what each consumer needs is still provided;
+   see RestAssuredFramework_Project.
+5. **Why keep a negative schema test?** It proves the schema actually rejects a broken
+   response. A schema that accepts anything passes every test.
+
+- **References:** [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step),
+  [networknt validator](https://github.com/networknt/json-schema-validator).
+
+## Lesson 9: specs, filters and data-driven tests
+
+Code: `lesson09_reuse/SpecsFiltersAndDataDrivenTest`
+
+1. **What are `RequestSpecBuilder` and `ResponseSpecBuilder` for?** Shared request set-up and
+   shared response checks, defined once and applied with `.spec(...)`.
+2. **What is a filter?** Code that runs around every request and response: logging, adding an
+   auth or correlation-id header, timing, attaching to a report. Filters form a chain
+   (Chain of Responsibility); each calls `ctx.next(...)`.
+3. **How do you run one test with many data rows in TestNG?** A `@DataProvider` returning
+   `Object[][]`; each row becomes a separate test result.
+4. **Can a DataProvider run in parallel?** Yes, `@DataProvider(parallel = true)`, as long as the
+   test shares no mutable state. The counter in the lesson uses `AtomicInteger` for that reason.
+5. **Path parameter or string concatenation?** `get("/users/{id}", id)` URL-encodes the value
+   and reads better in logs; concatenation can break on spaces or special characters.
+
+## Lesson 10: live public APIs
+
+Code: `lesson10_live/PublicApiLiveTest`, `.github/workflows/live-api.yml`
+
+1. **Why keep live tests out of the default build?** A public site you don't control can be
+   down, slow, rate-limited or changed. That should never block a pull request.
+2. **Why JSONPlaceholder?** Free, no key, stable for years. It fakes writes (POST returns 201
+   with an id, nothing is stored), so tests can't interfere with each other.
+3. **What happened to the course's original sites?** dummy.restapiexample.com redirects to a
+   hosting page (checked December 2026). reqres.in still answers. The weekly workflow prints
+   the status of each one.
+4. **How do enterprises handle third-party APIs in tests?** Mock them in the main suite
+   (WireMock, a local fixture like `LocalJsonServer`), call the real sandbox in a separate,
+   scheduled job, and alert on failures instead of blocking merges.
+
+---
+
+## Real enterprise scenarios
+
+Practise explaining each in two minutes: the problem, how you found it, the fix, what you
+would do to prevent it.
+
+1. **A test passes against staging but the real client fails.** The test never sent
+   `Content-Type: application/json`, and staging was lenient. Lesson 3, question 12.
+2. **The suite hangs in CI for six hours.** A test waited for keyboard input (`Scanner(System.in)`),
+   or a call had no timeout. Fix: no interactive input in tests; timeouts everywhere.
+3. **Tests pass alone and fail together.** Shared state: a global `baseURI`, a fixed id, or one
+   test deleting data another reads. Fix: per-class data (as `LocalApiTest` does), unique ids,
+   no globals.
+4. **A demo API used by 300 tests goes offline.** Every test was coupled to it. Fix: a local
+   fixture or mock for the main suite, and a small live smoke job.
+5. **A response field changes from number to string and nobody notices for a week.** No schema
+   checks. Fix: JSON Schema on key endpoints (lesson 8), contract tests between teams.
+6. **A library has a security alert but nobody uses it.** Unused dependencies still ship risk.
+   Fix: remove them (this repo dropped nine), and let Dependabot group the rest.
+
+## Common mistakes across all lessons
+
+- Asserting only the status code.
+- Printing instead of asserting.
+- Disabling a failing test (`enabled = false`) and forgetting it.
+- Hard-coded absolute paths or machine-specific jars.
+- Real names, addresses or credentials in test data.
+- Swapping actual and expected in TestNG's `assertEquals(actual, expected)`.

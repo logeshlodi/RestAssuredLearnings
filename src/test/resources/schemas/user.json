@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User",
+  "description": "One user from /users. A contract: the fields a client relies on, and their types.",
+  "type": "object",
+  "required": ["id", "name", "job"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "job": { "type": "string" }
+  },
+  "additionalProperties": true
+}
