@@ -18,6 +18,7 @@
     <test name="Lesson 2: Unirest">
         <classes>
             <class name="lesson02_unirest.UnirestTest"/>
+            <class name="lesson02_unirest.classic.UnirestHttpRequestExampleTest"/>
         </classes>
     </test>
 
