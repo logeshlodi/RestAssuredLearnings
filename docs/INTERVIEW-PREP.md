@@ -5,7 +5,7 @@ your own words, then point to the example in this repo that shows it.
 
 Framework-level topics (authentication, mocking with WireMock, Cucumber, CI design, reporting,
 contract testing with Pact, a real Spring Boot service) are covered in
-[RestAssuredFramework_Project's interview prep](https://github.com/logeshlodi/RestAssuredFramework_Project/blob/master/docs/INTERVIEW-PREP.md).
+[RestAssuredFramework_Project's interview prep](https://github.com/logeshlodi/RestAssuredFramework_Project/blob/main/docs/INTERVIEW-PREP.md).
 This page stays with the foundations.
 
 - [Lesson 1: plain Java HTTP](#lesson-1-plain-java-http)
