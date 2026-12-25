@@ -1,6 +1,6 @@
 # RestAssuredLearnings
 
-[![Build and test](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/ci.yml)
+[![Build and test](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/ci.yml)
 [![Live public API](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/live-api.yml/badge.svg)](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/live-api.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Rest Assured 7](https://img.shields.io/badge/Rest%20Assured-7.0.1-green)

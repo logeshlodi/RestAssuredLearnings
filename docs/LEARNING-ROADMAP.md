@@ -92,7 +92,7 @@ Run one class while you study it:
 
 This repo is the foundation. The framework level is in
 [RestAssuredFramework_Project](https://github.com/logeshlodi/RestAssuredFramework_Project),
-following its own [roadmap](https://github.com/logeshlodi/RestAssuredFramework_Project/blob/master/docs/LEARNING-ROADMAP.md):
+following its own [roadmap](https://github.com/logeshlodi/RestAssuredFramework_Project/blob/main/docs/LEARNING-ROADMAP.md):
 
 | Topic | Where |
 | --- | --- |
