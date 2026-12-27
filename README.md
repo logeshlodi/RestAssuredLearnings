@@ -1,7 +1,7 @@
-# RestAssuredLearnings
+# learn-rest-assured
 
-[![Build and test](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/ci.yml)
-[![Live public API](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/live-api.yml/badge.svg)](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/live-api.yml)
+[![Build and test](https://github.com/logeshlodi/learn-rest-assured/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/learn-rest-assured/actions/workflows/ci.yml)
+[![Live public API](https://github.com/logeshlodi/learn-rest-assured/actions/workflows/live-api.yml/badge.svg)](https://github.com/logeshlodi/learn-rest-assured/actions/workflows/live-api.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Rest Assured 7](https://img.shields.io/badge/Rest%20Assured-7.0.1-green)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -20,8 +20,8 @@ API also has a live version that calls a free public practice API: `./mvnw verif
 
 | Repository | Level | Covers |
 | --- | --- | --- |
-| **RestAssuredLearnings** (this one) | Foundations | HTTP in plain Java, Unirest, Rest Assured requests and checks, request bodies, POJOs, JSONPath, JSON libraries, JSON Schema, specs and filters |
-| [RestAssuredFramework_Project](https://github.com/logeshlodi/RestAssuredFramework_Project) | Framework and enterprise | Authentication, WireMock, Cucumber, design patterns at scale, a real Spring Boot service with Kafka and Pact, Allure, parallel runs, quality gates |
+| **learn-rest-assured** (this one) | Foundations | HTTP in plain Java, Unirest, Rest Assured requests and checks, request bodies, POJOs, JSONPath, JSON libraries, JSON Schema, specs and filters |
+| [project-rest-assured-api-framework](https://github.com/logeshlodi/project-rest-assured-api-framework) | Framework and enterprise | Authentication, WireMock, Cucumber, design patterns at scale, a real Spring Boot service with Kafka and Pact, Allure, parallel runs, quality gates |
 
 Topics already taught in RestAssuredFramework_Project are linked from here rather than repeated.
 
@@ -45,8 +45,8 @@ After the ten lessons you will be able to:
 Prerequisites: a JDK 25 and Git. Maven is not needed: the wrapper downloads it.
 
 ```bash
-git clone https://github.com/logeshlodi/RestAssuredLearnings.git
-cd RestAssuredLearnings
+git clone https://github.com/logeshlodi/learn-rest-assured.git
+cd learn-rest-assured
 ./mvnw verify            # Windows: mvnw.cmd verify
 ```
 

@@ -96,8 +96,8 @@ Run one class while you study it:
 ## What next
 
 This repo is the foundation. The framework level is in
-[RestAssuredFramework_Project](https://github.com/logeshlodi/RestAssuredFramework_Project),
-following its own [roadmap](https://github.com/logeshlodi/RestAssuredFramework_Project/blob/main/docs/learning-roadmap.md):
+[project-rest-assured-api-framework](https://github.com/logeshlodi/project-rest-assured-api-framework),
+following its own [roadmap](https://github.com/logeshlodi/project-rest-assured-api-framework/blob/main/docs/learning-roadmap.md):
 
 | Topic | Where |
 | --- | --- |
