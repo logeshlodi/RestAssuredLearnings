@@ -1,0 +1,59 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Every live test: the lessons that call free public practice APIs over the internet
+  (JSONPlaceholder, DummyJSON, Restful-Booker). ./mvnw verify -Plive runs the same classes;
+  this suite is for running them in lesson order from IntelliJ or Eclipse. Needs internet.
+  The sites, and why each lesson uses the one it does, are in the README section
+  "Live versions of the lessons" and in io.github.logeshlodi.restassured.support.LiveApis.
+-->
+<suite name="RestAssuredLearnings live" verbose="1">
+
+    <test name="Lesson 1 live: plain Java HTTP">
+        <classes>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.HttpUrlConnectionLiveTest"/>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.JavaHttpClientLiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Lesson 2 live: Unirest">
+        <classes>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.UnirestLiveTest"/>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.UnirestClassicLiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Lesson 3 live: Rest Assured requests and checks">
+        <classes>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.GetRequestLiveTest"/>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.PostRequestLiveTest"/>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.PutPatchDeleteLiveTest"/>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.RequestSpecificationStyleLiveTest"/>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.ResponseValidationLiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Lesson 6 live: parsing responses">
+        <classes>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.JsonPathParsingLiveTest"/>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.JaywayJsonPathLiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Lesson 8 live: JSON Schema">
+        <classes>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.JsonSchemaValidationLiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Lesson 9 live: specs, filters and data-driven tests">
+        <classes>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.SpecsFiltersAndDataDrivenLiveTest"/>
+        </classes>
+    </test>
+
+    <test name="Lesson 10: a live public API">
+        <classes>
+            <class name="io.github.logeshlodi.restassured.lesson10_live.PublicApiLiveTest"/>
+        </classes>
+    </test>
+</suite>

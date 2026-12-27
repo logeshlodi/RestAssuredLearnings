@@ -1,7 +1,7 @@
-# RestAssuredLearnings
+# learn-rest-assured
 
-[![Build and test](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/ci.yml)
-[![Live public API](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/live-api.yml/badge.svg)](https://github.com/logeshlodi/RestAssuredLearnings/actions/workflows/live-api.yml)
+[![Build and test](https://github.com/logeshlodi/learn-rest-assured/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/learn-rest-assured/actions/workflows/ci.yml)
+[![Live public API](https://github.com/logeshlodi/learn-rest-assured/actions/workflows/live-api.yml/badge.svg)](https://github.com/logeshlodi/learn-rest-assured/actions/workflows/live-api.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Rest Assured 7](https://img.shields.io/badge/Rest%20Assured-7.0.1-green)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -20,8 +20,8 @@ API also has a live version that calls a free public practice API: `./mvnw verif
 
 | Repository | Level | Covers |
 | --- | --- | --- |
-| **RestAssuredLearnings** (this one) | Foundations | HTTP in plain Java, Unirest, Rest Assured requests and checks, request bodies, POJOs, JSONPath, JSON libraries, JSON Schema, specs and filters |
-| [RestAssuredFramework_Project](https://github.com/logeshlodi/RestAssuredFramework_Project) | Framework and enterprise | Authentication, WireMock, Cucumber, design patterns at scale, a real Spring Boot service with Kafka and Pact, Allure, parallel runs, quality gates |
+| **learn-rest-assured** (this one) | Foundations | HTTP in plain Java, Unirest, Rest Assured requests and checks, request bodies, POJOs, JSONPath, JSON libraries, JSON Schema, specs and filters |
+| [project-rest-assured-api-framework](https://github.com/logeshlodi/project-rest-assured-api-framework) | Framework and enterprise | Authentication, WireMock, Cucumber, design patterns at scale, a real Spring Boot service with Kafka and Pact, Allure, parallel runs, quality gates |
 
 Topics already taught in RestAssuredFramework_Project are linked from here rather than repeated.
 
@@ -45,8 +45,8 @@ After the ten lessons you will be able to:
 Prerequisites: a JDK 25 and Git. Maven is not needed: the wrapper downloads it.
 
 ```bash
-git clone https://github.com/logeshlodi/RestAssuredLearnings.git
-cd RestAssuredLearnings
+git clone https://github.com/logeshlodi/learn-rest-assured.git
+cd learn-rest-assured
 ./mvnw verify            # Windows: mvnw.cmd verify
 ```
 
@@ -67,9 +67,10 @@ Expect `Tests run: 60, Failures: 0`. Reports are in `target/surefire-reports/`.
 | 9. Reuse | `SpecsFiltersAndDataDrivenTest` | Request and response specifications, filters, path parameters, `@DataProvider` |
 | 10. Live API | `PublicApiLiveTest`, and one `*LiveTest` per lesson class below | The same skills against live public APIs; skipped by default, run with `-Plive` |
 
-Each lesson is a package, `lesson01_plainjava` to `lesson10_live`, under `src/test/java`, and
+Each lesson is a package, `lesson01_plainjava` to `lesson10_live`, under
+`src/test/java/io/github/logeshlodi/restassured` (the base package `io.github.logeshlodi.restassured`), and
 every class starts with a Javadoc that explains what it teaches and why. Follow
-[docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) for an exercise per lesson.
+[docs/learning-roadmap.md](docs/learning-roadmap.md) for an exercise per lesson.
 
 ## Running tests
 
@@ -78,12 +79,12 @@ every class starts with a Javadoc that explains what it teaches and why. Follow
 | Everything offline | `./mvnw verify` |
 | One class | `./mvnw test -Dtest=PutPatchDeleteTest` |
 | One method | `./mvnw test -Dtest=PutPatchDeleteTest#patchRequest` |
-| One lesson | `./mvnw test -Dtest='lesson05_pojo/**'` |
+| One lesson | `./mvnw test -Dtest='**/lesson05_pojo/**'` |
 | Every live example (needs internet) | `./mvnw verify -Plive` |
 | One live example | `./mvnw verify -Plive -Dtest=PutPatchDeleteLiveTest` |
 | The classic Unirest program on a live API | VM option `-Dapi.base.url=https://jsonplaceholder.typicode.com` |
-| Lessons 1 to 9 in order from an IDE | Right-click `testng.xml` > Run |
-| Every live example from an IDE | Right-click `testng-live.xml` > Run |
+| Lessons 1 to 9 in order from an IDE | Right-click `suites/lessons.xml` > Run |
+| Every live example from an IDE | Right-click `suites/live-lessons.xml` > Run |
 
 ### Run against a real json-server
 
@@ -162,7 +163,7 @@ flowchart LR
 ## Folder structure
 
 ```text
-src/test/java/
+src/test/java/io/github/logeshlodi/restassured/
   lesson01_plainjava/ ... lesson10_live/   one package per lesson; lesson10_live holds every live test
   lesson05_pojo/model/                     the POJOs and the test-data factory (Students)
   lesson02_unirest/classic/                the original Unirest main program (run by hand)
@@ -170,12 +171,13 @@ src/test/java/
 src/test/resources/
   db.json                                  the data every test starts with
   payloads/                                request bodies read from files
-  data/                                    files for the JSON file lessons
+  data/                                    files for the JSON file lessons (person.json)
   schemas/                                 JSON Schemas for lesson 8
-Reference/                                 the original course's json-server start file
+reference/                                 the original course's json-server start file (data-base.json)
 docs/                                      roadmap, interview prep, setup, reports
-testng.xml                                 lessons 1 to 9 in order, for IDEs
-testng-live.xml                            every live test, for IDEs
+suites/
+  lessons.xml                              lessons 1 to 9 in order, for IDEs
+  live-lessons.xml                         every live test, for IDEs
 ```
 
 ## Configuration
@@ -208,13 +210,13 @@ The shared versions match RestAssuredFramework_Project.
 
 | Read this | For |
 | --- | --- |
-| [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) | The lessons in order, with an exercise each, and what to learn next |
-| [docs/INTERVIEW-PREP.md](docs/INTERVIEW-PREP.md) | Beginner to advanced questions per lesson, enterprise scenarios, common mistakes |
-| [docs/ENTERPRISE-NOTES.md](docs/ENTERPRISE-NOTES.md) | Why teams use each technique, when not to, and what it costs |
-| [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md) | Install, IDEs, Docker, CI and fixes for common errors |
-| [docs/MIGRATION.md](docs/MIGRATION.md) | What changed in 2026: old to new class names, files and dependencies |
-| [docs/VALIDATION-REPORT.md](docs/VALIDATION-REPORT.md) | Scores, test results, file-by-file review, risks, future work |
-| [docs/LAPTOP-EXAMPLES.md](docs/LAPTOP-EXAMPLES.md) | More ways: the laptop versions of the examples and where they live now |
+| [docs/learning-roadmap.md](docs/learning-roadmap.md) | The lessons in order, with an exercise each, and what to learn next |
+| [docs/interview-prep.md](docs/interview-prep.md) | Beginner to advanced questions per lesson, enterprise scenarios, common mistakes |
+| [docs/enterprise-notes.md](docs/enterprise-notes.md) | Why teams use each technique, when not to, and what it costs |
+| [docs/setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md) | Install, IDEs, Docker, CI and fixes for common errors |
+| [docs/migration-notes.md](docs/migration-notes.md) | What changed in 2026: old to new class names, files and dependencies |
+| [docs/validation-report.md](docs/validation-report.md) | Scores, test results, file-by-file review, risks, future work |
+| [docs/laptop-files.md](docs/laptop-files.md) | More ways: the laptop versions of the examples and where they live now |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 ## Best practices this repo follows
@@ -233,7 +235,7 @@ The shared versions match RestAssuredFramework_Project.
 - Checkstyle and SpotBugs gates.
 - A parallel-run example.
 
-See the [validation report](docs/VALIDATION-REPORT.md#future-improvements) for the reasoning.
+See the [validation report](docs/validation-report.md#future-improvements) for the reasoning.
 
 ## Contributing and security
 
