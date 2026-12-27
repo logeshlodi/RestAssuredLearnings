@@ -5,9 +5,9 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- The original coordinates are kept so existing IDE imports keep working. -->
-    <groupId>RestAssuredLearnings</groupId>
-    <artifactId>RestAssuredLearnings</artifactId>
+    <!-- Shared naming convention: groupId io.github.logeshlodi, artifactId = the repository's new name. -->
+    <groupId>io.github.logeshlodi</groupId>
+    <artifactId>learn-rest-assured</artifactId>
     <version>2.0.0-SNAPSHOT</version>
     <name>RestAssuredLearnings</name>
     <description>Beginner API testing in Java: plain Java HTTP, Unirest, JSON libraries and Rest Assured, step by step.</description>
@@ -215,7 +215,7 @@
                 <version>${maven.surefire.plugin.version}</version>
                 <configuration>
                     <!-- Every class ending in Test runs (Surefire's default). Surefire 3.6+ cannot
-                         read testng.xml; that file runs the lessons in order from an IDE. -->
+                         read suites/lessons.xml; that file runs the lessons in order from an IDE. -->
                     <excludedGroups>${excluded.groups}</excludedGroups>
                 </configuration>
             </plugin>

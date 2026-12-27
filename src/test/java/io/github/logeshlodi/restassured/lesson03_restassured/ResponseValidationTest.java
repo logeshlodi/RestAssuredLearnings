@@ -1,4 +1,4 @@
-package lesson03_restassured;
+package io.github.logeshlodi.restassured.lesson03_restassured;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
@@ -17,7 +17,7 @@ import org.testng.asserts.SoftAssert;
 
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 3, part 2: checking more than the status code. New in 2026.
@@ -30,7 +30,7 @@ import support.LocalApiTest;
  * collects every failure and reports them together at {@code assertAll()}, which helps when
  * one response has many independent fields to check.
  *
- * <p>Live version (2026-12-27): {@code lesson10_live.ResponseValidationLiveTest} makes the same calls against a
+ * <p>Live version (2026-12-27): {@code io.github.logeshlodi.restassured.lesson10_live.ResponseValidationLiveTest} makes the same calls against a
  * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class ResponseValidationTest extends LocalApiTest {

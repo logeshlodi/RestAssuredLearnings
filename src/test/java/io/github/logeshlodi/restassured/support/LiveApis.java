@@ -1,4 +1,4 @@
-package support;
+package io.github.logeshlodi.restassured.support;
 
 /**
  * The free public practice APIs that the live lessons ({@code lesson10_live}, {@code ./mvnw verify -Plive})

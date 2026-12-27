@@ -1,4 +1,4 @@
-package lesson01_plainjava;
+package io.github.logeshlodi.restassured.lesson01_plainjava;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
@@ -13,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 
 import org.testng.annotations.Test;
 
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 1, part 2: the JDK's modern HTTP client, {@link HttpClient} (Java 11+). New in 2026.
@@ -26,7 +26,7 @@ import support.LocalApiTest;
  * because it adds assertions, logging and JSON handling. Knowing the plain client helps when you
  * write a small tool, a health check, or code with no extra dependencies allowed.
  *
- * <p>Live version (2026-12-27): {@code lesson10_live.JavaHttpClientLiveTest} makes the same calls against a
+ * <p>Live version (2026-12-27): {@code io.github.logeshlodi.restassured.lesson10_live.JavaHttpClientLiveTest} makes the same calls against a
  * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class JavaHttpClientTest extends LocalApiTest {

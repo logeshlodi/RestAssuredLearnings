@@ -1,4 +1,4 @@
-package lesson05_pojo.model;
+package io.github.logeshlodi.restassured.lesson05_pojo.model;
 
 import java.util.List;
 
@@ -15,17 +15,17 @@ public final class Students {
         // Only static factory methods.
     }
 
-    public static SimpleStudent logesh() {
+    public static SimpleStudent sampleStudent() {
         return fillIn(new SimpleStudent());
     }
 
-    public static StudentWithAddress logeshWithAddress() {
+    public static StudentWithAddress studentWithAddress() {
         StudentWithAddress student = fillIn(new StudentWithAddress());
         student.setAddress(bakerStreet());
         return student;
     }
 
-    public static StudentWithAddresses logeshWithTwoAddresses() {
+    public static StudentWithAddresses studentWithTwoAddresses() {
         StudentWithAddresses student = fillIn(new StudentWithAddresses());
         student.setAddress(List.of(bakerStreet(), new Address("742", "Evergreen Terrace", "49007")));
         return student;

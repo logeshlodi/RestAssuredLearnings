@@ -1,4 +1,4 @@
-package lesson09_reuse;
+package io.github.logeshlodi.restassured.lesson09_reuse;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -19,7 +19,7 @@ import io.restassured.filter.log.LogDetail;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 9: stop repeating yourself. Specifications, filters and data-driven tests. New in 2026.
@@ -38,7 +38,7 @@ import support.LocalApiTest;
  * <p>The full framework version of these ideas (config files, environments, auth, reporting) is in
  * RestAssuredFramework_Project.
  *
- * <p>Live version (2026-12-27): {@code lesson10_live.SpecsFiltersAndDataDrivenLiveTest} makes the same calls against a
+ * <p>Live version (2026-12-27): {@code io.github.logeshlodi.restassured.lesson10_live.SpecsFiltersAndDataDrivenLiveTest} makes the same calls against a
  * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class SpecsFiltersAndDataDrivenTest extends LocalApiTest {

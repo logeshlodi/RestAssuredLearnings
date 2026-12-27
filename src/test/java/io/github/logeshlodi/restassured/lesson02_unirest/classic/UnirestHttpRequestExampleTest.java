@@ -1,4 +1,4 @@
-package lesson02_unirest.classic;
+package io.github.logeshlodi.restassured.lesson02_unirest.classic;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.expectThrows;
@@ -14,7 +14,7 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
 import kong.unirest.core.Unirest;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Runs the classic {@link UnirestHttpRequestExample} program the way you would by hand, so CI
@@ -59,7 +59,7 @@ public class UnirestHttpRequestExampleTest extends LocalApiTest {
 
     /**
      * Runs a program and returns what it printed (and still shows it in the build log). Public so
-     * the live version ({@code lesson10_live.UnirestClassicLiveTest}) checks the output the same way.
+     * the live version ({@code io.github.logeshlodi.restassured.lesson10_live.UnirestClassicLiveTest}) checks the output the same way.
      */
     public static String captureOutput(Runnable program) {
         PrintStream original = System.out;
@@ -84,15 +84,15 @@ public class UnirestHttpRequestExampleTest extends LocalApiTest {
         }
 
         @Override
-        public void write(int b) throws java.io.IOException {
-            first.write(b);
-            second.write(b);
+        public void write(int oneByte) throws java.io.IOException {
+            first.write(oneByte);
+            second.write(oneByte);
         }
 
         @Override
-        public void write(byte[] b, int off, int len) throws java.io.IOException {
-            first.write(b, off, len);
-            second.write(b, off, len);
+        public void write(byte[] bytes, int offset, int length) throws java.io.IOException {
+            first.write(bytes, offset, length);
+            second.write(bytes, offset, length);
         }
 
         @Override

@@ -1,4 +1,4 @@
-package support;
+package io.github.logeshlodi.restassured.support;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -228,16 +228,16 @@ public final class LocalJsonServer implements AutoCloseable {
     }
 
     private static long nextId(JSONArray items) {
-        long max = 0;
+        long highestId = 0;
         for (int i = 0; i < items.length(); i++) {
             Object id = items.getJSONObject(i).opt("id");
             if (id instanceof Number number) {
-                max = Math.max(max, number.longValue());
+                highestId = Math.max(highestId, number.longValue());
             } else if (id instanceof String text && text.matches("\\d+")) {
-                max = Math.max(max, Long.parseLong(text));
+                highestId = Math.max(highestId, Long.parseLong(text));
             }
         }
-        return max + 1;
+        return highestId + 1;
     }
 
     private static JSONObject readBody(HttpExchange exchange) throws IOException {

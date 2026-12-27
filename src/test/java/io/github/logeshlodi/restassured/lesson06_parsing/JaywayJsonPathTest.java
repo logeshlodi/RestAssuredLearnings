@@ -1,4 +1,4 @@
-package lesson06_parsing;
+package io.github.logeshlodi.restassured.lesson06_parsing;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
 
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 6, part 2: Jayway JsonPath, the other "JSONPath". New in 2026.
@@ -27,7 +27,7 @@ import support.LocalApiTest;
  *
  * <p>The original pom listed Jayway JsonPath without using it; this class gives it a purpose.
  *
- * <p>Live version (2026-12-27): {@code lesson10_live.JaywayJsonPathLiveTest} makes the same calls against a
+ * <p>Live version (2026-12-27): {@code io.github.logeshlodi.restassured.lesson10_live.JaywayJsonPathLiveTest} makes the same calls against a
  * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class JaywayJsonPathTest extends LocalApiTest {

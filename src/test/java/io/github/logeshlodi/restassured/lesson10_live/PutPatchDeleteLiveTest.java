@@ -1,4 +1,4 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -7,10 +7,10 @@ import org.json.simple.JSONObject;
 import org.testng.annotations.Test;
 
 import io.restassured.http.ContentType;
-import support.LiveApis;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
- * Lesson 3 on a live API: PUT, PATCH and DELETE from {@link lesson03_restassured.PutPatchDeleteTest},
+ * Lesson 3 on a live API: PUT, PATCH and DELETE from {@link io.github.logeshlodi.restassured.lesson03_restassured.PutPatchDeleteTest},
  * sent to JSONPlaceholder.
  *
  * <p>The original called reqres.in, which now limits requests without a personal key (checked

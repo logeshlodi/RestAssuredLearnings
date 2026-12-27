@@ -1,4 +1,4 @@
-package lesson07_jsonfiles;
+package io.github.logeshlodi.restassured.lesson07_jsonfiles;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
@@ -32,7 +32,7 @@ import org.testng.annotations.Test;
  */
 public class JsonSimpleWriteTest {
 
-    static final Path OUTPUT = Path.of("target", "json-examples", "logesh.json");
+    static final Path OUTPUT = Path.of("target", "json-examples", "person.json");
 
     @Test
     @SuppressWarnings("unchecked") // json-simple uses raw collection types

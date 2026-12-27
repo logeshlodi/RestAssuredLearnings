@@ -19,8 +19,8 @@ and put `%JAVA_HOME%\bin` on `PATH`.
 | Build and run every offline test | `./mvnw verify` |
 | One class | `./mvnw test -Dtest=PutPatchDeleteTest` |
 | One method | `./mvnw test -Dtest=PutPatchDeleteTest#patchRequest` |
-| One lesson | `./mvnw test -Dtest='lesson05_pojo/**'` |
-| Every live example (internet) | `./mvnw verify -Plive` (or `testng-live.xml` from the IDE) |
+| One lesson | `./mvnw test -Dtest='**/lesson05_pojo/**'` |
+| Every live example (internet) | `./mvnw verify -Plive` (or `suites/live-lessons.xml` from the IDE) |
 | Against a real json-server | see the README section "Run against a real json-server" |
 | Clean build | `./mvnw clean verify` |
 
@@ -30,7 +30,7 @@ lesson 7 tests write go to `target/json-examples/`.
 ## 3. IDE configuration
 
 - **IntelliJ IDEA:** File > Open, pick `pom.xml`, "Open as Project". Set the project SDK to 25
-  (File > Project Structure). Run a class with the green arrow, or right-click `testng.xml` >
+  (File > Project Structure). Run a class with the green arrow, or right-click `suites/lessons.xml` >
   Run to run lessons 1 to 9 in order. The TestNG plugin is bundled.
 - **Eclipse:** File > Import > Maven > Existing Maven Projects. Install the TestNG plugin from
   the Eclipse Marketplace. Right-click a class > Run As > TestNG Test. The `.classpath` and
@@ -73,7 +73,7 @@ Jenkins or Azure Pipelines: run `./mvnw --batch-mode verify` on a JDK 25 agent a
 | `Connection refused` to 127.0.0.1:3000 | `-Dapi.base.url` is set but json-server isn't running | Start json-server, or drop the property to use the built-in copy |
 | `Connection refused` to `localhost:3000` while curl works | json-server listens on IPv6 only | Start it with `--host 127.0.0.1` and use `http://127.0.0.1:3000` |
 | Tests fail on a second run against json-server | The tests changed its data | Start json-server on a fresh copy of `db.json` |
-| `Parameter "suiteXmlFiles" is not supported` | An old Surefire setup was copied in | Surefire 3.6+ can't read `testng.xml`; use `-Dtest`, groups or the IDE |
+| `Parameter "suiteXmlFiles" is not supported` | An old Surefire setup was copied in | Surefire 3.6+ can't read `suites/lessons.xml`; use `-Dtest`, groups or the IDE |
 | `No Json Parsing Implementation Provided` (Unirest) | `unirest-modules-jackson` is missing | Keep that dependency in `pom.xml` |
 | `cannot access io.restassured.path.json.JsonPath` | `json-path-gpath` is missing | Rest Assured 7 split it out; keep that dependency |
 | `UnknownHostException` in a `*LiveTest` | No internet, or a proxy | Run `-Plive` where the internet is reachable, or skip it (the default) |

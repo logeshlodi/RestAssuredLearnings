@@ -1,7 +1,7 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
-import static lesson02_unirest.classic.UnirestHttpRequestExampleTest.captureOutput;
-import static lesson02_unirest.classic.UnirestHttpRequestExampleTest.statusCodesIn;
+import static io.github.logeshlodi.restassured.lesson02_unirest.classic.UnirestHttpRequestExampleTest.captureOutput;
+import static io.github.logeshlodi.restassured.lesson02_unirest.classic.UnirestHttpRequestExampleTest.statusCodesIn;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
@@ -9,8 +9,8 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
 import kong.unirest.core.Unirest;
-import lesson02_unirest.classic.UnirestHttpRequestExample;
-import support.LiveApis;
+import io.github.logeshlodi.restassured.lesson02_unirest.classic.UnirestHttpRequestExample;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
  * Lesson 2, second approach on a live API: the classic {@link UnirestHttpRequestExample} program,

@@ -1,4 +1,4 @@
-package lesson08_schema;
+package io.github.logeshlodi.restassured.lesson08_schema;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -7,7 +7,7 @@ import static org.hamcrest.Matchers.not;
 
 import org.testng.annotations.Test;
 
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 8: checking the shape of a response with JSON Schema. New in 2026.
@@ -22,7 +22,7 @@ import support.LocalApiTest;
  * {@code $schema} line and supports drafts 4, 6, 7, 2019-09 and 2020-12 (draft 7 here).
  * Contract testing across teams (Pact, OpenAPI) goes further: see RestAssuredFramework_Project.
  *
- * <p>Live version (2026-12-27): {@code lesson10_live.JsonSchemaValidationLiveTest} makes the same calls against a
+ * <p>Live version (2026-12-27): {@code io.github.logeshlodi.restassured.lesson10_live.JsonSchemaValidationLiveTest} makes the same calls against a
  * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class JsonSchemaValidationTest extends LocalApiTest {

@@ -3,6 +3,8 @@
 **Date:** 2026-12-23 · **Baseline:** `master` at `a9c87d3` (Dec 11) · **Delivered in:** PR #4 (build and
 fixes), PR #6 (lessons and new examples), and this docs PR.
 
+> **Names in this report are the names of December 23, 2026.** On December 27, 2026 the repository moved to the shared naming convention: the lessons and `support` moved under the base package `io.github.logeshlodi.restassured`, `testng.xml` and `testng-live.xml` became `suites/lessons.xml` and `suites/live-lessons.xml`, `Reference/` became `reference/`, `data/logesh.json` became `data/person.json` and the docs became lowercase kebab-case. See [migration-notes.md](migration-notes.md).
+
 ## Executive summary
 
 On the baseline the project compiled, but most of it could not run. Five examples called an

@@ -1,4 +1,4 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
@@ -9,10 +9,10 @@ import org.testng.annotations.Test;
 import kong.unirest.core.HttpResponse;
 import kong.unirest.core.JsonNode;
 import kong.unirest.core.Unirest;
-import support.LiveApis;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
- * Lesson 2 on a live API: the four Unirest calls of {@link lesson02_unirest.UnirestTest}, sent
+ * Lesson 2 on a live API: the four Unirest calls of {@link io.github.logeshlodi.restassured.lesson02_unirest.UnirestTest}, sent
  * to JSONPlaceholder instead of dummy.restapiexample.com (suspended, checked 2026-12-27).
  *
  * <p>One check differs from the local lesson, on purpose: after DELETE the local json-server copy

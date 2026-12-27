@@ -1,4 +1,4 @@
-package lesson03_restassured;
+package io.github.logeshlodi.restassured.lesson03_restassured;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
@@ -8,7 +8,7 @@ import org.testng.annotations.Test;
 
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 3: a POST request with a body built by json-simple.
@@ -23,7 +23,7 @@ import support.LocalApiTest;
  *   <li>It posts to the local json-server copy instead of reqres.in.</li>
  * </ul>
  *
- * <p>Live version (2026-12-27): {@code lesson10_live.PostRequestLiveTest} makes the same calls against a
+ * <p>Live version (2026-12-27): {@code io.github.logeshlodi.restassured.lesson10_live.PostRequestLiveTest} makes the same calls against a
  * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class PostRequestTest extends LocalApiTest {

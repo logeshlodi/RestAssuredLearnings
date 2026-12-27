@@ -1,4 +1,4 @@
-package lesson05_pojo;
+package io.github.logeshlodi.restassured.lesson05_pojo;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -8,9 +8,9 @@ import static org.hamcrest.Matchers.notNullValue;
 import org.testng.annotations.Test;
 
 import io.restassured.http.ContentType;
-import lesson05_pojo.model.SimpleStudent;
-import lesson05_pojo.model.Students;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.lesson05_pojo.model.SimpleStudent;
+import io.github.logeshlodi.restassured.lesson05_pojo.model.Students;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 5: sending Java objects instead of JSON text (serialisation).
@@ -28,7 +28,7 @@ public class PojoSerializationTest extends LocalApiTest {
 
     @Test(priority = 1)
     public void postSimplePojo() {
-        SimpleStudent student = Students.logesh();
+        SimpleStudent student = Students.sampleStudent();
 
         given()
             .contentType(ContentType.JSON)
@@ -47,7 +47,7 @@ public class PojoSerializationTest extends LocalApiTest {
     public void postPojoWithNestedObject() {
         given()
             .contentType(ContentType.JSON)
-            .body(Students.logeshWithAddress())
+            .body(Students.studentWithAddress())
         .when()
             .post(baseUrl + "/friends")
         .then()
@@ -61,7 +61,7 @@ public class PojoSerializationTest extends LocalApiTest {
     public void postPojoWithListOfObjects() {
         given()
             .contentType(ContentType.JSON)
-            .body(Students.logeshWithTwoAddresses())
+            .body(Students.studentWithTwoAddresses())
         .when()
             .post(baseUrl + "/friends")
         .then()

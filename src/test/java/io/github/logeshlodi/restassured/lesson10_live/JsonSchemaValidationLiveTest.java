@@ -1,4 +1,4 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -7,10 +7,10 @@ import static org.hamcrest.Matchers.not;
 
 import org.testng.annotations.Test;
 
-import support.LiveApis;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
- * Lesson 8 on a live API: the JSON Schema checks of {@link lesson08_schema.JsonSchemaValidationTest},
+ * Lesson 8 on a live API: the JSON Schema checks of {@link io.github.logeshlodi.restassured.lesson08_schema.JsonSchemaValidationTest},
  * on JSONPlaceholder's users.
  *
  * <p>A live API's users have more fields than the local copy's, including nested objects, so they

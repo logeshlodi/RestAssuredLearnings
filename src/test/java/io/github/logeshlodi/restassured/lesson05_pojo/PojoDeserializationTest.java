@@ -1,4 +1,4 @@
-package lesson05_pojo;
+package io.github.logeshlodi.restassured.lesson05_pojo;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -10,11 +10,11 @@ import org.testng.annotations.Test;
 
 import io.restassured.common.mapper.TypeRef;
 import io.restassured.http.ContentType;
-import lesson05_pojo.model.SimpleStudent;
-import lesson05_pojo.model.StudentWithAddress;
-import lesson05_pojo.model.Students;
-import lesson05_pojo.model.User;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.lesson05_pojo.model.SimpleStudent;
+import io.github.logeshlodi.restassured.lesson05_pojo.model.StudentWithAddress;
+import io.github.logeshlodi.restassured.lesson05_pojo.model.Students;
+import io.github.logeshlodi.restassured.lesson05_pojo.model.User;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 5, part 2: reading a response into Java objects (deserialisation). New in 2026.
@@ -64,7 +64,7 @@ public class PojoDeserializationTest extends LocalApiTest {
     public void roundTripANestedPojo() {
         StudentWithAddress created = given()
             .contentType(ContentType.JSON)
-            .body(Students.logeshWithAddress())
+            .body(Students.studentWithAddress())
         .when()
             .post(baseUrl + "/friends")
         .then()

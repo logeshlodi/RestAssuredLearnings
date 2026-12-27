@@ -1,4 +1,4 @@
-package lesson04_requestbodies;
+package io.github.logeshlodi.restassured.lesson04_requestbodies;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -10,7 +10,7 @@ import java.util.Map;
 import org.testng.annotations.Test;
 
 import io.restassured.http.ContentType;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 4, part 2: two more ways to build a body. New in 2026.

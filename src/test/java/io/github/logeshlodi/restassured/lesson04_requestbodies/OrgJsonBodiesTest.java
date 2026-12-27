@@ -1,4 +1,4 @@
-package lesson04_requestbodies;
+package io.github.logeshlodi.restassured.lesson04_requestbodies;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -19,7 +19,7 @@ import org.testng.annotations.Test;
 
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 4: five ways to build a JSON request body with org.json, against json-server.
@@ -161,18 +161,18 @@ public class OrgJsonBodiesTest extends LocalApiTest {
                 "Designation", "Captain",
                 "Experience", "10");
 
-        String data = template;
+        String filledBody = template;
         for (Map.Entry<String, String> value : values.entrySet()) {
             // String.replace swaps plain text. replaceAll would read "{{" as regex syntax,
             // which is why the original needed Pattern.quote.
-            data = data.replace("{{" + value.getKey() + "}}", value.getValue());
+            filledBody = filledBody.replace("{{" + value.getKey() + "}}", value.getValue());
         }
-        System.out.println("Body sent: " + data);
-        assertFalse(data.contains("{{"), "Every placeholder should be filled: " + data);
+        System.out.println("Body sent: " + filledBody);
+        assertFalse(filledBody.contains("{{"), "Every placeholder should be filled: " + filledBody);
 
         given()
             .contentType(ContentType.JSON)
-            .body(data)
+            .body(filledBody)
         .when()
             .post(baseUrl + "/friends")
         .then()

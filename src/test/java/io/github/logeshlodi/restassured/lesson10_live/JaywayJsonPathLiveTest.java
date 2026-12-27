@@ -1,4 +1,4 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -10,11 +10,11 @@ import org.testng.annotations.Test;
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
 
-import support.LiveApis;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
  * Lesson 6, part 2 on live APIs: the standard JSONPath queries of
- * {@link lesson06_parsing.JaywayJsonPathTest}, on DummyJSON's user list (in place of the
+ * {@link io.github.logeshlodi.restassured.lesson06_parsing.JaywayJsonPathTest}, on DummyJSON's user list (in place of the
  * suspended dummy.restapiexample.com employee list, checked 2026-12-27) and JSONPlaceholder's
  * users (for the deep scan, since every user there has a nested {@code address.geo}).
  */

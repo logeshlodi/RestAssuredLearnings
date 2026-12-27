@@ -15,13 +15,13 @@ This is a personal learning repository, but issues and pull requests are welcome
 - Extend `support.LocalApiTest` and call `baseUrl`, so it runs offline. If it must call a real
   public API, put it in `lesson10_live` with `groups = "live"`; a live version of a lesson class
   is named after it (`PutPatchDeleteTest` becomes `PutPatchDeleteLiveTest`), uses an address from
-  `support.LiveApis` (a free practice API with no key) and is listed in `testng-live.xml`.
+  `support.LiveApis` (a free practice API with no key) and is listed in `suites/live-lessons.xml`.
 - Start the class with a Javadoc that says what it teaches and why the technique is used.
 - Assert on the result. Print only as a learning aid.
 - If the test changes data, use a record no other class changes, so the suite still passes
   against one shared json-server (see `db.json`).
-- Add the class to `testng.xml`, the README lesson table and, if useful, a question to
-  `docs/INTERVIEW-PREP.md`.
+- Add the class to `suites/lessons.xml`, the README lesson table and, if useful, a question to
+  `docs/interview-prep.md`.
 
 ## Style
 

@@ -1,4 +1,4 @@
-package lesson07_jsonfiles;
+package io.github.logeshlodi.restassured.lesson07_jsonfiles;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
@@ -35,7 +35,7 @@ import com.google.gson.annotations.SerializedName;
  */
 public class JacksonAndGsonTest {
 
-    /** The same person as {@code data/logesh.json}. The JSON key has a space, so it needs a mapping. */
+    /** The same person as {@code data/person.json}. The JSON key has a space, so it needs a mapping. */
     static final class Person {
         @JsonProperty("Name")
         @SerializedName("Name")
@@ -56,7 +56,7 @@ public class JacksonAndGsonTest {
     public void jacksonReadsAFileIntoAnObject() throws IOException {
         ObjectMapper mapper = new ObjectMapper();
         Person person;
-        try (InputStream file = JacksonAndGsonTest.class.getResourceAsStream("/data/logesh.json")) {
+        try (InputStream file = JacksonAndGsonTest.class.getResourceAsStream("/data/person.json")) {
             person = mapper.readValue(file, Person.class);
         }
 
@@ -69,7 +69,7 @@ public class JacksonAndGsonTest {
     public void jacksonTreeModelNeedsNoClass() throws IOException {
         // readTree is Jackson's version of org.json's JSONObject: no class needed.
         JsonNode tree;
-        try (InputStream file = JacksonAndGsonTest.class.getResourceAsStream("/data/logesh.json")) {
+        try (InputStream file = JacksonAndGsonTest.class.getResourceAsStream("/data/person.json")) {
             tree = new ObjectMapper().readTree(file);
         }
 
@@ -85,7 +85,7 @@ public class JacksonAndGsonTest {
         person.specialQualities = List.of("Simple", "Active Person");
 
         Files.createDirectories(OUTPUT_DIRECTORY);
-        Path file = OUTPUT_DIRECTORY.resolve("logesh-jackson.json");
+        Path file = OUTPUT_DIRECTORY.resolve("person-jackson.json");
         new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT).writeValue(file.toFile(), person);
 
         String written = Files.readString(file);
@@ -96,7 +96,7 @@ public class JacksonAndGsonTest {
     public void gsonDoesTheSameInTwoLines() throws IOException {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         Person person;
-        try (InputStream file = JacksonAndGsonTest.class.getResourceAsStream("/data/logesh.json")) {
+        try (InputStream file = JacksonAndGsonTest.class.getResourceAsStream("/data/person.json")) {
             person = gson.fromJson(new String(file.readAllBytes(), StandardCharsets.UTF_8), Person.class);
         }
         String backToJson = gson.toJson(person);

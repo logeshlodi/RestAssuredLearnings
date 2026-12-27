@@ -1,4 +1,4 @@
-package support;
+package io.github.logeshlodi.restassured.support;
 
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;

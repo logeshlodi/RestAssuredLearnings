@@ -1,4 +1,4 @@
-package lesson03_restassured;
+package io.github.logeshlodi.restassured.lesson03_restassured;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
@@ -11,7 +11,7 @@ import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.response.ResponseBody;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 3: GET requests with Rest Assured, from the shortest form to the BDD form.
@@ -26,7 +26,7 @@ import support.LocalApiTest;
  *       They are replaced by a real query parameter and a real {@code Accept} header.</li>
  * </ul>
  *
- * <p>Live version (2026-12-27): {@code lesson10_live.GetRequestLiveTest} makes the same calls against a
+ * <p>Live version (2026-12-27): {@code io.github.logeshlodi.restassured.lesson10_live.GetRequestLiveTest} makes the same calls against a
  * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class GetRequestTest extends LocalApiTest {

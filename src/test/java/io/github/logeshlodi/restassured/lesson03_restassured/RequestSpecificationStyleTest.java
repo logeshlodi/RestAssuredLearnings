@@ -1,4 +1,4 @@
-package lesson03_restassured;
+package io.github.logeshlodi.restassured.lesson03_restassured;
 
 import org.json.simple.JSONObject;
 import org.testng.Assert;
@@ -8,7 +8,7 @@ import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 3: the non-BDD style, with a {@link RequestSpecification} built step by step.
@@ -21,7 +21,7 @@ import support.LocalApiTest;
  * ({@code PUT /users/4}); the request sends {@code Content-Type: application/json}; the body that
  * comes back is checked too; and the class is named in Java's {@code UpperCamelCase}.
  *
- * <p>Live version (2026-12-27): {@code lesson10_live.RequestSpecificationStyleLiveTest} makes the same calls against a
+ * <p>Live version (2026-12-27): {@code io.github.logeshlodi.restassured.lesson10_live.RequestSpecificationStyleLiveTest} makes the same calls against a
  * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class RequestSpecificationStyleTest extends LocalApiTest {

@@ -1,8 +1,8 @@
 # Changelog
 
 All notable changes to this learning project. Dates are YYYY-MM-DD.
-Details and the reasons behind each change are in [docs/VALIDATION-REPORT.md](docs/VALIDATION-REPORT.md)
-and [docs/MIGRATION.md](docs/MIGRATION.md).
+Details and the reasons behind each change are in [docs/validation-report.md](docs/validation-report.md)
+and [docs/migration-notes.md](docs/migration-notes.md).
 
 ## [Unreleased]
 
@@ -10,12 +10,26 @@ and [docs/MIGRATION.md](docs/MIGRATION.md).
 - A live twin in `lesson10_live` for every lesson class written against a public API, and for
   the 2026 lessons that check the same kind of data: 13 classes, 42 live tests with lesson 10,
   on JSONPlaceholder, DummyJSON and Restful-Booker (no keys). `support.LiveApis` holds the
-  addresses, `testng-live.xml` runs them from an IDE, and the README lists which lesson moved
+  addresses, `suites/live-lessons.xml` runs them from an IDE, and the README lists which lesson moved
   where and why.
 - The live workflow runs on pull requests that change tests or the pom, and fails if a live test
   is skipped.
 
 ### Changed
+- Shared naming convention (the same rules as the other learning repos): every lesson package
+  (`lesson01_plainjava` to `lesson10_live`) and `support` moved under the base package
+  `io.github.logeshlodi.restassured`; Maven coordinates are now `io.github.logeshlodi:learn-rest-assured`
+  (were `RestAssuredLearnings:RestAssuredLearnings`).
+- `testng.xml` → `suites/lessons.xml`, `testng-live.xml` → `suites/live-lessons.xml`,
+  `Reference/data_Base.json` → `reference/data-base.json`, `data/logesh.json` → `data/person.json`
+  (the files the JSON lessons write are now `person.json` and `person-jackson.json`), and every
+  `docs/*.md` to lowercase kebab-case (`MIGRATION.md` → `migration-notes.md`,
+  `LAPTOP-EXAMPLES.md` → `laptop-files.md`).
+- Clearer names: `Students.logesh()`, `logeshWithAddress()`, `logeshWithTwoAddresses()` →
+  `sampleStudent()`, `studentWithAddress()`, `studentWithTwoAddresses()`; short variables such as
+  `jo`, `data`, `record`, `max`, `b`/`off`/`len` → `responseJson`, `filledBody`, `currentName`,
+  `highestId`, `bytes`/`offset`/`length`. Test data, endpoints and assertions are unchanged.
+- One lesson by path is now `-Dtest='**/lesson05_pojo/**'`.
 - dummy.restapiexample.com is suspended and reqres.in is a rate-limited shared demo without a
   key (checked 2026-12-27), so their lessons' live versions use JSONPlaceholder and DummyJSON.
 - The classic Unirest program can run against a live API (`-Dapi.base.url=...`): after POST it
@@ -23,7 +37,7 @@ and [docs/MIGRATION.md](docs/MIGRATION.md).
 - `lesson02_unirest.classic.UnirestHttpRequestExample`: the laptop version of the original Unirest
   `main` program, on Unirest 4 and the built-in json-server copy. Each call checks its status
   code; `classic.UnirestHttpRequestExampleTest` runs its `main` in every build.
-- `docs/LAPTOP-EXAMPLES.md`: where each laptop-files change went.
+- `docs/laptop-files.md`: where each laptop-files change went.
 
 ## [2.0.0] - 2026-12-23
 

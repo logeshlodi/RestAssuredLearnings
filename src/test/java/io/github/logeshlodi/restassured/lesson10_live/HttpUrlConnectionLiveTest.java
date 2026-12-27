@@ -1,8 +1,8 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
-import static lesson01_plainjava.HttpUrlConnectionTest.openUrl;
-import static lesson01_plainjava.HttpUrlConnectionTest.readResult;
-import static lesson01_plainjava.HttpUrlConnectionTest.writeJson;
+import static io.github.logeshlodi.restassured.lesson01_plainjava.HttpUrlConnectionTest.openUrl;
+import static io.github.logeshlodi.restassured.lesson01_plainjava.HttpUrlConnectionTest.readResult;
+import static io.github.logeshlodi.restassured.lesson01_plainjava.HttpUrlConnectionTest.writeJson;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
@@ -11,12 +11,12 @@ import java.net.HttpURLConnection;
 
 import org.testng.annotations.Test;
 
-import lesson01_plainjava.HttpUrlConnectionTest.Result;
-import support.LiveApis;
+import io.github.logeshlodi.restassured.lesson01_plainjava.HttpUrlConnectionTest.Result;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
  * Lesson 1 on a live API: the four {@code HttpURLConnection} calls of
- * {@link lesson01_plainjava.HttpUrlConnectionTest}, sent to JSONPlaceholder.
+ * {@link io.github.logeshlodi.restassured.lesson01_plainjava.HttpUrlConnectionTest}, sent to JSONPlaceholder.
  *
  * <p>Why JSONPlaceholder (2026-12-27): the original example called dummy.restapiexample.com,
  * whose address now redirects to an "account suspended" page. JSONPlaceholder has the same kind

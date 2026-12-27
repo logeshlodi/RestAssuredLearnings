@@ -1,4 +1,4 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
@@ -14,11 +14,11 @@ import java.util.concurrent.CompletableFuture;
 
 import org.testng.annotations.Test;
 
-import support.LiveApis;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
  * Lesson 1, part 2 on a live API: the JDK's {@link HttpClient} examples of
- * {@link lesson01_plainjava.JavaHttpClientTest}, sent to JSONPlaceholder.
+ * {@link io.github.logeshlodi.restassured.lesson01_plainjava.JavaHttpClientTest}, sent to JSONPlaceholder.
  *
  * <p>Over the internet the asynchronous example shows why {@code sendAsync} exists: three
  * requests are in flight at once, so the wait is about one round trip instead of three.

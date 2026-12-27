@@ -1,4 +1,4 @@
-package lesson07_jsonfiles;
+package io.github.logeshlodi.restassured.lesson07_jsonfiles;
 
 import static org.testng.Assert.assertEquals;
 
@@ -21,8 +21,8 @@ import org.testng.annotations.Test;
  *
  * <p>What changed in the 2026 update, and why (it was {@code jsonOperations.JsonReadExamples}):
  * <ul>
- *   <li>The file is read from the classpath ({@code src/test/resources/data/logesh.json}), so
- *       the example works from any folder, IDE or CI runner. A bare {@code "logesh.json"}
+ *   <li>The file is read from the classpath ({@code src/test/resources/data/person.json}), so
+ *       the example works from any folder, IDE or CI runner. A bare {@code "person.json"}
  *       only worked when the program was started from the project folder.</li>
  *   <li>The reader is closed by try-with-resources, and the file is read as UTF-8.</li>
  *   <li>A for-each loop replaces the raw {@code Iterator}, which gave an unchecked warning.</li>
@@ -34,7 +34,7 @@ public class JsonSimpleReadTest {
     public void readPersonFromFile() throws IOException, ParseException {
         JSONParser jsonParse = new JSONParser();
         JSONObject jsonObject;
-        try (InputStream file = JsonSimpleReadTest.class.getResourceAsStream("/data/logesh.json");
+        try (InputStream file = JsonSimpleReadTest.class.getResourceAsStream("/data/person.json");
              Reader fileReader = new InputStreamReader(file, StandardCharsets.UTF_8)) {
             jsonObject = (JSONObject) jsonParse.parse(fileReader);
         }

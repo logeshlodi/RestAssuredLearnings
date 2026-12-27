@@ -27,7 +27,7 @@ the user that POST just created, so the program can run again and again against 
 
 | Laptop file | Now |
 | --- | --- |
-| `RestAssuredLearnings/src/main/java/UsingUnirestHTTPClient/UnirestHttpRequestExample.java` | `src/test/java/lesson02_unirest/classic/UnirestHttpRequestExample.java` (second approach) and `lesson02_unirest/UnirestTest` |
-| `RestAssuredLearnings/src/main/java/DataParsing_UsingJSONPath_LocalHost/ResponseParsing_JSONPath.java` | `src/test/java/lesson06_parsing/JsonPathParsingTest.java` (import order only; nothing to add) |
+| `RestAssuredLearnings/src/main/java/UsingUnirestHTTPClient/UnirestHttpRequestExample.java` | `src/test/java/io/github/logeshlodi/restassured/lesson02_unirest/classic/UnirestHttpRequestExample.java` (second approach) and `lesson02_unirest/UnirestTest` |
+| `RestAssuredLearnings/src/main/java/DataParsing_UsingJSONPath_LocalHost/ResponseParsing_JSONPath.java` | `src/test/java/io/github/logeshlodi/restassured/lesson06_parsing/JsonPathParsingTest.java` (import order only; nothing to add) |
 | `RestAssuredLearnings/pom.xml` | `pom.xml` already has every change: Java 25, Kong Unirest 4 (plus the Jackson module it needs), org.json, Gson |
 | `.classpath`, `.project`, `.settings/` | Not in Git: Eclipse regenerates them from `pom.xml` (see `.gitignore`) |

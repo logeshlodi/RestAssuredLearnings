@@ -1,4 +1,4 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
@@ -11,10 +11,10 @@ import org.testng.annotations.Test;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import support.LiveApis;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
- * Lesson 3 on a live API: the GET examples of {@link lesson03_restassured.GetRequestTest}, sent
+ * Lesson 3 on a live API: the GET examples of {@link io.github.logeshlodi.restassured.lesson03_restassured.GetRequestTest}, sent
  * to JSONPlaceholder.
  *
  * <p>What changed from the original example, and why (checked 2026-12-27): it called

@@ -1,4 +1,4 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
@@ -8,10 +8,10 @@ import org.testng.annotations.Test;
 
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
-import support.LiveApis;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
- * Lesson 3 on a live API: the json-simple POST of {@link lesson03_restassured.PostRequestTest},
+ * Lesson 3 on a live API: the json-simple POST of {@link io.github.logeshlodi.restassured.lesson03_restassured.PostRequestTest},
  * sent to JSONPlaceholder.
  *
  * <p>The original posted to reqres.in, which is now a shared demo with a low daily limit unless

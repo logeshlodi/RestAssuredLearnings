@@ -1,4 +1,4 @@
-package lesson05_pojo.model;
+package io.github.logeshlodi.restassured.lesson05_pojo.model;
 
 import java.util.List;
 

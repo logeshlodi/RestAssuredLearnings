@@ -1,10 +1,10 @@
-package lesson02_unirest.classic;
+package io.github.logeshlodi.restassured.lesson02_unirest.classic;
 
 import kong.unirest.core.HttpResponse;
 import kong.unirest.core.JsonNode;
 import kong.unirest.core.Unirest;
-import support.LocalApiTest;
-import support.LocalJsonServer;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalJsonServer;
 
 /**
  * Lesson 2, second approach: the original Unirest example as a plain {@code main} program.
@@ -17,7 +17,7 @@ import support.LocalJsonServer;
  * {@link IllegalStateException} on a wrong one, so the program stops with an error instead of
  * printing a failure and carrying on.
  *
- * <p>How it differs from {@link lesson02_unirest.UnirestTest}: that class is a TestNG test with
+ * <p>How it differs from {@link io.github.logeshlodi.restassured.lesson02_unirest.UnirestTest}: that class is a TestNG test with
  * assertions and runs in {@code ./mvnw verify}. This one is a program you run by hand from the
  * IDE ("Run as Java Application"). {@link UnirestHttpRequestExampleTest} runs its {@code main}
  * in {@code ./mvnw verify}, so CI proves it works, against the built-in json-server copy and, in
@@ -37,7 +37,7 @@ import support.LocalJsonServer;
  * for, now redirects to a hosting company's "account suspended" page. The same four calls run
  * against JSONPlaceholder, a free practice API with the same {@code /users} style, with
  * {@code -Dapi.base.url=https://jsonplaceholder.typicode.com}, and
- * {@code lesson10_live.UnirestClassicLiveTest} does that in {@code ./mvnw verify -Plive}.
+ * {@code io.github.logeshlodi.restassured.lesson10_live.UnirestClassicLiveTest} does that in {@code ./mvnw verify -Plive}.
  * JSONPlaceholder fakes its writes, so after POST the program checks that the new user really
  * exists before it updates it, and otherwise keeps user 6.
  */

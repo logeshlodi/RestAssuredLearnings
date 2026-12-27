@@ -2,6 +2,21 @@
 
 What changed for anyone with an older clone, an IDE project or notes that use the old names.
 
+## December 27, 2026: shared naming convention
+
+| Before | After |
+| --- | --- |
+| Packages `lesson01_plainjava` ... `lesson10_live`, `support` at the root of `src/test/java` | The same packages under `io.github.logeshlodi.restassured` (`src/test/java/io/github/logeshlodi/restassured/...`) |
+| Maven `RestAssuredLearnings:RestAssuredLearnings` | `io.github.logeshlodi:learn-rest-assured`: re-import `pom.xml` in the IDE |
+| `testng.xml`, `testng-live.xml` | `suites/lessons.xml`, `suites/live-lessons.xml` |
+| `Reference/data_Base.json` | `reference/data-base.json` |
+| `src/test/resources/data/logesh.json` | `src/test/resources/data/person.json` |
+| `Students.logesh()`, `logeshWithAddress()`, `logeshWithTwoAddresses()` | `Students.sampleStudent()`, `studentWithAddress()`, `studentWithTwoAddresses()` |
+| `docs/MIGRATION.md`, `docs/LAPTOP-EXAMPLES.md` and the other upper-case docs | `docs/migration-notes.md`, `docs/laptop-files.md`, lowercase kebab-case |
+| `-Dtest='lesson05_pojo/**'` | `-Dtest='**/lesson05_pojo/**'` |
+
+The tables below describe the 2026 modernization; class names in them are relative to the base package.
+
 ## Before you pull
 
 The project moved from `RestAssuredLearnings/RestAssuredLearnings/` to the repository root.
@@ -15,7 +30,7 @@ Delete the old IDE project and import `pom.xml` again. Eclipse's `.classpath`, `
 | Java 1.8 | Java 25 | Install JDK 25 |
 | System Maven | Maven wrapper 3.10.3 | Use `./mvnw` (Windows `mvnw.cmd`) |
 | Code in `src/main/java` | `src/test/java` | Nothing, if you run through Maven or the IDE |
-| `testng.xml` run by Surefire | Surefire 3.7 picks up `*Test` classes | Use `-Dtest=...`; `testng.xml` is for IDEs |
+| `testng.xml` run by Surefire | Surefire 3.7 picks up `*Test` classes | Use `-Dtest=...`; `testng.xml` (now `suites/lessons.xml`) is for IDEs |
 | json-simple jar from `D:\Automation Dependency\...` | From Maven Central | Nothing |
 | A json-server started by hand on port 3000 | Built-in copy, started by each test class | Nothing; for the real one use `-Dapi.base.url=http://127.0.0.1:3000` |
 
@@ -60,7 +75,7 @@ Method names moved to lowerCamelCase (`SampleGetRequest` is `sampleGetRequest`,
 | --- | --- |
 | `body.json` | `src/test/resources/payloads/body.json` |
 | `JsonVaraiableFile.json` | `src/test/resources/payloads/friend-template.json` (now with `{{Experience}}`) |
-| `logesh.json` | `src/test/resources/data/logesh.json` (read from the classpath; written copies go to `target/`) |
+| `logesh.json` | `src/test/resources/data/person.json` (read from the classpath; written copies go to `target/`) |
 | `Reference/data.json` | `src/test/resources/db.json` (made-up people, plus `users` and `employees`) |
 | `data.json`, `Reference/data_BK.json` | Removed: a duplicate, and an invalid backup with personal-looking data |
 | `Comment to start Json-Server.txt` | The README section "Run against a real json-server" |

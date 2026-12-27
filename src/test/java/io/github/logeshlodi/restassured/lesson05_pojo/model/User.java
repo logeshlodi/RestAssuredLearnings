@@ -1,4 +1,4 @@
-package lesson05_pojo.model;
+package io.github.logeshlodi.restassured.lesson05_pojo.model;
 
 /**
  * A user as the API returns it, written as a Java record (Java 16+).

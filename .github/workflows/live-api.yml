@@ -1,7 +1,7 @@
 name: Live public API
 
 # Every example that calls a public API runs here against its live site: lesson 10 and the live
-# version of lessons 1, 2, 3, 6, 8 and 9 (all in src/test/java/lesson10_live, group "live").
+# version of lessons 1, 2, 3, 6, 8 and 9 (all in src/test/java/io/github/logeshlodi/restassured/lesson10_live, group "live").
 # It is kept out of the main CI so an outage on a free public site never blocks a pull request.
 # The weekly run also reports which demo sites from the course still answer, so a dead site is
 # noticed early. Lessons 4 and 5 were written for a local json-server; the "Against a real

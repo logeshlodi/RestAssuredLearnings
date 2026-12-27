@@ -1,4 +1,4 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -19,11 +19,11 @@ import io.restassured.filter.log.LogDetail;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
-import support.LiveApis;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
  * Lesson 9 on a live API: the specifications, filter and data provider of
- * {@link lesson09_reuse.SpecsFiltersAndDataDrivenTest}, pointed at JSONPlaceholder.
+ * {@link io.github.logeshlodi.restassured.lesson09_reuse.SpecsFiltersAndDataDrivenTest}, pointed at JSONPlaceholder.
  *
  * <p>Only the base URI in the request spec and the rows of data change. That is the point of a
  * spec: moving a suite to another environment is one line. The response-time limit is 10 seconds

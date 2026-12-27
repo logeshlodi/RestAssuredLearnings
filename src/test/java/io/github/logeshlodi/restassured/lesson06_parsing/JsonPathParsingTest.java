@@ -1,4 +1,4 @@
-package lesson06_parsing;
+package io.github.logeshlodi.restassured.lesson06_parsing;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -13,7 +13,7 @@ import org.testng.annotations.Test;
 
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 6: reading values out of a JSON response (deserialisation and parsing).
@@ -38,7 +38,7 @@ import support.LocalApiTest;
  *   <li>Each test asserts the value instead of only printing it.</li>
  * </ul>
  *
- * <p>Live version (2026-12-27): {@code lesson10_live.JsonPathParsingLiveTest} makes the same calls against a
+ * <p>Live version (2026-12-27): {@code io.github.logeshlodi.restassured.lesson10_live.JsonPathParsingLiveTest} makes the same calls against a
  * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class JsonPathParsingTest extends LocalApiTest {
@@ -75,17 +75,17 @@ public class JsonPathParsingTest extends LocalApiTest {
         System.out.println(employeeNameByPath);
 
         // Method 2 - org.json
-        JSONObject jo = new JSONObject(response.asString());
-        String employeeName = jo.getJSONArray("data").getJSONObject(5).getString("employee_name");
+        JSONObject responseJson = new JSONObject(response.asString());
+        String employeeName = responseJson.getJSONArray("data").getJSONObject(5).getString("employee_name");
         System.out.println("Employee Name of the 6th employee is: " + employeeName);
 
         // Method 3 - Retrieve all employee names
-        JSONArray employees = jo.getJSONArray("data");
+        JSONArray employees = responseJson.getJSONArray("data");
         List<String> allNames = new ArrayList<>();
         for (int i = 0; i < employees.length(); i++) {
-            String record = employees.getJSONObject(i).getString("employee_name");
-            System.out.println(i + " " + record);
-            allNames.add(record);
+            String currentName = employees.getJSONObject(i).getString("employee_name");
+            System.out.println(i + " " + currentName);
+            allNames.add(currentName);
         }
 
         assertEquals(employeeNameByPath, "Brielle Williamson");

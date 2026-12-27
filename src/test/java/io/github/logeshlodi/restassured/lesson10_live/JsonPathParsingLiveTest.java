@@ -1,4 +1,4 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
@@ -13,11 +13,11 @@ import org.testng.annotations.Test;
 
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import support.LiveApis;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
  * Lesson 6 on live APIs: the three ways to read a response of
- * {@link lesson06_parsing.JsonPathParsingTest}.
+ * {@link io.github.logeshlodi.restassured.lesson06_parsing.JsonPathParsingTest}.
  *
  * <p>The original read the employee list of dummy.restapiexample.com
  * ({@code {"data": [{"employee_name": ...}]}}), which is suspended (checked 2026-12-27).
@@ -65,11 +65,11 @@ public class JsonPathParsingLiveTest {
         String nameByPath = response.jsonPath().getString("users[5].firstName");
 
         // Method 2 - org.json
-        JSONObject jo = new JSONObject(response.asString());
-        String name = jo.getJSONArray("users").getJSONObject(5).getString("firstName");
+        JSONObject responseJson = new JSONObject(response.asString());
+        String name = responseJson.getJSONArray("users").getJSONObject(5).getString("firstName");
 
         // Method 3 - Retrieve all names
-        JSONArray users = jo.getJSONArray("users");
+        JSONArray users = responseJson.getJSONArray("users");
         List<String> allNames = new ArrayList<>();
         for (int i = 0; i < users.length(); i++) {
             allNames.add(users.getJSONObject(i).getString("firstName"));

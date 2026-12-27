@@ -1,4 +1,4 @@
-package lesson01_plainjava;
+package io.github.logeshlodi.restassured.lesson01_plainjava;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets;
 
 import org.testng.annotations.Test;
 
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 1: calling an API with nothing but the JDK ({@code java.net.HttpURLConnection}).
@@ -38,7 +38,7 @@ import support.LocalApiTest;
  * </ul>
  *
  * <p>The same four calls against a live public API (JSONPlaceholder, in place of the suspended
- * dummy.restapiexample.com) are in {@code lesson10_live.HttpUrlConnectionLiveTest}:
+ * dummy.restapiexample.com) are in {@code io.github.logeshlodi.restassured.lesson10_live.HttpUrlConnectionLiveTest}:
  * {@code ./mvnw verify -Plive}.
  */
 public class HttpUrlConnectionTest extends LocalApiTest {
@@ -107,7 +107,7 @@ public class HttpUrlConnectionTest extends LocalApiTest {
 
     /**
      * Opens a connection to a full address. Public and static so the live version of this lesson
-     * ({@code lesson10_live.HttpUrlConnectionLiveTest}) makes its calls the same way.
+     * ({@code io.github.logeshlodi.restassured.lesson10_live.HttpUrlConnectionLiveTest}) makes its calls the same way.
      */
     public static HttpURLConnection openUrl(String url, String method) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) URI.create(url).toURL().openConnection();

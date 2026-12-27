@@ -2,7 +2,7 @@
 
 Ten lessons, about two weeks at an hour a day. Each lesson: read the class Javadoc, run the
 class, change one thing and watch a test fail, then do the exercise. Interview questions for
-each lesson are in [INTERVIEW-PREP.md](INTERVIEW-PREP.md).
+each lesson are in [interview-prep.md](interview-prep.md).
 
 Run one class while you study it:
 
@@ -26,7 +26,7 @@ Run one class while you study it:
   a static, shared client.
 - **Exercise:** rewrite `getReturnsAllUsers` with `Unirest.spawnInstance()` so it uses its own client.
 - **More ways:** run `classic.UnirestHttpRequestExample`, the original `main` program, and compare
-  it with the test: what does a test give you that printing does not? ([LAPTOP-EXAMPLES.md](LAPTOP-EXAMPLES.md))
+  it with the test: what does a test give you that printing does not? ([laptop-files.md](laptop-files.md))
 
 ## Stage 2: Rest Assured
 
@@ -86,7 +86,7 @@ Run one class while you study it:
 - **Read:** `PublicApiLiveTest`, then the live twin of each earlier lesson (`HttpUrlConnectionLiveTest`,
   `UnirestLiveTest`, `PutPatchDeleteLiveTest` and the rest, listed in the README section
   "Live versions of the lessons"), and `.github/workflows/live-api.yml`.
-- **Run:** `./mvnw verify -Plive` (needs internet), or `testng-live.xml` from the IDE.
+- **Run:** `./mvnw verify -Plive` (needs internet), or `suites/live-lessons.xml` from the IDE.
 - **Learn:** why live checks are separate from the main suite; how a practice API that fakes its
   writes (JSONPlaceholder) differs from one that stores them (Restful-Booker, json-server); what
   to do when a demo site you depend on disappears (dummy.restapiexample.com) or adds a limit (reqres.in).
@@ -97,7 +97,7 @@ Run one class while you study it:
 
 This repo is the foundation. The framework level is in
 [RestAssuredFramework_Project](https://github.com/logeshlodi/RestAssuredFramework_Project),
-following its own [roadmap](https://github.com/logeshlodi/RestAssuredFramework_Project/blob/main/docs/LEARNING-ROADMAP.md):
+following its own [roadmap](https://github.com/logeshlodi/RestAssuredFramework_Project/blob/main/docs/learning-roadmap.md):
 
 | Topic | Where |
 | --- | --- |

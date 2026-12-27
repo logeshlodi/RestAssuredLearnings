@@ -1,4 +1,4 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
 import org.json.simple.JSONObject;
 import org.testng.Assert;
@@ -8,11 +8,11 @@ import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
-import support.LiveApis;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
  * Lesson 3 on a live API: the non-BDD style of
- * {@link lesson03_restassured.RequestSpecificationStyleTest}, sent to JSONPlaceholder.
+ * {@link io.github.logeshlodi.restassured.lesson03_restassured.RequestSpecificationStyleTest}, sent to JSONPlaceholder.
  *
  * <p>The original updated an employee at {@code dummy.restapiexample.com/api/v1/update/{id}}.
  * That site is suspended (checked 2026-12-27), so the update goes to JSONPlaceholder's

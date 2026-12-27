@@ -1,4 +1,4 @@
-package lesson02_unirest;
+package io.github.logeshlodi.restassured.lesson02_unirest;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
@@ -9,12 +9,12 @@ import org.testng.annotations.Test;
 import kong.unirest.core.HttpResponse;
 import kong.unirest.core.JsonNode;
 import kong.unirest.core.Unirest;
-import support.LocalApiTest;
+import io.github.logeshlodi.restassured.support.LocalApiTest;
 
 /**
  * Lesson 2: the same four calls with Unirest, a small HTTP client library.
  *
- * <p>Compare this class with {@code lesson01_plainjava.HttpUrlConnectionTest}: one fluent line replaces the
+ * <p>Compare this class with {@code io.github.logeshlodi.restassured.lesson01_plainjava.HttpUrlConnectionTest}: one fluent line replaces the
  * open/write/read boilerplate. Rest Assured (lesson 3) goes further and adds assertions.
  *
  * <p>What changed in the 2026 update, and why (it was {@code UsingUnirestHTTPClient.UnirestHttpRequestExample}):
@@ -29,7 +29,7 @@ import support.LocalApiTest;
  *   <li>The calls go to the local json-server copy, because dummy.restapiexample.com is offline.</li>
  * </ul>
  *
- * <p>Live version (2026-12-27): {@code lesson10_live.UnirestLiveTest} makes the same calls against a
+ * <p>Live version (2026-12-27): {@code io.github.logeshlodi.restassured.lesson10_live.UnirestLiveTest} makes the same calls against a
  * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class UnirestTest extends LocalApiTest {

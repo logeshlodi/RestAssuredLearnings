@@ -1,4 +1,4 @@
-package lesson10_live;
+package io.github.logeshlodi.restassured.lesson10_live;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.containsString;
@@ -17,10 +17,10 @@ import org.testng.asserts.SoftAssert;
 
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import support.LiveApis;
+import io.github.logeshlodi.restassured.support.LiveApis;
 
 /**
- * Lesson 3, part 2 on live APIs: the checks of {@link lesson03_restassured.ResponseValidationTest}.
+ * Lesson 3, part 2 on live APIs: the checks of {@link io.github.logeshlodi.restassured.lesson03_restassured.ResponseValidationTest}.
  *
  * <ul>
  *   <li>The collection checks used the {@code {"status", "data": [...]}} list of
