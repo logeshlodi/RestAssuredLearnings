@@ -7,6 +7,19 @@ and [docs/MIGRATION.md](docs/MIGRATION.md).
 ## [Unreleased]
 
 ### Added
+- A live twin in `lesson10_live` for every lesson class written against a public API, and for
+  the 2026 lessons that check the same kind of data: 13 classes, 42 live tests with lesson 10,
+  on JSONPlaceholder, DummyJSON and Restful-Booker (no keys). `support.LiveApis` holds the
+  addresses, `testng-live.xml` runs them from an IDE, and the README lists which lesson moved
+  where and why.
+- The live workflow runs on pull requests that change tests or the pom, and fails if a live test
+  is skipped.
+
+### Changed
+- dummy.restapiexample.com is suspended and reqres.in is a rate-limited shared demo without a
+  key (checked 2026-12-27), so their lessons' live versions use JSONPlaceholder and DummyJSON.
+- The classic Unirest program can run against a live API (`-Dapi.base.url=...`): after POST it
+  only follows the new user if the server really stored it.
 - `lesson02_unirest.classic.UnirestHttpRequestExample`: the laptop version of the original Unirest
   `main` program, on Unirest 4 and the built-in json-server copy. Each call checks its status
   code; `classic.UnirestHttpRequestExampleTest` runs its `main` in every build.

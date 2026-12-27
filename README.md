@@ -12,7 +12,9 @@ original learning order.
 
 Every example is a TestNG test that runs offline against a small copy of
 [json-server](https://github.com/typicode/json-server) started inside the test, so
-`./mvnw verify` is green on any machine and in CI. One opt-in lesson calls a real public API.
+`./mvnw verify` is green on any machine and in CI. Every lesson that was written against a public
+API also has a live version that calls a free public practice API: `./mvnw verify -Plive`
+(see [Live versions of the lessons](#live-versions-of-the-lessons)).
 
 ## Where this fits
 
@@ -63,7 +65,7 @@ Expect `Tests run: 60, Failures: 0`. Reports are in `target/surefire-reports/`.
 | 7. JSON files and libraries | `JsonSimpleWriteTest`, `JsonSimpleReadTest`, `JacksonAndGsonTest` | json-simple, Jackson and Gson side by side |
 | 8. JSON Schema | `JsonSchemaValidationTest` | Checking the shape of a response, and catching a broken contract |
 | 9. Reuse | `SpecsFiltersAndDataDrivenTest` | Request and response specifications, filters, path parameters, `@DataProvider` |
-| 10. Live API | `PublicApiLiveTest` | The same skills against JSONPlaceholder; skipped by default |
+| 10. Live API | `PublicApiLiveTest`, and one `*LiveTest` per lesson class below | The same skills against live public APIs; skipped by default, run with `-Plive` |
 
 Each lesson is a package, `lesson01_plainjava` to `lesson10_live`, under `src/test/java`, and
 every class starts with a Javadoc that explains what it teaches and why. Follow
@@ -77,8 +79,11 @@ every class starts with a Javadoc that explains what it teaches and why. Follow
 | One class | `./mvnw test -Dtest=PutPatchDeleteTest` |
 | One method | `./mvnw test -Dtest=PutPatchDeleteTest#patchRequest` |
 | One lesson | `./mvnw test -Dtest='lesson05_pojo/**'` |
-| Lesson 10 (needs internet) | `./mvnw verify -Plive` |
+| Every live example (needs internet) | `./mvnw verify -Plive` |
+| One live example | `./mvnw verify -Plive -Dtest=PutPatchDeleteLiveTest` |
+| The classic Unirest program on a live API | VM option `-Dapi.base.url=https://jsonplaceholder.typicode.com` |
 | Lessons 1 to 9 in order from an IDE | Right-click `testng.xml` > Run |
+| Every live example from an IDE | Right-click `testng-live.xml` > Run |
 
 ### Run against a real json-server
 
@@ -95,6 +100,45 @@ The tests change the data, so start json-server on a fresh copy before each run.
 `127.0.0.1`, not `localhost`: on current Node.js versions json-server can listen on the IPv6
 address only, and Java then gets "Connection refused".
 
+## Live versions of the lessons
+
+The course called public demo APIs. In December 2026 two of them no longer worked for CI:
+dummy.restapiexample.com redirects to a hosting company's "account suspended" page, and
+reqres.in answers only as a shared demo with a low daily limit per address unless you register
+for a key (keys never go in this repository). Each lesson that used them, plus the 2026 lessons
+that check the same kind of data, has a live twin in `lesson10_live` on a free practice API that
+needs no account or key. The local lessons stay the offline default; the live twins make the
+same calls and teach the same point. GitHub Actions runs them all (`live-api.yml`) every Monday,
+on pull requests that change tests, and on demand, and fails if any is skipped.
+
+| Lesson class (offline) | Written for | Live twin (`-Plive`) | Live API now |
+| --- | --- | --- | --- |
+| `HttpUrlConnectionTest` | dummy.restapiexample.com | `HttpUrlConnectionLiveTest` | JSONPlaceholder `/users` |
+| `JavaHttpClientTest` | the local copy (2026) | `JavaHttpClientLiveTest` | JSONPlaceholder `/users`, `/posts` |
+| `UnirestTest` | dummy.restapiexample.com | `UnirestLiveTest` | JSONPlaceholder `/users` |
+| `classic.UnirestHttpRequestExample` | dummy.restapiexample.com | `UnirestClassicLiveTest` | JSONPlaceholder `/users` |
+| `GetRequestTest` | reqres.in, google.co.in | `GetRequestLiveTest` | JSONPlaceholder `/users` |
+| `PostRequestTest` | reqres.in | `PostRequestLiveTest` | JSONPlaceholder `/users` |
+| `PutPatchDeleteTest` | reqres.in | `PutPatchDeleteLiveTest` | JSONPlaceholder `/users/2` |
+| `RequestSpecificationStyleTest` | dummy.restapiexample.com | `RequestSpecificationStyleLiveTest` | JSONPlaceholder `/users/4` |
+| `ResponseValidationTest` | the local copy (2026) | `ResponseValidationLiveTest` | JSONPlaceholder, DummyJSON `/users`, Restful-Booker `/booking` |
+| `JsonPathParsingTest` | dummy.restapiexample.com and the course json-server | `JsonPathParsingLiveTest` | JSONPlaceholder, DummyJSON `/users` |
+| `JaywayJsonPathTest` | the local copy (2026) | `JaywayJsonPathLiveTest` | DummyJSON `/users`, JSONPlaceholder `/users` |
+| `JsonSchemaValidationTest` | the local copy (2026) | `JsonSchemaValidationLiveTest` | JSONPlaceholder `/users` (own schemas) |
+| `SpecsFiltersAndDataDrivenTest` | the local copy (2026) | `SpecsFiltersAndDataDrivenLiveTest` | JSONPlaceholder `/users/{id}` |
+| (lesson 10) | JSONPlaceholder | `PublicApiLiveTest` | JSONPlaceholder `/users`, `/posts` |
+
+Lessons 4 and 5 were written for the course's own json-server (`/friends`), and lesson 7 makes
+no HTTP calls; the "Against a real json-server 0.17.4" CI job runs lessons 1 to 9 against the
+real json-server. What to expect from the live sites:
+
+- **JSONPlaceholder** fakes writes: POST answers 201 with id 11, PUT and PATCH echo what you
+  sent, DELETE answers 200, but nothing is stored. The live twins check that on purpose.
+- **DummyJSON** wraps lists in an object (`{"users": [...], "total": 208}`), the shape the
+  old employee list had (`{"data": [...]}`).
+- **Restful-Booker** really stores a booking, so an id from POST can be read back. It wants a
+  single `Accept: application/json` header and answers 200, not 201, to a create.
+
 ## Reports
 
 Surefire writes one `.txt` summary and one `.xml` file per class to `target/surefire-reports/`;
@@ -110,7 +154,7 @@ flowchart LR
     B -->|starts per class| F["LocalJsonServer<br/>json-server copy, free port"]
     F -->|seeded from| D[("db.json")]
     T -.->|-Dapi.base.url| J["Real json-server 0.17.4"]
-    L["PublicApiLiveTest<br/>(-Plive)"] -.-> P["JSONPlaceholder"]
+    L["lesson10_live *LiveTest<br/>(-Plive)"] -.-> P["JSONPlaceholder, DummyJSON,<br/>Restful-Booker"]
     S["Maven Surefire 3.7<br/>on the JUnit Platform"] --> T
     S --> L
 ```
@@ -119,10 +163,10 @@ flowchart LR
 
 ```text
 src/test/java/
-  lesson01_plainjava/ ... lesson10_live/   one package per lesson
+  lesson01_plainjava/ ... lesson10_live/   one package per lesson; lesson10_live holds every live test
   lesson05_pojo/model/                     the POJOs and the test-data factory (Students)
   lesson02_unirest/classic/                the original Unirest main program (run by hand)
-  support/                                 the local json-server copy and the base test class
+  support/                                 the local json-server copy, the base test class, the live API addresses
 src/test/resources/
   db.json                                  the data every test starts with
   payloads/                                request bodies read from files
@@ -131,6 +175,7 @@ src/test/resources/
 Reference/                                 the original course's json-server start file
 docs/                                      roadmap, interview prep, setup, reports
 testng.xml                                 lessons 1 to 9 in order, for IDEs
+testng-live.xml                            every live test, for IDEs
 ```
 
 ## Configuration
@@ -139,6 +184,7 @@ testng.xml                                 lessons 1 to 9 in order, for IDEs
 | --- | --- | --- |
 | API under test | A json-server copy on a free local port, fresh per class | `-Dapi.base.url=http://127.0.0.1:3000` |
 | Test groups skipped | `live` | `-Plive` runs only `live` |
+| Live API addresses | `support.LiveApis` | Edit the constants |
 | Java release | 25 | `maven.compiler.release` in `pom.xml` |
 
 No secrets are needed. Nothing in this repo reads credentials.
@@ -154,7 +200,7 @@ No secrets are needed. Nothing in this repo reads credentials.
 | Unirest (Kong) | 4.13.3 |
 | Jackson / Gson / org.json / json-simple | 2.23.1 / 2.15.0 / 20261213 / 1.1.1 |
 | Jayway JsonPath | 3.0.0 |
-| CI | GitHub Actions (Linux, Windows, real json-server, weekly live), Dependabot |
+| CI | GitHub Actions (Linux, Windows, real json-server, live public APIs weekly and on test changes), Dependabot |
 
 The shared versions match RestAssuredFramework_Project.
 

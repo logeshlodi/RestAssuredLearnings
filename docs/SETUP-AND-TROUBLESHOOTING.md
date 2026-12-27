@@ -20,7 +20,7 @@ and put `%JAVA_HOME%\bin` on `PATH`.
 | One class | `./mvnw test -Dtest=PutPatchDeleteTest` |
 | One method | `./mvnw test -Dtest=PutPatchDeleteTest#patchRequest` |
 | One lesson | `./mvnw test -Dtest='lesson05_pojo/**'` |
-| Live lesson (internet) | `./mvnw verify -Plive` |
+| Every live example (internet) | `./mvnw verify -Plive` (or `testng-live.xml` from the IDE) |
 | Against a real json-server | see the README section "Run against a real json-server" |
 | Clean build | `./mvnw clean verify` |
 
@@ -54,8 +54,9 @@ documents. It was not run while preparing this guide, because Docker wasn't avai
 
 - `.github/workflows/ci.yml`: every push and pull request. Java 25 on Ubuntu and Windows,
   plus a job that runs every test against a real json-server 0.17.4.
-- `.github/workflows/live-api.yml`: lesson 10 every Monday, on demand, and on pull requests that
-  touch it. It also prints which demo sites from the course still answer.
+- `.github/workflows/live-api.yml`: every live example (lesson 10 and the live twins of lessons 1,
+  2, 3, 6, 8 and 9) every Monday, on demand, and on pull requests that change tests or the pom.
+  It prints which demo sites from the course still answer, and fails if any live test is skipped.
 - `.github/workflows/dependency-review.yml`: flags vulnerable or newly added dependencies in
   pull requests.
 - Dependabot opens grouped update pull requests for Maven and GitHub Actions every week.
@@ -75,5 +76,7 @@ Jenkins or Azure Pipelines: run `./mvnw --batch-mode verify` on a JDK 25 agent a
 | `Parameter "suiteXmlFiles" is not supported` | An old Surefire setup was copied in | Surefire 3.6+ can't read `testng.xml`; use `-Dtest`, groups or the IDE |
 | `No Json Parsing Implementation Provided` (Unirest) | `unirest-modules-jackson` is missing | Keep that dependency in `pom.xml` |
 | `cannot access io.restassured.path.json.JsonPath` | `json-path-gpath` is missing | Rest Assured 7 split it out; keep that dependency |
-| `UnknownHostException` in lesson 10 | No internet, or a proxy | Run lesson 10 where the internet is reachable, or skip it (the default) |
+| `UnknownHostException` in a `*LiveTest` | No internet, or a proxy | Run `-Plive` where the internet is reachable, or skip it (the default) |
+| `418` from Restful-Booker | More than one type in the `Accept` header | Send `Accept: application/json` only (see `ResponseValidationLiveTest`) |
+| `429` from DummyJSON or JSONPlaceholder | Too many calls from one address | Wait a few minutes; the live suite makes about 50 calls |
 | `mvnw: Permission denied` | The execute bit was lost | `chmod +x mvnw` |

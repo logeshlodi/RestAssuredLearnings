@@ -83,10 +83,15 @@ Run one class while you study it:
 
 ### Lesson 10. A live public API (`lesson10_live`)
 
-- **Read:** `PublicApiLiveTest` and `.github/workflows/live-api.yml`.
-- **Run:** `./mvnw verify -Plive` (needs internet).
-- **Learn:** why live checks are separate from the main suite.
-- **Exercise:** add a test for JSONPlaceholder's `/comments?postId=1`.
+- **Read:** `PublicApiLiveTest`, then the live twin of each earlier lesson (`HttpUrlConnectionLiveTest`,
+  `UnirestLiveTest`, `PutPatchDeleteLiveTest` and the rest, listed in the README section
+  "Live versions of the lessons"), and `.github/workflows/live-api.yml`.
+- **Run:** `./mvnw verify -Plive` (needs internet), or `testng-live.xml` from the IDE.
+- **Learn:** why live checks are separate from the main suite; how a practice API that fakes its
+  writes (JSONPlaceholder) differs from one that stores them (Restful-Booker, json-server); what
+  to do when a demo site you depend on disappears (dummy.restapiexample.com) or adds a limit (reqres.in).
+- **Exercise:** add a test for JSONPlaceholder's `/comments?postId=1`; then compare
+  `PutPatchDeleteTest` with `PutPatchDeleteLiveTest` and explain each difference.
 
 ## What next
 
