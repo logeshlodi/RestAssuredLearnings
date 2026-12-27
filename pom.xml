@@ -244,7 +244,8 @@
     </build>
 
     <profiles>
-        <!-- ./mvnw verify -Plive : only the lesson 10 tests that call a real public API. -->
+        <!-- ./mvnw verify -Plive : only the tests that call a real public API (group "live", all in
+             lesson10_live: lesson 10 itself and the live version of lessons 1, 2, 3, 6, 8 and 9). -->
         <profile>
             <id>live</id>
             <properties>

@@ -25,6 +25,9 @@ import support.LocalApiTest;
  *   <li>{@code .param("", "")} and {@code .header("", "")} sent an empty parameter and header.
  *       They are replaced by a real query parameter and a real {@code Accept} header.</li>
  * </ul>
+ *
+ * <p>Live version (2026-12-27): {@code lesson10_live.GetRequestLiveTest} makes the same calls against a
+ * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class GetRequestTest extends LocalApiTest {
 

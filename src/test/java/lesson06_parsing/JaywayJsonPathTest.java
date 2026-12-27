@@ -26,6 +26,9 @@ import support.LocalApiTest;
  * </ul>
  *
  * <p>The original pom listed Jayway JsonPath without using it; this class gives it a purpose.
+ *
+ * <p>Live version (2026-12-27): {@code lesson10_live.JaywayJsonPathLiveTest} makes the same calls against a
+ * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class JaywayJsonPathTest extends LocalApiTest {
 

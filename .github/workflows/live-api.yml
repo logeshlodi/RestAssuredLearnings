@@ -1,8 +1,11 @@
 name: Live public API
 
-# Lesson 10 calls JSONPlaceholder over the internet. It is kept out of the main CI so an
-# outage on a free public site never blocks a pull request. The weekly run also reports which
-# demo sites from the course still answer, so a dead site is noticed early.
+# Every example that calls a public API runs here against its live site: lesson 10 and the live
+# version of lessons 1, 2, 3, 6, 8 and 9 (all in src/test/java/lesson10_live, group "live").
+# It is kept out of the main CI so an outage on a free public site never blocks a pull request.
+# The weekly run also reports which demo sites from the course still answer, so a dead site is
+# noticed early. Lessons 4 and 5 were written for a local json-server; the "Against a real
+# json-server" job in ci.yml runs them against the real one.
 on:
   schedule:
     - cron: "30 3 * * 1" # Mondays 03:30 UTC (09:00 IST)
@@ -10,7 +13,8 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "src/test/java/lesson10_live/**"
+      - "src/test/**"
+      - "pom.xml"
       - ".github/workflows/live-api.yml"
 
 permissions:
@@ -20,7 +24,7 @@ jobs:
   live:
     name: Live public API tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -31,20 +35,50 @@ jobs:
           cache: maven
 
       - name: Which demo sites still answer
-        # Information only: prints the HTTP status of each site the course has used.
-        continue-on-error: true
+        # Information only: prints the HTTP status of each site the course has used. The curl
+        # calls can't fail the step (|| true), so a dead site shows here as a status, and the
+        # test step below is what passes or fails the job.
         run: |
-          for url in \
-            https://jsonplaceholder.typicode.com/users/1 \
-            https://reqres.in/api/users/3 \
-            https://dummy.restapiexample.com/api/v1/employees \
-            https://restful-booker.herokuapp.com/ping; do
+          {
+            echo "### Demo sites"
+            echo
+            echo "| Status | Address | Used by |"
+            echo "| --- | --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          while read -r url used; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url" || true)
-            echo "$code  $url" | tee -a "$GITHUB_STEP_SUMMARY"
-          done
+            echo "$code  $url  ($used)"
+            echo "| $code | $url | $used |" >> "$GITHUB_STEP_SUMMARY"
+          done <<'EOF'
+          https://jsonplaceholder.typicode.com/users/1 lessons-1,2,3,6,8,9,10
+          https://dummyjson.com/users/1 lessons-3,6
+          https://restful-booker.herokuapp.com/ping lesson-3
+          https://reqres.in/api/users/3 not-used:shared-demo-with-a-daily-limit
+          https://dummy.restapiexample.com/api/v1/employees not-used:suspended
+          EOF
 
-      - name: Run lesson 10
+      - name: Run every live example
         run: ./mvnw --batch-mode --no-transfer-progress -Plive verify
+
+      - name: Fail if any live test was skipped
+        # A skipped test passes Maven quietly; here it must not. Also lists the totals.
+        if: always()
+        run: |
+          shopt -s nullglob
+          reports=(target/surefire-reports/TEST-*.xml)
+          [ ${#reports[@]} -gt 0 ] || { echo "::error::No test reports found"; exit 1; }
+          total=0; failed=0; skipped=0
+          for f in "${reports[@]}"; do
+            line=$(grep -o '<testsuite [^>]*>' "$f")
+            t=$(sed -n 's/.* tests="\([0-9]*\)".*/\1/p' <<<"$line")
+            fl=$(sed -n 's/.* failures="\([0-9]*\)".*/\1/p' <<<"$line")
+            e=$(sed -n 's/.* errors="\([0-9]*\)".*/\1/p' <<<"$line")
+            s=$(sed -n 's/.* skipped="\([0-9]*\)".*/\1/p' <<<"$line")
+            total=$((total + t)); failed=$((failed + fl + e)); skipped=$((skipped + s))
+            echo "$(basename "$f" .xml): tests=$t failures=$fl errors=$e skipped=$s"
+          done
+          echo "Live tests: $total run, $failed failed, $skipped skipped" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$skipped" -eq 0 ] || { echo "::error::$skipped live test(s) were skipped"; exit 1; }
 
       - name: Publish test reports
         if: always()

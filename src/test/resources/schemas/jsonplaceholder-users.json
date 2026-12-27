@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "JSONPlaceholder users",
+  "description": "The https://jsonplaceholder.typicode.com/users list: an array where every item has the fields a client relies on.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id", "name", "username", "email"],
+    "properties": {
+      "id": { "type": "integer", "minimum": 1 },
+      "name": { "type": "string", "minLength": 1 },
+      "username": { "type": "string", "minLength": 1 },
+      "email": { "type": "string" }
+    }
+  }
+}

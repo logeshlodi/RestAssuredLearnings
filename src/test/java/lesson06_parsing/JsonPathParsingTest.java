@@ -37,6 +37,9 @@ import support.LocalApiTest;
  *       {@code winners.winnerId} shows how to collect one field from every item.</li>
  *   <li>Each test asserts the value instead of only printing it.</li>
  * </ul>
+ *
+ * <p>Live version (2026-12-27): {@code lesson10_live.JsonPathParsingLiveTest} makes the same calls against a
+ * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class JsonPathParsingTest extends LocalApiTest {
 

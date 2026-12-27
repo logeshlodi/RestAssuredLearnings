@@ -4,7 +4,8 @@
   ./mvnw verify runs the same classes (Surefire 3.6+ does not read this file);
   this suite is for running the lessons in order from IntelliJ or Eclipse.
   Each class starts its own local API, so classes can also be run one by one.
-  Lesson 10 calls the internet and is left out here; run it with ./mvnw verify -Plive.
+  Lesson 10 and the live versions of the lessons call the internet and are left out here;
+  run them with ./mvnw verify -Plive, or testng-live.xml from the IDE.
 -->
 <suite name="RestAssuredLearnings" verbose="1">
 

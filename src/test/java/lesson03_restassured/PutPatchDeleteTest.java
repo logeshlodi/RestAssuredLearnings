@@ -23,6 +23,9 @@ import support.LocalApiTest;
  * the empty {@code .header("", "")} is gone, {@code .body()} now comes before {@code .when()}
  * where it belongs, the tests check the returned body, and they call the local json-server copy
  * instead of reqres.in.
+ *
+ * <p>Live version (2026-12-27): {@code lesson10_live.PutPatchDeleteLiveTest} makes the same calls against a
+ * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class PutPatchDeleteTest extends LocalApiTest {
 

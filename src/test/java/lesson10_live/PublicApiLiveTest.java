@@ -9,6 +9,7 @@ import static org.hamcrest.Matchers.notNullValue;
 import org.testng.annotations.Test;
 
 import io.restassured.http.ContentType;
+import support.LiveApis;
 
 /**
  * Lesson 10: the same skills against a real public API, JSONPlaceholder. New in 2026.
@@ -24,7 +25,12 @@ import io.restassured.http.ContentType;
  * <p>Why JSONPlaceholder: it is free, needs no key, and has been stable for years. It accepts
  * POST, PUT and DELETE and answers as if it saved them, but nothing is stored, so tests can never
  * break each other. The original examples used dummy.restapiexample.com, which is now offline
- * (it redirects to a hosting page), and reqres.in, which still answers.
+ * (it redirects to a hosting company's "account suspended" page), and reqres.in, which still
+ * answers but only as a shared demo with a low daily limit unless you register for a key.
+ *
+ * <p>The other classes in this package run lessons 1, 2, 3, 6, 8 and 9 against live APIs in the
+ * same way, one class per lesson class ({@code HttpUrlConnectionLiveTest} for
+ * {@code HttpUrlConnectionTest}, and so on). The sites are listed in {@link LiveApis}.
  *
  * <p>Enterprise note: never make a pull request wait on a public site you do not control. Keep
  * live checks separate, as here, and let the offline suite gate merges.
@@ -32,7 +38,7 @@ import io.restassured.http.ContentType;
 @Test(groups = "live")
 public class PublicApiLiveTest {
 
-    private static final String JSONPLACEHOLDER = "https://jsonplaceholder.typicode.com";
+    private static final String JSONPLACEHOLDER = LiveApis.JSONPLACEHOLDER;
 
     public void getOneUser() {
         given()

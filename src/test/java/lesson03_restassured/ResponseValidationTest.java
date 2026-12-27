@@ -29,6 +29,9 @@ import support.LocalApiTest;
  * failing check of a request, which is usually what you want. TestNG's {@link SoftAssert}
  * collects every failure and reports them together at {@code assertAll()}, which helps when
  * one response has many independent fields to check.
+ *
+ * <p>Live version (2026-12-27): {@code lesson10_live.ResponseValidationLiveTest} makes the same calls against a
+ * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class ResponseValidationTest extends LocalApiTest {
 

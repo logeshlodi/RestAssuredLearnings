@@ -25,6 +25,9 @@ import support.LocalApiTest;
  * <p>Enterprise note: for test code a library such as Rest Assured is still the better choice,
  * because it adds assertions, logging and JSON handling. Knowing the plain client helps when you
  * write a small tool, a health check, or code with no extra dependencies allowed.
+ *
+ * <p>Live version (2026-12-27): {@code lesson10_live.JavaHttpClientLiveTest} makes the same calls against a
+ * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class JavaHttpClientTest extends LocalApiTest {
 

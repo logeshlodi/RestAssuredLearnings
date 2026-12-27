@@ -32,6 +32,14 @@ import support.LocalJsonServer;
  *   <li>PUT and DELETE go to the user that POST just created (user 6 until a POST has run), so
  *       the program can run more than once against the same server.</li>
  * </ul>
+ *
+ * <p><b>Live run (2026-12-27).</b> dummy.restapiexample.com, the site this program was written
+ * for, now redirects to a hosting company's "account suspended" page. The same four calls run
+ * against JSONPlaceholder, a free practice API with the same {@code /users} style, with
+ * {@code -Dapi.base.url=https://jsonplaceholder.typicode.com}, and
+ * {@code lesson10_live.UnirestClassicLiveTest} does that in {@code ./mvnw verify -Plive}.
+ * JSONPlaceholder fakes its writes, so after POST the program checks that the new user really
+ * exists before it updates it, and otherwise keeps user 6.
  */
 public class UnirestHttpRequestExample {
 
@@ -57,7 +65,12 @@ public class UnirestHttpRequestExample {
                 .asJson();
         print(jsonResponse);
         expectStatus("POST /users", jsonResponse, 201);
-        userId = String.valueOf(jsonResponse.getBody().getObject().get("id"));
+        String createdId = String.valueOf(jsonResponse.getBody().getObject().get("id"));
+        // Live practice APIs such as JSONPlaceholder answer 201 but store nothing, so the new
+        // user is not there to update. Only follow it when the server really kept it.
+        if (Unirest.get(baseUrl + "/users/" + createdId).asEmpty().getStatus() == 200) {
+            userId = createdId;
+        }
     }
 
     public void putRequestMethod() {
@@ -88,16 +101,20 @@ public class UnirestHttpRequestExample {
         System.out.println("Response Body : " + jsonResponse.getBody());
     }
 
+    /** The four calls, in order, against the API at {@code baseUrl}. */
+    public static void run(String baseUrl) {
+        UnirestHttpRequestExample connection = new UnirestHttpRequestExample(baseUrl);
+        connection.getRequestMethod();
+        connection.postRequestMethod();
+        connection.putRequestMethod();
+        connection.deleteRequestMethod();
+    }
+
     public static void main(String[] args) {
         String external = System.getProperty(LocalApiTest.BASE_URL_PROPERTY, "").trim();
         LocalJsonServer server = external.isEmpty() ? LocalJsonServer.startWithDefaultData() : null;
         try {
-            String baseUrl = server != null ? server.baseUrl() : external.replaceAll("/+$", "");
-            UnirestHttpRequestExample connection = new UnirestHttpRequestExample(baseUrl);
-            connection.getRequestMethod();
-            connection.postRequestMethod();
-            connection.putRequestMethod();
-            connection.deleteRequestMethod();
+            run(server != null ? server.baseUrl() : external.replaceAll("/+$", ""));
         } finally {
             Unirest.shutDown();
             if (server != null) {

@@ -21,6 +21,9 @@ import support.LocalApiTest;
  * {@code json-schema-validator} module uses the networknt validator, which reads the
  * {@code $schema} line and supports drafts 4, 6, 7, 2019-09 and 2020-12 (draft 7 here).
  * Contract testing across teams (Pact, OpenAPI) goes further: see RestAssuredFramework_Project.
+ *
+ * <p>Live version (2026-12-27): {@code lesson10_live.JsonSchemaValidationLiveTest} makes the same calls against a
+ * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class JsonSchemaValidationTest extends LocalApiTest {
 

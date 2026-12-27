@@ -27,15 +27,10 @@ public class UnirestHttpRequestExampleTest extends LocalApiTest {
 
     @Test
     public void mainRunsAllFourCallsWithTheRightStatusCodes() {
-        String output = runMain();
+        String output = captureOutput(() -> UnirestHttpRequestExample.main(new String[0]));
 
         // GET 200, POST 201, PUT 200, DELETE 200, in that order.
-        Matcher codes = Pattern.compile("Status Code : (\\d+)").matcher(output);
-        StringBuilder seen = new StringBuilder();
-        while (codes.find()) {
-            seen.append(seen.length() == 0 ? "" : ",").append(codes.group(1));
-        }
-        assertEquals(seen.toString(), "200,201,200,200", "status codes printed by main");
+        assertEquals(statusCodesIn(output), "200,201,200,200", "status codes printed by main");
         assertTrue(output.contains("\"name\":\"Logeshlodi\""), "PUT response should hold the new name:\n" + output);
     }
 
@@ -47,18 +42,31 @@ public class UnirestHttpRequestExampleTest extends LocalApiTest {
         assertTrue(error.getMessage().contains("expected status 200 but got 404"), error.getMessage());
     }
 
+    /** The status codes the program printed, in order, for example {@code 200,201,200,200}. */
+    public static String statusCodesIn(String output) {
+        Matcher codes = Pattern.compile("Status Code : (\\d+)").matcher(output);
+        StringBuilder seen = new StringBuilder();
+        while (codes.find()) {
+            seen.append(seen.length() == 0 ? "" : ",").append(codes.group(1));
+        }
+        return seen.toString();
+    }
+
     @AfterClass(alwaysRun = true)
     public void shutDownUnirest() {
         Unirest.shutDown();
     }
 
-    /** Runs main and returns what it printed (and still shows it in the build log). */
-    private static String runMain() {
+    /**
+     * Runs a program and returns what it printed (and still shows it in the build log). Public so
+     * the live version ({@code lesson10_live.UnirestClassicLiveTest}) checks the output the same way.
+     */
+    public static String captureOutput(Runnable program) {
         PrintStream original = System.out;
         ByteArrayOutputStream captured = new ByteArrayOutputStream();
         try (PrintStream both = new PrintStream(new TeeOutputStream(original, captured), true, StandardCharsets.UTF_8)) {
             System.setOut(both);
-            UnirestHttpRequestExample.main(new String[0]);
+            program.run();
         } finally {
             System.setOut(original);
         }
