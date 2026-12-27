@@ -264,18 +264,26 @@ Code: `lesson09_reuse/SpecsFiltersAndDataDrivenTest`
 
 ## Lesson 10: live public APIs
 
-Code: `lesson10_live/PublicApiLiveTest`, `.github/workflows/live-api.yml`
+Code: `lesson10_live/PublicApiLiveTest`, the `*LiveTest` twin of each lesson class, `.github/workflows/live-api.yml`
 
 1. **Why keep live tests out of the default build?** A public site you don't control can be
    down, slow, rate-limited or changed. That should never block a pull request.
 2. **Why JSONPlaceholder?** Free, no key, stable for years. It fakes writes (POST returns 201
    with an id, nothing is stored), so tests can't interfere with each other.
 3. **What happened to the course's original sites?** dummy.restapiexample.com redirects to a
-   hosting page (checked December 2026). reqres.in still answers. The weekly workflow prints
-   the status of each one.
+   hosting company's "account suspended" page (checked December 2026). reqres.in still
+   answers, but only as a shared demo with a low daily limit per address and an invitation to
+   register for a key, so CI runners that share addresses would fail. Their lessons moved to
+   JSONPlaceholder and DummyJSON, which need no key. The weekly workflow prints the status of each.
 4. **How do enterprises handle third-party APIs in tests?** Mock them in the main suite
    (WireMock, a local fixture like `LocalJsonServer`), call the real sandbox in a separate,
    scheduled job, and alert on failures instead of blocking merges.
+5. **A live test deletes a user and then reads it: 200. Bug?** Not here: JSONPlaceholder fakes
+   writes. Before chaining create, read and delete against a sandbox, check whether it really
+   stores data (Restful-Booker does, so `ResponseValidationLiveTest` uses it for the chain).
+6. **Rest Assured's `accept(ContentType.JSON)` gets 418 from Restful-Booker. Why?** It sends four
+   JSON media types in one `Accept` header, and that API only accepts one. Send
+   `header("Accept", "application/json")`.
 
 ---
 

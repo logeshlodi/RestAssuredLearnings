@@ -28,6 +28,9 @@ import support.LocalApiTest;
  *       json-server, like many real APIs, ignores the body.</li>
  *   <li>The calls go to the local json-server copy, because dummy.restapiexample.com is offline.</li>
  * </ul>
+ *
+ * <p>Live version (2026-12-27): {@code lesson10_live.UnirestLiveTest} makes the same calls against a
+ * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class UnirestTest extends LocalApiTest {
 

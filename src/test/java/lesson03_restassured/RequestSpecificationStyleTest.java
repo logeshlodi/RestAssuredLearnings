@@ -20,6 +20,9 @@ import support.LocalApiTest;
  * dummy.restapiexample.com is offline, so the update goes to the local json-server copy
  * ({@code PUT /users/4}); the request sends {@code Content-Type: application/json}; the body that
  * comes back is checked too; and the class is named in Java's {@code UpperCamelCase}.
+ *
+ * <p>Live version (2026-12-27): {@code lesson10_live.RequestSpecificationStyleLiveTest} makes the same calls against a
+ * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class RequestSpecificationStyleTest extends LocalApiTest {
 

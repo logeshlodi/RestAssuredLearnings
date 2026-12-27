@@ -22,6 +22,9 @@ import support.LocalApiTest;
  *       not only the status code.</li>
  *   <li>It posts to the local json-server copy instead of reqres.in.</li>
  * </ul>
+ *
+ * <p>Live version (2026-12-27): {@code lesson10_live.PostRequestLiveTest} makes the same calls against a
+ * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class PostRequestTest extends LocalApiTest {
 

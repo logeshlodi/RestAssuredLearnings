@@ -36,11 +36,15 @@ import support.LocalApiTest;
  *   <li>Each method returns the status and body, and the tests assert on them instead of
  *       only printing, so a broken example fails the build.</li>
  * </ul>
+ *
+ * <p>The same four calls against a live public API (JSONPlaceholder, in place of the suspended
+ * dummy.restapiexample.com) are in {@code lesson10_live.HttpUrlConnectionLiveTest}:
+ * {@code ./mvnw verify -Plive}.
  */
 public class HttpUrlConnectionTest extends LocalApiTest {
 
     /** Status code and body of one call. A record is a short immutable data class (Java 16+). */
-    record Result(int statusCode, String message, String body) {
+    public record Result(int statusCode, String message, String body) {
     }
 
     public Result getRequestMethod() throws IOException {
@@ -98,7 +102,15 @@ public class HttpUrlConnectionTest extends LocalApiTest {
     }
 
     private HttpURLConnection open(String path, String method) throws IOException {
-        HttpURLConnection connection = (HttpURLConnection) URI.create(baseUrl + path).toURL().openConnection();
+        return openUrl(baseUrl + path, method);
+    }
+
+    /**
+     * Opens a connection to a full address. Public and static so the live version of this lesson
+     * ({@code lesson10_live.HttpUrlConnectionLiveTest}) makes its calls the same way.
+     */
+    public static HttpURLConnection openUrl(String url, String method) throws IOException {
+        HttpURLConnection connection = (HttpURLConnection) URI.create(url).toURL().openConnection();
         connection.setRequestMethod(method);
         // Without timeouts a hung server blocks the test run forever.
         connection.setConnectTimeout(5_000);
@@ -106,7 +118,7 @@ public class HttpUrlConnectionTest extends LocalApiTest {
         return connection;
     }
 
-    private static void writeJson(HttpURLConnection connection, String jsonBody) throws IOException {
+    public static void writeJson(HttpURLConnection connection, String jsonBody) throws IOException {
         connection.setRequestProperty("Content-Type", "application/json");
         connection.setDoOutput(true);
         try (OutputStream outputStream = connection.getOutputStream()) {
@@ -114,7 +126,7 @@ public class HttpUrlConnectionTest extends LocalApiTest {
         }
     }
 
-    private static Result readResult(HttpURLConnection connection) throws IOException {
+    public static Result readResult(HttpURLConnection connection) throws IOException {
         int statusCode = connection.getResponseCode();
         String message = connection.getResponseMessage();
         // For 4xx and 5xx answers the body is on the error stream, not the input stream.

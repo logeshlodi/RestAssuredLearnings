@@ -37,6 +37,9 @@ import support.LocalApiTest;
  *
  * <p>The full framework version of these ideas (config files, environments, auth, reporting) is in
  * RestAssuredFramework_Project.
+ *
+ * <p>Live version (2026-12-27): {@code lesson10_live.SpecsFiltersAndDataDrivenLiveTest} makes the same calls against a
+ * free public practice API, with {@code ./mvnw verify -Plive}.
  */
 public class SpecsFiltersAndDataDrivenTest extends LocalApiTest {
 

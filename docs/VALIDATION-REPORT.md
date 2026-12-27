@@ -35,6 +35,7 @@ Scores are a reviewer's judgement against the modernization brief's goals, not a
 | Every test against a real `json-server@0.17.4` (GitHub Actions and locally) | **58 tests, 0 failures** |
 | Lesson 10, `-Plive`, against JSONPlaceholder (GitHub Actions) | **4 tests, 0 failures** |
 | `-Plive` selects only the live group (local) | Yes, 4 tests |
+| **2026-12-27:** every live example, `-Plive` (lesson 10 plus the live twins of lessons 1, 2, 3, 6, 8, 9), GitHub Actions | **42 tests, 0 failures, 0 skipped** against JSONPlaceholder, DummyJSON and Restful-Booker |
 | `testng.xml` run directly with TestNG (the IDE path, local) | **58 tests, 58 passes** |
 | `-Dtest=Class`, `-Dtest=Class#method` and `-Dtest='lesson05_pojo/**'` (local) | All work as documented; one method needed a fix to run alone (below) |
 | Deprecation warnings with `-Xlint:deprecation` | None |
@@ -52,7 +53,20 @@ Scores are a reviewer's judgement against the modernization brief's goals, not a
 | Restful-Booker | 201 on `/ping` | Already covered in RestAssuredFramework_Project |
 | google.co.in | Not an API | Removed from the GET example |
 
-The weekly live workflow repeats this check.
+**Checked again from GitHub's runners on 2026-12-27**, when every lesson written against a
+public API got a live twin in `lesson10_live` (see the README section "Live versions of the
+lessons"):
+
+| Site | Status | Decision |
+| --- | --- | --- |
+| dummy.restapiexample.com | 302 to `/cgi-sys/suspendedpage.cgi` (hosting account suspended) | Gone. Its lessons' live twins use JSONPlaceholder (`/users`) and DummyJSON (`/users`, the same wrapped-list shape) |
+| reqres.in | 200 and 201 without a key, but as a "shared demo" with `x-ratelimit-limit: 40` a day and a message to get a personal key | Not used live: CI runners share addresses, and keys never go in this repo. Its lessons' live twins use JSONPlaceholder |
+| JSONPlaceholder | 200; writes answer 201/200 but nothing is stored | Live target for lessons 1, 2, 3, 6, 8, 9 and 10 |
+| DummyJSON | 200, no key | Live target for the wrapped-list examples (lessons 3 and 6) |
+| Restful-Booker | 200 on create, and the booking can be read back | Live target for the extract-and-reuse chain (lesson 3); needs a single `Accept: application/json` (418 otherwise) |
+| google.co.in | 301 to google.com, a web page | Still not used |
+
+The weekly live workflow repeats this check and fails if any live test is skipped.
 
 ## Licence, third-party material and secrets
 
@@ -141,8 +155,8 @@ deprecated, and lesson 1 shows `HttpClient` next to it.
 
 - **High:** none open.
 - **Medium:** the built-in json-server copy could drift from json-server's real behaviour; the
-  real-json-server CI job is the guard. JSONPlaceholder could change; only the separate live job
-  depends on it.
+  real-json-server CI job is the guard. JSONPlaceholder, DummyJSON or Restful-Booker could change or add limits; only
+  the separate live job depends on them, and it reports each site's status.
 - **Low:** json-simple is unmaintained (test scope only, kept for teaching). The removed PDF is
   still in old commits.
 
