@@ -7,6 +7,10 @@ and [docs/migration-notes.md](docs/migration-notes.md).
 ## [Unreleased]
 
 ### Added
+- Lesson 12, `lesson12_oauth_graphql`: OAuth 2 client credentials and authorization code, 401 or 403, a filter that
+  renews a token, totals in nested JSON, a data-driven create-read-delete, and GraphQL, offline against a new
+  `ShopServer`. Topics follow the Udemy course "Rest API Testing (Automation) from Scratch - Rest Assured Java"; the code is new.
+- `docs/topic-finder.md`: every topic and where to find it.
 - Lesson 11, `lesson11_beyond_json`: a form login with cookies (by hand and with `CookieFilter`), Basic auth,
   multipart upload of a file and of bytes, a file download, XML with GPath and `XmlPath`, a SOAP call and a SOAP
   fault, and connect and read timeouts through `HttpClientConfig`. All 15 tests run offline against a new

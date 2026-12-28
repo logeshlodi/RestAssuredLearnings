@@ -103,6 +103,15 @@ Run one class while you study it:
   a SOAP envelope from a template, and a SOAP fault; `HttpClientConfig.connectTimeout/readTimeout`.
 - **Exercise:** add a `GBP` rate check to the SOAP test, and a test that uploads two files in one request.
 
+### Lesson 12. OAuth 2, nested JSON and GraphQL (`lesson12_oauth_graphql`)
+
+- **Read:** `OAuthNestedJsonGraphQlTest` from top to bottom, then `ShopServer` to see how a token is checked.
+- **Run:** `./mvnw test -Dtest=OAuthNestedJsonGraphQlTest` (offline).
+- **Learn:** the two OAuth 2 flows you meet most; why a wrong scope is 403 and a missing token is 401; a filter
+  that renews an expired token; `collect`, `flatten` and `sum` in GPath; why a GraphQL error still answers 200.
+- **Exercise:** change one price in `ShopServer` and read how the totals test fails; then add a test that a
+  wrong client secret gives `invalid_client`.
+
 ## What next
 
 This repo is the foundation. The framework level is in
@@ -111,7 +120,7 @@ following its own [roadmap](https://github.com/logeshlodi/project-rest-assured-a
 
 | Topic | Where |
 | --- | --- |
-| Authentication (Basic, Bearer, OAuth 2.0) | RestAssuredFramework_Project, module 5 |
+| Authentication in a framework (Basic, Bearer, OAuth 2.0) | RestAssuredFramework_Project, module 5 |
 | Mocking with WireMock, retries and resilience | module 7 |
 | BDD with Cucumber | module 9 |
 | Framework design patterns at scale | module 10 |
