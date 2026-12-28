@@ -43,6 +43,7 @@ Every topic in this repository, and where it is. Everything except lesson 10 (th
 | request and response specs, filters | [lesson 9, `SpecsFiltersAndDataDrivenTest`](../src/test/java/io/github/logeshlodi/restassured/lesson09_reuse/SpecsFiltersAndDataDrivenTest.java) |
 | one test per data row | [lesson 9, `SpecsFiltersAndDataDrivenTest`](../src/test/java/io/github/logeshlodi/restassured/lesson09_reuse/SpecsFiltersAndDataDrivenTest.java), [lesson 12, `OAuthNestedJsonGraphQlTest`](../src/test/java/io/github/logeshlodi/restassured/lesson12_oauth_graphql/OAuthNestedJsonGraphQlTest.java) |
 | set timeouts | [lesson 11, `BeyondJsonTest`](../src/test/java/io/github/logeshlodi/restassured/lesson11_beyond_json/BeyondJsonTest.java) |
+| run tests at the same time | [lesson 15, `ParallelTestsTest`](../src/test/java/io/github/logeshlodi/restassured/lesson15_parallel/ParallelTestsTest.java) |
 
 ## Fake an API
 

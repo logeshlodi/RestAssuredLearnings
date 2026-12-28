@@ -308,6 +308,17 @@ Code: `lesson11_beyond_json/BeyondJsonTest`, `PracticeServer`
 
 ---
 
+## Lesson 15: parallel tests
+
+Code: `lesson15_parallel/ParallelTestsTest`
+
+1. **Tests pass alone and fail together. Where do you look first?** At what they share: static settings such as
+   `RestAssured.baseURI`, and records on the server.
+2. **How do you make test data safe for parallel runs?** Each test creates its own record with a unique id and checks
+   only that one, never a total or "the first in the list".
+3. **How many threads?** More is not always faster. The API under test has limits too, and a test that fails because
+   the API is overloaded tells you nothing about the feature.
+
 ## Real enterprise scenarios
 
 Practise explaining each in two minutes: the problem, how you found it, the fix, what you

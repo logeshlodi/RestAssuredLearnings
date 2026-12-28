@@ -7,6 +7,8 @@ and [docs/migration-notes.md](docs/migration-notes.md).
 ## [Unreleased]
 
 ### Added
+- Lesson 15, `lesson15_parallel`: data rows that run at the same time, and the two usual reasons why tests pass alone
+  and fail together (a static setting, shared data), each with its fix. Offline.
 - Lesson 13, `lesson13_http_in_depth`: every HTTP case the earlier lessons had not shown yet (HEAD, OPTIONS and 405,
   path and repeated query parameters, pages, API key, bearer token, Digest, redirects, gzip, every common status
   code, `problem+json`, chaining by id and `Location`, 409, 415 and 422, response time), 44 tests offline against a

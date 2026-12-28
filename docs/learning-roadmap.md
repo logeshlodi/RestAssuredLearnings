@@ -131,6 +131,15 @@ Run one class while you study it:
 - **Exercise:** stub a `429` with `Retry-After: 1` the first time and `200` the second time, and write a
   test that retries once.
 
+### Lesson 15. Parallel tests (`lesson15_parallel`)
+
+- **Read:** `ParallelTestsTest`.
+- **Run:** `./mvnw test -Dtest=ParallelTestsTest` (offline).
+- **Learn:** `@DataProvider(parallel = true)`; why tests that pass alone can fail together; a specification
+  instead of `RestAssured.baseURI`; your own record instead of a total.
+- **Exercise:** find the lessons that set `RestAssured.baseURI`. Say what would go wrong if their classes ran in
+  parallel, then change one of them to a specification.
+
 ## What next
 
 This repo is the foundation. The framework level is in

@@ -167,6 +167,6 @@ deprecated, and lesson 1 shows `HttpClient` next to it.
 - **High priority:** none needed for the learning goal.
 - **Medium:** Checkstyle and SpotBugs gates as in RestAssuredFramework_Project; an XML lesson
   (`xmlPath()`), since some legacy APIs still answer XML.
-- **Nice to have:** a parallel-run example (`@DataProvider(parallel = true)` and TestNG parallel
-  classes), and Allure reporting. Both already exist in RestAssuredFramework_Project, so linking
-  may be better than repeating them.
+- **Nice to have:** TestNG parallel classes (lesson 15 shows parallel data rows), and Allure
+  reporting. Both already exist in RestAssuredFramework_Project, so linking may be better than
+  repeating them.
