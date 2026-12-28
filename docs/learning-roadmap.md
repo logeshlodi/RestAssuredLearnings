@@ -112,6 +112,25 @@ Run one class while you study it:
 - **Exercise:** change one price in `ShopServer` and read how the totals test fails; then add a test that a
   wrong client secret gives `invalid_client`.
 
+### Lesson 13. HTTP in depth (`lesson13_http_in_depth`)
+
+- **Read:** `HttpInDepthTest` from top to bottom, then `HttpPracticeServer` to see what each endpoint checks.
+- **Run:** `./mvnw test -Dtest=HttpInDepthTest` (offline); the live twin is `./mvnw verify -Plive -Dtest=HttpInDepthLiveTest`.
+- **Learn:** `head()` and `options()`; `pathParam`, `pathParams`, a repeated `queryParam`, `queryParams(Map)`;
+  a loop that follows `next` links; where an API key, a bearer token and Digest credentials go, and why a
+  missing one is 401 and a wrong key 403; `redirects().follow(false)` and `redirects().max(n)`; gzip;
+  a `@DataProvider` over status codes; passing an id and a `Location` header along; 409, 415 and 422.
+- **Exercise:** add `?sort=price` to `/search` in `HttpPracticeServer` and a test that the prices come back in order.
+
+### Lesson 14. Mocking with WireMock (`lesson14_mocking`)
+
+- **Read:** `WireMockBasicsTest`.
+- **Run:** `./mvnw test -Dtest=WireMockBasicsTest` (offline).
+- **Learn:** `stubFor` with query, header and JSON-body matching; `verify` with a count; `Fault` and
+  `withFixedDelay`; scenarios with states.
+- **Exercise:** stub a `429` with `Retry-After: 1` the first time and `200` the second time, and write a
+  test that retries once.
+
 ## What next
 
 This repo is the foundation. The framework level is in
@@ -121,7 +140,7 @@ following its own [roadmap](https://github.com/logeshlodi/project-rest-assured-a
 | Topic | Where |
 | --- | --- |
 | Authentication in a framework (Basic, Bearer, OAuth 2.0) | RestAssuredFramework_Project, module 5 |
-| Mocking with WireMock, retries and resilience | module 7 |
+| Mocking with WireMock in depth (priorities, templates, recording), retries and resilience | module 7 |
 | BDD with Cucumber | module 9 |
 | Framework design patterns at scale | module 10 |
 | A real Spring Boot service, Kafka, Testcontainers, Pact | module 12 |

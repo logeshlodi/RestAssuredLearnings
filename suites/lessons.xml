@@ -4,7 +4,7 @@
   ./mvnw verify runs the same classes (Surefire 3.6+ does not read this file);
   this suite is for running the lessons in order from IntelliJ or Eclipse.
   Each class starts its own local API, so classes can also be run one by one.
-  Lessons 11 and 12 run offline like lessons 1 to 9.
+  Lessons 11 to 14 run offline like lessons 1 to 9.
   Lesson 10 and the live versions of the lessons call the internet and are left out here;
   run them with ./mvnw verify -Plive, or suites/live-lessons.xml from the IDE.
 -->
@@ -84,6 +84,18 @@
     <test name="Lesson 12: OAuth 2, nested JSON and GraphQL">
         <classes>
             <class name="io.github.logeshlodi.restassured.lesson12_oauth_graphql.OAuthNestedJsonGraphQlTest"/>
+        </classes>
+    </test>
+
+    <test name="Lesson 13: HTTP in depth">
+        <classes>
+            <class name="io.github.logeshlodi.restassured.lesson13_http_in_depth.HttpInDepthTest"/>
+        </classes>
+    </test>
+
+    <test name="Lesson 14: mocking with WireMock">
+        <classes>
+            <class name="io.github.logeshlodi.restassured.lesson14_mocking.WireMockBasicsTest"/>
         </classes>
     </test>
 </suite>

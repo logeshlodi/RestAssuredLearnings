@@ -6,7 +6,7 @@
 ![Rest Assured 7](https://img.shields.io/badge/Rest%20Assured-7.0.1-green)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-API testing in Java from the first HTTP call to reusable Rest Assured specs, in twelve small
+API testing in Java from the first HTTP call to reusable Rest Assured specs, in fourteen small
 lessons. It started in 2021 as a course project and was modernized in 2026 without losing the
 original learning order.
 
@@ -20,14 +20,14 @@ API also has a live version that calls a free public practice API: `./mvnw verif
 
 | Repository | Level | Covers |
 | --- | --- | --- |
-| **learn-rest-assured** (this one) | Foundations | HTTP in plain Java, Unirest, Rest Assured requests and checks, request bodies, POJOs, JSONPath, JSON libraries, JSON Schema, specs and filters |
+| **learn-rest-assured** (this one) | Foundations | HTTP in plain Java, Unirest, Rest Assured requests and checks, request bodies, POJOs, JSONPath, JSON libraries, JSON Schema, specs and filters, forms, files, XML, OAuth 2, GraphQL, every common HTTP case, WireMock basics |
 | [project-rest-assured-api-framework](https://github.com/logeshlodi/project-rest-assured-api-framework) | Framework and enterprise | Authentication, WireMock, Cucumber, design patterns at scale, a real Spring Boot service with Kafka and Pact, Allure, parallel runs, quality gates |
 
 Topics already taught in RestAssuredFramework_Project are linked from here rather than repeated.
 
 ## Learning objectives
 
-After the twelve lessons you will be able to:
+After the fourteen lessons you will be able to:
 
 - Explain an HTTP request and response, and send one with nothing but the JDK.
 - Use Rest Assured for every HTTP method and check status, headers, fields, collections and
@@ -40,6 +40,10 @@ After the twelve lessons you will be able to:
 - Remove repetition with request and response specifications, filters and data providers.
 - Test what is not plain JSON: form logins and cookies, Basic auth, file upload and download, XML and SOAP, and timeouts.
 - Get an OAuth 2 token two ways, add up nested JSON, and test a GraphQL API.
+- Send HEAD and OPTIONS, path and repeated query parameters, read every page of a list, log in with an
+  API key, a bearer token or Digest, follow or stop redirects, read a gzip answer, check every common
+  status code and error body, and pass an id and a `Location` header from one request to the next.
+- Mock an API with WireMock: stubs, verification, faults, delays and scenarios.
 - Answer beginner to advanced interview questions on each of these.
 
 ## Quick start
@@ -52,7 +56,7 @@ cd learn-rest-assured
 ./mvnw verify            # Windows: mvnw.cmd verify
 ```
 
-Expect `Tests run: 85, Failures: 0`. Reports are in `target/surefire-reports/`.
+Expect `Tests run: 137, Failures: 0`. Reports are in `target/surefire-reports/`.
 
 ## The lessons, in learning order
 
@@ -70,10 +74,12 @@ Expect `Tests run: 85, Failures: 0`. Reports are in `target/surefire-reports/`.
 | 10. Live API | `PublicApiLiveTest`, and one `*LiveTest` per lesson class below | The same skills against live public APIs; skipped by default, run with `-Plive` |
 | 11. Beyond JSON | `lesson11_beyond_json/BeyondJsonTest`, `PracticeServer` | Form login and cookies (`CookieFilter`), Basic auth, multipart upload, file download, XML with GPath and `XmlPath`, a SOAP call and its fault, connect and read timeouts |
 | 12. OAuth 2 and GraphQL | `lesson12_oauth_graphql/OAuthNestedJsonGraphQlTest`, `ShopServer` | Client-credentials and authorization-code tokens, 401 or 403, a filter that renews a token, totals in nested JSON, create-read-delete per data row, GraphQL queries, mutations and errors |
+| 13. HTTP in depth | `lesson13_http_in_depth/HttpInDepthTest`, `HttpPracticeServer` | HEAD, OPTIONS and 405; `pathParam`, repeated and encoded query parameters; following `next` links through every page; API key in a header or the query; bearer token; Digest; redirects followed, stopped and limited; gzip; one data row per common status code; `problem+json`; create-read-update-delete passing the id and `Location`; 409, 415 and 422; response time |
+| 14. Mocking | `lesson14_mocking/WireMockBasicsTest` | WireMock stubs on method, query, header and JSON body; `verify`; a reset connection; a slow answer and a read timeout; a scenario that answers differently the second time |
 
 Looking for one thing? [docs/topic-finder.md](docs/topic-finder.md) lists every topic and where it is.
 
-Each lesson is a package, `lesson01_plainjava` to `lesson12_oauth_graphql`, under
+Each lesson is a package, `lesson01_plainjava` to `lesson14_mocking`, under
 `src/test/java/io/github/logeshlodi/restassured` (the base package `io.github.logeshlodi.restassured`), and
 every class starts with a Javadoc that explains what it teaches and why. Follow
 [docs/learning-roadmap.md](docs/learning-roadmap.md) for an exercise per lesson.
@@ -133,6 +139,9 @@ on pull requests that change tests, and on demand, and fails if any is skipped.
 | `JaywayJsonPathTest` | the local copy (2026) | `JaywayJsonPathLiveTest` | DummyJSON `/users`, JSONPlaceholder `/users` |
 | `JsonSchemaValidationTest` | the local copy (2026) | `JsonSchemaValidationLiveTest` | JSONPlaceholder `/users` (own schemas) |
 | `SpecsFiltersAndDataDrivenTest` | the local copy (2026) | `SpecsFiltersAndDataDrivenLiveTest` | JSONPlaceholder `/users/{id}` |
+| `BeyondJsonTest` (lesson 11) | the local `PracticeServer` (2026) | `BeyondJsonLiveTest` | httpbin.org: form echo, `/cookies/set`, `/basic-auth`, multipart `/post`, `/image/png`, `/xml`, `/delay`. The SOAP examples stay offline: public SOAP demos turn away GitHub's runners |
+| `OAuthNestedJsonGraphQlTest` (lesson 12) | the local `ShopServer` (2026) | `OAuthGraphQlLiveTest` | Duende IdentityServer demo (client credentials), DummyJSON `/carts`, Countries GraphQL. The authorization-code flow needs a person in a browser, so it stays offline |
+| `HttpInDepthTest` (lesson 13) | the local `HttpPracticeServer` (2026) | `HttpInDepthLiveTest` | httpbin.org (query echo, bearer, Digest, redirects, gzip, status codes), JSONPlaceholder (HEAD, OPTIONS, `_page` headers), DummyJSON (`limit`/`skip` pages, `problem+json`), Restful-Booker (token and chained CRUD). No free public API checks an API key without an account, so the live version shows the key arriving through httpbin's echo |
 | (lesson 10) | JSONPlaceholder | `PublicApiLiveTest` | JSONPlaceholder `/users`, `/posts` |
 
 Lessons 4 and 5 were written for the course's own json-server (`/friends`), and lesson 7 makes

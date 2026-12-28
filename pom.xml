@@ -262,7 +262,7 @@
 
     <profiles>
         <!-- ./mvnw verify -Plive : only the tests that call a real public API (group "live", all in
-             lesson10_live: lesson 10 itself and the live version of lessons 1, 2, 3, 6, 8 and 9). -->
+             lesson10_live: lesson 10 itself and the live version of lessons 1, 2, 3, 6, 8, 9, 11, 12 and 13). -->
         <profile>
             <id>live</id>
             <properties>
