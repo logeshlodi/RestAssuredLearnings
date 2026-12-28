@@ -76,10 +76,11 @@ Expect `Tests run: 137, Failures: 0`. Reports are in `target/surefire-reports/`.
 | 12. OAuth 2 and GraphQL | `lesson12_oauth_graphql/OAuthNestedJsonGraphQlTest`, `ShopServer` | Client-credentials and authorization-code tokens, 401 or 403, a filter that renews a token, totals in nested JSON, create-read-delete per data row, GraphQL queries, mutations and errors |
 | 13. HTTP in depth | `lesson13_http_in_depth/HttpInDepthTest`, `HttpPracticeServer` | HEAD, OPTIONS and 405; `pathParam`, repeated and encoded query parameters; following `next` links through every page; API key in a header or the query; bearer token; Digest; redirects followed, stopped and limited; gzip; one data row per common status code; `problem+json`; create-read-update-delete passing the id and `Location`; 409, 415 and 422; response time |
 | 14. Mocking | `lesson14_mocking/WireMockBasicsTest` | WireMock stubs on method, query, header and JSON body; `verify`; a reset connection; a slow answer and a read timeout; a scenario that answers differently the second time |
+| 15. Parallel tests | `lesson15_parallel/ParallelTestsTest` | A parallel `@DataProvider`; why a static `baseURI` and a shared total break tests that run together, and what to use instead |
 
 Looking for one thing? [docs/topic-finder.md](docs/topic-finder.md) lists every topic and where it is.
 
-Each lesson is a package, `lesson01_plainjava` to `lesson14_mocking`, under
+Each lesson is a package, `lesson01_plainjava` to `lesson15_parallel`, under
 `src/test/java/io/github/logeshlodi/restassured` (the base package `io.github.logeshlodi.restassured`), and
 every class starts with a Javadoc that explains what it teaches and why. Follow
 [docs/learning-roadmap.md](docs/learning-roadmap.md) for an exercise per lesson.
@@ -248,7 +249,7 @@ The shared versions match RestAssuredFramework_Project.
 
 - An XML lesson with `xmlPath()`.
 - Checkstyle and SpotBugs gates.
-- A parallel-run example.
+- Whole test classes in parallel (`parallel="classes"`), once no lesson sets `RestAssured.baseURI`.
 
 See the [validation report](docs/validation-report.md#future-improvements) for the reasoning.
 
