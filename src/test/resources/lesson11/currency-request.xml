@@ -1,0 +1,10 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:cur="http://practice.example.test/currency">
+  <soap:Header/>
+  <soap:Body>
+    <cur:RateRequest>
+      <cur:From>${from}</cur:From>
+      <cur:To>INR</cur:To>
+    </cur:RateRequest>
+  </soap:Body>
+</soap:Envelope>

@@ -93,6 +93,16 @@ Run one class while you study it:
 - **Exercise:** add a test for JSONPlaceholder's `/comments?postId=1`; then compare
   `PutPatchDeleteTest` with `PutPatchDeleteLiveTest` and explain each difference.
 
+### Lesson 11. Beyond JSON (`lesson11_beyond_json`)
+
+- **Read:** `BeyondJsonTest` from top to bottom, then `PracticeServer` to see what each endpoint expects.
+- **Run:** `./mvnw test -Dtest=BeyondJsonTest` (offline; the practice API starts on a free local port).
+- **Learn:** `formParam` with `ContentType.URLENC`; reading a cookie with `extract().cookie(..)` and
+  sending it back, or letting a `CookieFilter` do it; `auth().preemptive().basic(..)`; `multiPart` with a file
+  and with bytes; `asByteArray()` for downloads; GPath on XML (`@attribute`, `findAll`, `max`) and `XmlPath`;
+  a SOAP envelope from a template, and a SOAP fault; `HttpClientConfig.connectTimeout/readTimeout`.
+- **Exercise:** add a `GBP` rate check to the SOAP test, and a test that uploads two files in one request.
+
 ## What next
 
 This repo is the foundation. The framework level is in

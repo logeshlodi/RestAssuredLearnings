@@ -7,6 +7,11 @@ and [docs/migration-notes.md](docs/migration-notes.md).
 ## [Unreleased]
 
 ### Added
+- Lesson 11, `lesson11_beyond_json`: a form login with cookies (by hand and with `CookieFilter`), Basic auth,
+  multipart upload of a file and of bytes, a file download, XML with GPath and `XmlPath`, a SOAP call and a SOAP
+  fault, and connect and read timeouts through `HttpClientConfig`. All 15 tests run offline against a new
+  `PracticeServer` on a free local port. Topics follow the bookmarked amuthansakthivel/RestAssuredPractice and
+  SoapUIFramework repositories; the code is new. `io.rest-assured:xml-path-gpath` added (test scope).
 - A live twin in `lesson10_live` for every lesson class written against a public API, and for
   the 2026 lessons that check the same kind of data: 13 classes, 42 live tests with lesson 10,
   on JSONPlaceholder, DummyJSON and Restful-Booker (no keys). `support.LiveApis` holds the
