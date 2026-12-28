@@ -1,7 +1,7 @@
 name: Live public API
 
 # Every example that calls a public API runs here against its live site: lesson 10 and the live
-# version of lessons 1, 2, 3, 6, 8 and 9 (all in src/test/java/io/github/logeshlodi/restassured/lesson10_live, group "live").
+# version of lessons 1, 2, 3, 6, 8, 9, 11, 12 and 13 (all in src/test/java/io/github/logeshlodi/restassured/lesson10_live, group "live").
 # It is kept out of the main CI so an outage on a free public site never blocks a pull request.
 # The weekly run also reports which demo sites from the course still answer, so a dead site is
 # noticed early. Lessons 4 and 5 were written for a local json-server; the "Against a real
@@ -51,8 +51,11 @@ jobs:
             echo "| $code | $url | $used |" >> "$GITHUB_STEP_SUMMARY"
           done <<'EOF'
           https://jsonplaceholder.typicode.com/users/1 lessons-1,2,3,6,8,9,10
-          https://dummyjson.com/users/1 lessons-3,6
-          https://restful-booker.herokuapp.com/ping lesson-3
+          https://dummyjson.com/users/1 lessons-3,6,12,13
+          https://restful-booker.herokuapp.com/ping lessons-3,13
+          https://httpbin.org/get lessons-11,13
+          https://demo.duendesoftware.com/.well-known/openid-configuration lesson-12
+          https://countries.trevorblades.com/graphql?query=%7B__typename%7D lesson-12
           https://reqres.in/api/users/3 not-used:shared-demo-with-a-daily-limit
           https://dummy.restapiexample.com/api/v1/employees not-used:suspended
           EOF

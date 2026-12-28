@@ -7,6 +7,16 @@ and [docs/migration-notes.md](docs/migration-notes.md).
 ## [Unreleased]
 
 ### Added
+- Lesson 13, `lesson13_http_in_depth`: every HTTP case the earlier lessons had not shown yet (HEAD, OPTIONS and 405,
+  path and repeated query parameters, pages, API key, bearer token, Digest, redirects, gzip, every common status
+  code, `problem+json`, chaining by id and `Location`, 409, 415 and 422, response time), 44 tests offline against a
+  new `HttpPracticeServer`.
+- Lesson 14, `lesson14_mocking`: WireMock stubs, verification, a reset connection, a slow answer with a read
+  timeout, and a scenario. `org.wiremock:wiremock-standalone` 3.13.3 added (test scope), the same version as
+  project-rest-assured-api-framework.
+- Live twins for lessons 11, 12 and 13 (`BeyondJsonLiveTest`, `OAuthGraphQlLiveTest`, `HttpInDepthLiveTest`,
+  57 tests) on httpbin.org, the Duende IdentityServer demo, the Countries GraphQL API, DummyJSON,
+  JSONPlaceholder and Restful-Booker, all checked from GitHub Actions on 2026-12-28. The live run is now 99 tests.
 - Lesson 12, `lesson12_oauth_graphql`: OAuth 2 client credentials and authorization code, 401 or 403, a filter that
   renews a token, totals in nested JSON, a data-driven create-read-delete, and GraphQL, offline against a new
   `ShopServer`. Topics follow the Udemy course "Rest API Testing (Automation) from Scratch - Rest Assured Java"; the code is new.

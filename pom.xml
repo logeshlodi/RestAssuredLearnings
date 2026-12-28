@@ -37,6 +37,8 @@
         <jackson.version>2.23.1</jackson.version>
         <gson.version>2.15.0</gson.version>
         <jayway-jsonpath.version>3.0.0</jayway-jsonpath.version>
+        <!-- Lesson 14: the same WireMock as project-rest-assured-api-framework. -->
+        <wiremock.version>3.13.3</wiremock.version>
 
         <!-- Build plugins -->
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
@@ -157,6 +159,14 @@
         </dependency>
 
         <dependency>
+            <!-- Lesson 14: a mock API. The standalone jar shades Jetty, so it cannot clash with other libraries. -->
+            <groupId>org.wiremock</groupId>
+            <artifactId>wiremock-standalone</artifactId>
+            <version>${wiremock.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>${testng.version}</version>
@@ -252,7 +262,7 @@
 
     <profiles>
         <!-- ./mvnw verify -Plive : only the tests that call a real public API (group "live", all in
-             lesson10_live: lesson 10 itself and the live version of lessons 1, 2, 3, 6, 8 and 9). -->
+             lesson10_live: lesson 10 itself and the live version of lessons 1, 2, 3, 6, 8, 9, 11, 12 and 13). -->
         <profile>
             <id>live</id>
             <properties>
