@@ -52,4 +52,3 @@ Every topic in this repository, and where it is. Everything except lesson 10 run
 | --- | --- |
 | Cucumber, WireMock, Allure, a full framework | `project-rest-assured-api-framework` |
 | test data from Excel | `learn-apache-poi-excel` |
-| Postman and Newman | `learn-postman-newman` |
