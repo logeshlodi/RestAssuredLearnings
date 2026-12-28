@@ -6,7 +6,7 @@
 ![Rest Assured 7](https://img.shields.io/badge/Rest%20Assured-7.0.1-green)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-API testing in Java from the first HTTP call to reusable Rest Assured specs, in ten small
+API testing in Java from the first HTTP call to reusable Rest Assured specs, in eleven small
 lessons. It started in 2021 as a course project and was modernized in 2026 without losing the
 original learning order.
 
@@ -27,7 +27,7 @@ Topics already taught in RestAssuredFramework_Project are linked from here rathe
 
 ## Learning objectives
 
-After the ten lessons you will be able to:
+After the eleven lessons you will be able to:
 
 - Explain an HTTP request and response, and send one with nothing but the JDK.
 - Use Rest Assured for every HTTP method and check status, headers, fields, collections and
@@ -38,6 +38,7 @@ After the ten lessons you will be able to:
 - Compare json-simple, org.json, Jackson and Gson.
 - Protect an API contract with JSON Schema.
 - Remove repetition with request and response specifications, filters and data providers.
+- Test what is not plain JSON: form logins and cookies, Basic auth, file upload and download, XML and SOAP, and timeouts.
 - Answer beginner to advanced interview questions on each of these.
 
 ## Quick start
@@ -50,7 +51,7 @@ cd learn-rest-assured
 ./mvnw verify            # Windows: mvnw.cmd verify
 ```
 
-Expect `Tests run: 60, Failures: 0`. Reports are in `target/surefire-reports/`.
+Expect `Tests run: 75, Failures: 0`. Reports are in `target/surefire-reports/`.
 
 ## The lessons, in learning order
 
@@ -66,6 +67,7 @@ Expect `Tests run: 60, Failures: 0`. Reports are in `target/surefire-reports/`.
 | 8. JSON Schema | `JsonSchemaValidationTest` | Checking the shape of a response, and catching a broken contract |
 | 9. Reuse | `SpecsFiltersAndDataDrivenTest` | Request and response specifications, filters, path parameters, `@DataProvider` |
 | 10. Live API | `PublicApiLiveTest`, and one `*LiveTest` per lesson class below | The same skills against live public APIs; skipped by default, run with `-Plive` |
+| 11. Beyond JSON | `lesson11_beyond_json/BeyondJsonTest`, `PracticeServer` | Form login and cookies (`CookieFilter`), Basic auth, multipart upload, file download, XML with GPath and `XmlPath`, a SOAP call and its fault, connect and read timeouts |
 
 Each lesson is a package, `lesson01_plainjava` to `lesson10_live`, under
 `src/test/java/io/github/logeshlodi/restassured` (the base package `io.github.logeshlodi.restassured`), and

@@ -18,6 +18,7 @@ This page stays with the foundations.
 - [Lesson 8: JSON Schema](#lesson-8-json-schema)
 - [Lesson 9: specs, filters and data-driven tests](#lesson-9-specs-filters-and-data-driven-tests)
 - [Lesson 10: live public APIs](#lesson-10-live-public-apis)
+- [Lesson 11: beyond JSON](#lesson-11-beyond-json)
 - [Real enterprise scenarios](#real-enterprise-scenarios)
 - [Common mistakes across all lessons](#common-mistakes-across-all-lessons)
 
@@ -284,6 +285,26 @@ Code: `lesson10_live/PublicApiLiveTest`, the `*LiveTest` twin of each lesson cla
 6. **Rest Assured's `accept(ContentType.JSON)` gets 418 from Restful-Booker. Why?** It sends four
    JSON media types in one `Accept` header, and that API only accepts one. Send
    `header("Accept", "application/json")`.
+
+---
+
+## Lesson 11: beyond JSON
+
+Code: `lesson11_beyond_json/BeyondJsonTest`, `PracticeServer`
+
+1. **How do you test a form login?** `contentType(ContentType.URLENC)` and `formParam(..)`; check the status
+   and the `Set-Cookie` header, then send the cookie on the next call.
+2. **`cookie(..)` by hand or a `CookieFilter`?** By hand when the test is about the cookie; a filter when a
+   flow of calls should behave like a browser session.
+3. **Preemptive or challenged Basic auth?** Preemptive sends the header on the first request. The challenged
+   form waits for a 401 with `WWW-Authenticate`, which costs a round trip and fails on servers that never ask.
+4. **How do you upload and download files?** `multiPart("file", file, mimeType)` (or bytes with a file name),
+   plus plain fields as more parts; downloads with `asByteArray()` and a check of `Content-Disposition`.
+5. **How do you test SOAP with Rest Assured?** POST the XML envelope with `text/xml` and a `SOAPAction` header,
+   then read the body with GPath: the namespace prefixes drop out of the path. A SOAP fault is HTTP 500 with a
+   `faultstring`. SoapUI and ReadyAPI are the usual GUI tools for the same job.
+6. **Why set timeouts?** Without them a hanging server hangs the build. Rest Assured 7 sets them on
+   `HttpClientConfig` (`connectTimeout`, `readTimeout`) for the JDK and Apache 5 clients alike.
 
 ---
 
