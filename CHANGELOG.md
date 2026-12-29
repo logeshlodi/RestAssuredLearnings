@@ -6,6 +6,11 @@ and [docs/migration-notes.md](docs/migration-notes.md).
 
 ## [Unreleased]
 
+### Interview notes (December 29, 2026)
+- `docs/interview-prep.md`: new first section, "How to explain this repo in an interview" (two-minute answer,
+  design choices, one problem solved, follow-up questions, what I would improve), in the contents list and
+  linked from the README's Documentation table.
+
 ### Added
 - Lesson 15, `lesson15_parallel`: data rows that run at the same time, and the two usual reasons why tests pass alone
   and fail together (a static setting, shared data), each with its fix. Offline.

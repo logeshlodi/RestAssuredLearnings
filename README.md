@@ -228,6 +228,7 @@ The shared versions match RestAssuredFramework_Project.
 | --- | --- |
 | [docs/learning-roadmap.md](docs/learning-roadmap.md) | The lessons in order, with an exercise each, and what to learn next |
 | [docs/interview-prep.md](docs/interview-prep.md) | Beginner to advanced questions per lesson, enterprise scenarios, common mistakes |
+| [How to explain this repo](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview) | A two-minute answer, design choices, one problem solved and follow-up questions |
 | [docs/enterprise-notes.md](docs/enterprise-notes.md) | Why teams use each technique, when not to, and what it costs |
 | [docs/setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md) | Install, IDEs, Docker, CI and fixes for common errors |
 | [docs/migration-notes.md](docs/migration-notes.md) | What changed in 2026: old to new class names, files and dependencies |
