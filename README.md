@@ -214,13 +214,13 @@ No secrets are needed. Nothing in this repo reads credentials.
 | Java (Temurin) | 25 LTS |
 | Maven (through the wrapper) | 3.10.3 |
 | Rest Assured, json-schema-validator | 7.0.1 |
-| TestNG / Surefire / testng-engine | 7.12.0 / 3.7.0 / 1.1.0 |
-| Unirest (Kong) | 4.13.3 |
+| TestNG / Surefire / testng-engine | 7.13.0 / 3.7.0 / 1.1.0 |
+| Unirest (Kong) | 4.14.0 |
 | Jackson / Gson / org.json / json-simple | 2.23.1 / 2.15.0 / 20261213 / 1.1.1 |
 | Jayway JsonPath | 3.0.0 |
 | CI | GitHub Actions (Linux, Windows, real json-server, live public APIs weekly and on test changes), Dependabot |
 
-The shared versions match RestAssuredFramework_Project.
+The shared versions match project-rest-assured-api-framework.
 
 ## Documentation
 

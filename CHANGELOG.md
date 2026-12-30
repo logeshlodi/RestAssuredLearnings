@@ -10,6 +10,8 @@ and [docs/migration-notes.md](docs/migration-notes.md).
 - `docs/interview-prep.md`: new first section, "How to explain this repo in an interview" (two-minute answer,
   design choices, one problem solved, follow-up questions, what I would improve), in the contents list and
   linked from the README's Documentation table.
+- README: the technology stack table now shows TestNG 7.13.0 and Unirest 4.14.0, the versions in
+  `pom.xml`, and names the sibling repo by its new name, project-rest-assured-api-framework.
 
 ### Added
 - Lesson 15, `lesson15_parallel`: data rows that run at the same time, and the two usual reasons why tests pass alone
