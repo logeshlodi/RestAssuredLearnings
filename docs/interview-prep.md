@@ -8,6 +8,7 @@ contract testing with Pact, a real Spring Boot service) are covered in
 [RestAssuredFramework_Project's interview prep](https://github.com/logeshlodi/project-rest-assured-api-framework/blob/main/docs/interview-prep.md).
 This page stays with the foundations.
 
+- [How to explain this repo in an interview](#how-to-explain-this-repo-in-an-interview)
 - [Lesson 1: plain Java HTTP](#lesson-1-plain-java-http)
 - [Lesson 2: Unirest](#lesson-2-unirest)
 - [Lesson 3: Rest Assured requests and checks](#lesson-3-rest-assured-requests-and-checks)
@@ -21,6 +22,65 @@ This page stays with the foundations.
 - [Lesson 11: beyond JSON](#lesson-11-beyond-json)
 - [Real enterprise scenarios](#real-enterprise-scenarios)
 - [Common mistakes across all lessons](#common-mistakes-across-all-lessons)
+
+---
+
+## How to explain this repo in an interview
+
+**Two-minute answer**
+
+"This is my API testing learning repository. It started in 2021 as a course project, and I modernized it in
+December 2026 without losing the original learning order. It runs on Java 25 with the Maven wrapper, Rest
+Assured 7.0.1, TestNG 7.13.0 on Surefire 3.7.0 through the JUnit Platform, Jackson 2.23.1, Gson 2.15.0, Jayway
+JsonPath 3.0.0 and WireMock 3.13.3. It is laid out as one package per lesson, `lesson01_plainjava` to
+`lesson15_parallel`, from a plain JDK HTTP call up to specs, filters, OAuth 2, GraphQL and mocking. Every
+example runs offline against a small json-server copy started inside the test, so `./mvnw verify` is green on
+any machine. GitHub Actions runs it on Linux and Windows, runs it again against a real json-server 0.17.4, and
+a separate `live-api.yml` workflow runs the live twins on public practice APIs and fails if any is skipped. It
+shows that I build API tests that are repeatable first, and still prove them against real servers."
+
+**Design choices and why**
+
+- **`support/LocalApiTest` as a base class** (Template Method). Each test class gets its own
+  `LocalJsonServer` with fresh data from `db.json` on a free port. Classes never see each other's changes; the
+  cost is a copy that could drift from real json-server, which the real-json-server CI job guards.
+- **`-Dapi.base.url` switches the target.** The same tests run against the built-in copy or a real server,
+  with no code change.
+- **Live twins in `lesson10_live`, behind the `live` profile.** The offline build never depends on a public
+  site. The trade-off is a second set of classes to keep in step.
+- **Specs instead of globals** in `lesson09_reuse/SpecsFiltersAndDataDrivenTest`. Request and response
+  specifications replace `RestAssured.baseURI`, which `lesson15_parallel` shows breaking parallel tests.
+- **Local practice servers** (`PracticeServer`, `ShopServer`, `HttpPracticeServer`) for forms, OAuth 2, GraphQL
+  and HTTP edge cases, so lessons 11 to 13 run offline too.
+
+**One problem I solved**
+
+- **Situation:** on the baseline, five examples called an offline demo site (dummy.restapiexample.com
+  redirected to a hosting page). One test also waited for keyboard input, so a full run never ended.
+- **Task:** make every example a test that asserts and runs anywhere, without losing the course order.
+- **Action:** I added the in-process json-server copy behind `LocalApiTest`, removed the keyboard wait in what
+  is now `OrgJsonBodiesTest`, and moved the public-API calls to live twins on JSONPlaceholder, DummyJSON and
+  Restful-Booker, which need no key.
+- **Result:** the validation report records 58 tests, 0 failures on Ubuntu, on Windows and against a real
+  json-server 0.17.4, and on 2026-12-27 42 live tests passed with none skipped.
+
+**Follow-up questions to expect**
+
+- *Why not keep reqres.in?* It now answers as a shared demo with a low daily limit unless you register a key,
+  and keys never go in this repo. [README, validation report]
+- *How do you run one lesson?* `./mvnw test -Dtest='**/lesson05_pojo/**'`, or one class with
+  `-Dtest=PutPatchDeleteTest`. [README]
+- *How do you catch a broken contract?* JSON Schema validation with Rest Assured's json-schema-validator.
+  [`lesson08_schema/JsonSchemaValidationTest`, `src/test/resources/schemas/`]
+- *What does JSONPlaceholder do with a POST?* It answers 201 but stores nothing, and the live twins check
+  exactly that. [`lesson10_live`]
+- *Why do tests pass alone and fail together?* A static setting or shared data. [`lesson15_parallel/ParallelTestsTest`]
+
+**If they ask what you would improve**
+
+- Checkstyle and SpotBugs gates, as in project-rest-assured-api-framework.
+- Whole test classes in parallel (`parallel="classes"`), once no lesson sets `RestAssured.baseURI`.
+- Allure reporting, or a link to the one that already exists in the framework project.
 
 ---
 
