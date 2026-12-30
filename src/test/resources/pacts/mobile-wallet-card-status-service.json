@@ -1,0 +1,97 @@
+{
+  "consumer": {
+    "name": "mobile-wallet"
+  },
+  "interactions": [
+    {
+      "description": "a status request for an active card",
+      "key": "f1e439f7",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "card c-100 is active"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Accept": [
+            "application/json"
+          ]
+        },
+        "method": "GET",
+        "path": "/cards/c-100/status"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "cardId": "c-100",
+            "lastFour": "1111",
+            "status": "ACTIVE"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.lastFour": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "\\d{4}"
+                }
+              ]
+            },
+            "$.status": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "ACTIVE|BLOCKED|EXPIRED"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "a status request for an unknown card",
+      "key": "5bde56e7",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "no card c-404 exists"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/cards/c-404/status"
+      },
+      "response": {
+        "status": 404
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.7.8"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "card-status-service"
+  }
+}

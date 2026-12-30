@@ -39,6 +39,8 @@
         <jayway-jsonpath.version>3.0.0</jayway-jsonpath.version>
         <!-- Lesson 14: the same WireMock as project-rest-assured-api-framework. -->
         <wiremock.version>3.13.3</wiremock.version>
+        <!-- Lesson 17: consumer-driven contract tests (Pact's runners are JUnit 5 extensions) -->
+        <pact.version>4.7.8</pact.version>
 
         <!-- Build plugins -->
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
@@ -166,6 +168,26 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- Lesson 17: Pact consumer and provider tests. Pact ships JUnit 5 extensions, so the JUnit
+             Jupiter engine runs them next to TestNG on the same JUnit Platform. -->
+        <dependency>
+            <groupId>au.com.dius.pact.consumer</groupId>
+            <artifactId>junit5</artifactId>
+            <version>${pact.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>au.com.dius.pact.provider</groupId>
+            <artifactId>junit5</artifactId>
+            <version>${pact.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
@@ -234,6 +256,10 @@
                     <!-- Every class ending in Test runs (Surefire's default). Surefire 3.6+ cannot
                          read suites/lessons.xml; that file runs the lessons in order from an IDE. -->
                     <excludedGroups>${excluded.groups}</excludedGroups>
+                    <systemPropertyVariables>
+                        <!-- Pact sends anonymous usage data unless told not to. -->
+                        <pact_do_not_track>true</pact_do_not_track>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>

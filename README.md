@@ -77,10 +77,12 @@ Expect `Tests run: 137, Failures: 0`. Reports are in `target/surefire-reports/`.
 | 13. HTTP in depth | `lesson13_http_in_depth/HttpInDepthTest`, `HttpPracticeServer` | HEAD, OPTIONS and 405; `pathParam`, repeated and encoded query parameters; following `next` links through every page; API key in a header or the query; bearer token; Digest; redirects followed, stopped and limited; gzip; one data row per common status code; `problem+json`; create-read-update-delete passing the id and `Location`; 409, 415 and 422; response time |
 | 14. Mocking | `lesson14_mocking/WireMockBasicsTest` | WireMock stubs on method, query, header and JSON body; `verify`; a reset connection; a slow answer and a read timeout; a scenario that answers differently the second time |
 | 15. Parallel tests | `lesson15_parallel/ParallelTestsTest` | A parallel `@DataProvider`; why a static `baseURI` and a shared total break tests that run together, and what to use instead |
+| 16. API security | `lesson16_api_security/ApiSecurityTest`, `CardAccountServer` | OWASP API Top 10 checks (BOLA, broken authentication, data exposure, mass assignment, rate limits, headers and CORS, error leaks, input validation), each proven against a secure and a vulnerable build ([notes](docs/api-security-testing.md)) |
+| 17. Contract testing | `lesson17_contract_testing/CardStatusConsumerPactTest`, `CardStatusProviderPactTest` | Pact consumer-driven contracts: matchers, provider states, a contract file, provider verification ([notes](docs/contract-testing.md)) |
 
 Looking for one thing? [docs/topic-finder.md](docs/topic-finder.md) lists every topic and where it is.
 
-Each lesson is a package, `lesson01_plainjava` to `lesson15_parallel`, under
+Each lesson is a package, `lesson01_plainjava` to `lesson17_contract_testing`, under
 `src/test/java/io/github/logeshlodi/restassured` (the base package `io.github.logeshlodi.restassured`), and
 every class starts with a Javadoc that explains what it teaches and why. Follow
 [docs/learning-roadmap.md](docs/learning-roadmap.md) for an exercise per lesson.
